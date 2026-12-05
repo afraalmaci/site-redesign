@@ -1,0 +1,88 @@
+import type { CollectionConfig } from "payload";
+import { adminOrOwnOffice, createInOwnOffice, hasRole, publishedOrLoggedIn, userOfficeIds } from "../access";
+import { slugField } from "../fields";
+import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
+
+export const jobTracks = [
+  { label: "Development", value: "development" },
+  { label: "Consultancy", value: "consultancy" },
+  { label: "Test and Certification", value: "test-and-certification" },
+  { label: "Other", value: "other" },
+] as const;
+export type JobTrack = (typeof jobTracks)[number]["value"];
+
+/**
+ * Vacancies. Each one is written once, in the language of the office that posts it
+ * (as on dekimo.com), so the text fields are not translated per site language.
+ * Editors can only manage vacancies of their own offices.
+ */
+export const Jobs: CollectionConfig = {
+  slug: "jobs",
+  labels: { singular: "Vacancy", plural: "Vacancies" },
+  admin: {
+    useAsTitle: "title",
+    defaultColumns: ["title", "office", "track", "language", "publishedAt", "_status"],
+    group: "Careers",
+    listSearchableFields: ["title"],
+  },
+  defaultSort: "-publishedAt",
+  access: {
+    read: publishedOrLoggedIn,
+    create: createInOwnOffice,
+    update: adminOrOwnOffice("office"),
+    delete: adminOrOwnOffice("office"),
+  },
+  versions: { drafts: true, maxPerDoc: 20 },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  fields: [
+    { name: "title", type: "text", required: true },
+    slugField('Used in the URL, e.g. "hardware-engineer-gent".'),
+    {
+      type: "row",
+      fields: [
+        {
+          name: "office",
+          type: "relationship",
+          relationTo: "offices",
+          required: true,
+          // Editors only see their own offices in the dropdown (scripts without a user: no filter).
+          filterOptions: ({ req }) => (!req.user || hasRole(req, "admin") ? true : { id: { in: userOfficeIds(req) } }),
+        },
+        { name: "track", type: "select", required: true, options: [...jobTracks] },
+        {
+          name: "language",
+          label: "Language of the vacancy",
+          type: "select",
+          required: true,
+          defaultValue: "en",
+          options: [
+            { label: "English", value: "en" },
+            { label: "Français", value: "fr" },
+            { label: "Deutsch", value: "de" },
+            { label: "Nederlands", value: "nl" },
+          ],
+          admin: { description: "The language the text below is written in." },
+        },
+      ],
+    },
+    {
+      name: "intro",
+      type: "textarea",
+      admin: { description: "One or two sentences shown at the top of the vacancy and in search results." },
+    },
+    { name: "description", type: "richText", required: true },
+    {
+      name: "publishedAt",
+      label: "Posted on",
+      type: "date",
+      required: true,
+      defaultValue: () => new Date().toISOString(),
+      admin: { position: "sidebar", date: { pickerAppearance: "dayOnly" } },
+    },
+    {
+      name: "source",
+      type: "text",
+      admin: { position: "sidebar", readOnly: true, description: "Original vacancy on the current dekimo.com." },
+    },
+  ],
+};

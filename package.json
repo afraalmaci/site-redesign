@@ -12,7 +12,8 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/payload/seed.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/payload/seed.ts",
+    "purge:applications": "cross-env NODE_OPTIONS=--no-deprecation payload run src/payload/purge-applications.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

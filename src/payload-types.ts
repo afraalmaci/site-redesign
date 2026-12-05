@@ -70,6 +70,9 @@ export interface Config {
     pages: Page;
     services: Service;
     cases: Case;
+    jobs: Job;
+    applications: Application;
+    'cv-files': CvFile;
     media: Media;
     offices: Office;
     users: User;
@@ -83,6 +86,9 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     cases: CasesSelect<false> | CasesSelect<true>;
+    jobs: JobsSelect<false> | JobsSelect<true>;
+    applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
+    'cv-files': CvFilesSelect<false> | CvFilesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     offices: OfficesSelect<false> | OfficesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -100,11 +106,13 @@ export interface Config {
     header: Header;
     footer: Footer;
     labels: Label;
+    careers: Career;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     labels: LabelsSelect<false> | LabelsSelect<true>;
+    careers: CareersSelect<false> | CareersSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -403,6 +411,51 @@ export interface Case {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs".
+ */
+export interface Job {
+  id: number;
+  title: string;
+  /**
+   * Used in the URL, e.g. "hardware-engineer-gent".
+   */
+  slug: string;
+  office: number | Office;
+  track: 'development' | 'consultancy' | 'test-and-certification' | 'other';
+  /**
+   * The language the text below is written in.
+   */
+  language: 'en' | 'fr' | 'de' | 'nl';
+  /**
+   * One or two sentences shown at the top of the vacancy and in search results.
+   */
+  intro?: string | null;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  publishedAt: string;
+  /**
+   * Original vacancy on the current dekimo.com.
+   */
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offices".
  */
 export interface Office {
@@ -428,6 +481,57 @@ export interface Office {
   email?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Personal data: deleted automatically 6 months after arrival (npm run purge:applications).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications".
+ */
+export interface Application {
+  id: number;
+  status?: ('new' | 'review' | 'contacted' | 'closed') | null;
+  /**
+   * Empty = open application.
+   */
+  job?: (number | null) | Job;
+  /**
+   * Office of the vacancy, or chosen in an open application.
+   */
+  office?: (number | null) | Office;
+  track?: string | null;
+  name: string;
+  email: string;
+  message?: string | null;
+  cv?: (number | null) | CvFile;
+  locale?: string | null;
+  consentAt?: string | null;
+  /**
+   * Deleted automatically after this date.
+   */
+  deleteAfter?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cv-files".
+ */
+export interface CvFile {
+  id: number;
+  office?: (number | null) | Office;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -496,6 +600,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cases';
         value: number | Case;
+      } | null)
+    | ({
+        relationTo: 'jobs';
+        value: number | Job;
+      } | null)
+    | ({
+        relationTo: 'applications';
+        value: number | Application;
+      } | null)
+    | ({
+        relationTo: 'cv-files';
+        value: number | CvFile;
       } | null)
     | ({
         relationTo: 'media';
@@ -709,6 +825,62 @@ export interface CasesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobs_select".
+ */
+export interface JobsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  office?: T;
+  track?: T;
+  language?: T;
+  intro?: T;
+  description?: T;
+  publishedAt?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications_select".
+ */
+export interface ApplicationsSelect<T extends boolean = true> {
+  status?: T;
+  job?: T;
+  office?: T;
+  track?: T;
+  name?: T;
+  email?: T;
+  message?: T;
+  cv?: T;
+  locale?: T;
+  consentAt?: T;
+  deleteAfter?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cv-files_select".
+ */
+export interface CvFilesSelect<T extends boolean = true> {
+  office?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -978,6 +1150,92 @@ export interface Label {
   createdAt?: string | null;
 }
 /**
+ * Texts around the vacancies. Leave a field empty to use the English default.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers".
+ */
+export interface Career {
+  id: number;
+  heading?: string | null;
+  intro?: string | null;
+  ctaLabel?: string | null;
+  /**
+   * {n} = number of open positions.
+   */
+  positionsCount?: string | null;
+  tracksHeading?: string | null;
+  /**
+   * One row per area; the order on the page is fixed.
+   */
+  tracks?:
+    | {
+        track: 'development' | 'consultancy' | 'test-and-certification' | 'other';
+        title?: string | null;
+        body?: string | null;
+        points?:
+          | {
+              label?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  jobsHeading?: string | null;
+  filterTrack?: string | null;
+  filterLocation?: string | null;
+  allTracks?: string | null;
+  allLocations?: string | null;
+  noResults?: string | null;
+  valuesHeading?: string | null;
+  values?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  openHeading?: string | null;
+  openBody?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  backToJobs?: string | null;
+  /**
+   * {date} = posting date.
+   */
+  postedOn?: string | null;
+  /**
+   * Shown when the vacancy is in another language than the site. {language} = its language.
+   */
+  writtenIn?: string | null;
+  applyHeading?: string | null;
+  formName?: string | null;
+  formEmail?: string | null;
+  formMessage?: string | null;
+  formCv?: string | null;
+  formCvHint?: string | null;
+  formTrack?: string | null;
+  formOffice?: string | null;
+  formAny?: string | null;
+  /**
+   * {months} = how long applications are kept.
+   */
+  formConsent?: string | null;
+  formSubmit?: string | null;
+  formSending?: string | null;
+  formSuccessHeading?: string | null;
+  formSuccessBody?: string | null;
+  errorRequired?: string | null;
+  errorEmail?: string | null;
+  errorCvType?: string | null;
+  errorCvSize?: string | null;
+  errorConsent?: string | null;
+  errorGeneric?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -1054,6 +1312,75 @@ export interface LabelsSelect<T extends boolean = true> {
   moreAbout?: T;
   stepCounter?: T;
   viewCase?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers_select".
+ */
+export interface CareersSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  ctaLabel?: T;
+  positionsCount?: T;
+  tracksHeading?: T;
+  tracks?:
+    | T
+    | {
+        track?: T;
+        title?: T;
+        body?: T;
+        points?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  jobsHeading?: T;
+  filterTrack?: T;
+  filterLocation?: T;
+  allTracks?: T;
+  allLocations?: T;
+  noResults?: T;
+  valuesHeading?: T;
+  values?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  openHeading?: T;
+  openBody?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  backToJobs?: T;
+  postedOn?: T;
+  writtenIn?: T;
+  applyHeading?: T;
+  formName?: T;
+  formEmail?: T;
+  formMessage?: T;
+  formCv?: T;
+  formCvHint?: T;
+  formTrack?: T;
+  formOffice?: T;
+  formAny?: T;
+  formConsent?: T;
+  formSubmit?: T;
+  formSending?: T;
+  formSuccessHeading?: T;
+  formSuccessBody?: T;
+  errorRequired?: T;
+  errorEmail?: T;
+  errorCvType?: T;
+  errorCvSize?: T;
+  errorConsent?: T;
+  errorGeneric?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

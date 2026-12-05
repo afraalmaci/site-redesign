@@ -3,6 +3,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Locale } from "@/i18n";
 import { withDefaults } from "@/lib/labels";
+import { careersWithDefaults } from "@/lib/careers";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -74,4 +75,69 @@ export const getMapCities = cache(async (locale: Locale) => {
     pagination: false,
   });
   return docs.flatMap((d) => (typeof d.lat === "number" && typeof d.lon === "number" ? [{ name: d.city ?? "", lat: d.lat, lon: d.lon }] : []));
+});
+
+/** Careers texts for a language, with English defaults. */
+export const getCareers = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return careersWithDefaults(await payload.findGlobal({ slug: "careers", locale, depth: 0 }));
+});
+
+export type JobSummary = {
+  id: number;
+  slug: string;
+  title: string;
+  track: string;
+  officeId: number | null;
+  city: string;
+  language: string;
+  publishedAt: string;
+};
+
+/** Published vacancies, newest first. City names follow the site language. */
+export const getJobs = cache(async (locale: Locale): Promise<JobSummary[]> => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "jobs",
+    where: { _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    sort: "-publishedAt",
+    pagination: false,
+    select: { title: true, slug: true, track: true, office: true, language: true, publishedAt: true },
+  });
+  return docs.map((d) => {
+    const office = typeof d.office === "object" ? d.office : null;
+    return {
+      id: d.id,
+      slug: d.slug,
+      title: d.title,
+      track: d.track,
+      officeId: office?.id ?? (typeof d.office === "number" ? d.office : null),
+      city: office?.city ?? "",
+      language: d.language,
+      publishedAt: d.publishedAt,
+    };
+  });
+});
+
+export const getJob = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "jobs",
+    where: { slug: { equals: slug }, _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    limit: 1,
+  });
+  return docs[0] ?? null;
+});
+
+/** Offices for the "preferred location" field of an open application. */
+export const getOfficeOptions = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({ collection: "offices", locale, select: { city: true }, pagination: false });
+  return docs
+    .map((d) => ({ id: d.id, city: d.city ?? "" }))
+    .sort((a, b) => a.city.localeCompare(b.city, locale));
 });

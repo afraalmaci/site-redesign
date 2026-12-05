@@ -5,7 +5,7 @@ import { isAdmin, isAdminField, isAdminOrSelf } from "../access";
  * CMS users. Two roles:
  * - admin:  full access, manages users and offices.
  * - editor: content editor, scoped to the offices they are assigned to
- *           (enforced per collection once office-owned content exists, e.g. Jobs).
+ *           (vacancies, applications and CVs; see adminOrOwnOffice in access.ts).
  */
 export const Users: CollectionConfig = {
   slug: "users",

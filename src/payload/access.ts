@@ -21,3 +21,34 @@ export const publishedOrLoggedIn: Access = ({ req }) => {
   if (req.user) return true;
   return { _status: { equals: "published" } };
 };
+
+/** Office ids assigned to the logged-in editor (relations may arrive as ids or populated docs). */
+export function userOfficeIds(req: PayloadRequest): number[] {
+  const offices = req.user && "offices" in req.user ? (req.user.offices as unknown) : undefined;
+  if (!Array.isArray(offices)) return [];
+  return offices
+    .map((o) => (typeof o === "object" && o !== null && "id" in o ? (o as { id: number }).id : o))
+    .filter((id): id is number => typeof id === "number");
+}
+
+/**
+ * Admins: everything. Editors: only documents whose office (at `path`) is one of theirs.
+ * Use for read/update/delete; `create` needs `createInOwnOffice` (queries don't apply there).
+ */
+export const adminOrOwnOffice =
+  (path: string): Access =>
+  ({ req }) => {
+    if (!req.user) return false;
+    if (hasRole(req, "admin")) return true;
+    const ids = userOfficeIds(req);
+    return ids.length ? { [path]: { in: ids } } : false;
+  };
+
+/** Create: admins anywhere, editors only for one of their own offices. */
+export const createInOwnOffice: Access = ({ req, data }) => {
+  if (!req.user) return false;
+  if (hasRole(req, "admin")) return true;
+  const office = data?.office;
+  const id = typeof office === "object" && office !== null ? office.id : office;
+  return userOfficeIds(req).includes(id);
+};

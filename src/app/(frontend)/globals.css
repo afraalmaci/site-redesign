@@ -273,3 +273,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Vacancy text (rich text from Payload). */
+.job-prose { font-size: 17px; line-height: 1.7; color: #2a333b; }
+.job-prose .job-lead { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.45; color: var(--foreground); margin-bottom: 2rem; }
+.job-prose h2, .job-prose h3 { font-family: var(--dir-display); font-weight: 500; color: var(--foreground); font-size: 1.625rem; line-height: 1.15; margin: 2.5rem 0 1rem; }
+.job-prose p { margin: 0 0 1rem; }
+.job-prose ul, .job-prose ol { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.job-prose ul { list-style: disc; }
+.job-prose ol { list-style: decimal; }
+.job-prose li { margin: 0.4rem 0; padding-left: 0.25rem; }
+.job-prose li::marker { color: #00a3cc; }
+.job-prose strong { font-weight: 600; color: var(--foreground); }
+.job-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }

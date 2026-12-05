@@ -44,3 +44,6 @@ next-env.d.ts
 
 # payload
 /media
+
+# applicant CVs (personal data)
+/private

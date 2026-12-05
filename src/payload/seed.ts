@@ -22,6 +22,9 @@ import { blocksV5 } from "@/content/v5/home";
 import { CITIES } from "@/v5/scene/map-data";
 import { defaultLabels } from "@/lib/labels";
 import { translations, type TranslatedLocale } from "@/content/translations";
+import { careersTranslations } from "@/content/careers-translations";
+import { careersDefaults, defaultTracks, defaultValues } from "@/lib/careers";
+import jobsData from "./seed-data/jobs.json" with { type: "json" };
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
 const ctx = { disableRevalidate: true };
@@ -260,6 +263,98 @@ async function seed() {
     await applyTranslations(payload, locale);
     log(`translations: ${locale}`);
   }
+
+  // 9. Vacancies from dekimo.com/jobs (kept in their original language).
+  await seedJobs(payload);
+
+  // 10. Careers page texts (English defaults + FR/DE/NL).
+  await seedCareers(payload);
+}
+
+type JobSeed = (typeof jobsData)["jobs"][number];
+
+const lexText = (text: string) => ({ type: "text", text, format: 0, detail: 0, mode: "normal", style: "", version: 1 });
+const lexBase = { format: "", indent: 0, version: 1, direction: "ltr" } as const;
+
+/** Scraped vacancy blocks (heading / paragraph / list item) → Lexical document. */
+function jobLexical(blocks: JobSeed["body"]) {
+  const children: Record<string, unknown>[] = [];
+  let list: Record<string, unknown>[] | null = null;
+  for (const [kind, text] of blocks) {
+    if (kind === "li") {
+      if (!list) {
+        list = [];
+        children.push({ ...lexBase, type: "list", listType: "bullet", tag: "ul", start: 1, children: list });
+      }
+      list.push({ ...lexBase, type: "listitem", value: list.length + 1, children: [lexText(text)] });
+      continue;
+    }
+    list = null;
+    if (kind === "h") children.push({ ...lexBase, type: "heading", tag: "h2", children: [lexText(text.replace(/:$/, ""))] });
+    else children.push({ ...lexBase, type: "paragraph", textFormat: 0, children: [lexText(text)] });
+  }
+  return { root: { ...lexBase, type: "root", children } } as never;
+}
+
+async function seedJobs(payload: Payload) {
+  const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
+  const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
+  for (const j of jobsData.jobs) {
+    const office = officeId.get(j.office);
+    if (!office) throw new Error(`No office "${j.office}" for job ${j.slug}`);
+    const data = {
+      title: j.title,
+      slug: j.slug,
+      office,
+      track: j.track as "development" | "consultancy" | "test-and-certification" | "other",
+      language: j.language as "en" | "fr" | "de" | "nl",
+      intro: j.intro,
+      description: jobLexical(j.body),
+      publishedAt: j.publishedAt,
+      source: j.source,
+      _status: "published" as const,
+    };
+    const { docs } = await payload.find({ collection: "jobs", where: { slug: { equals: j.slug } }, limit: 1, draft: true, depth: 0 });
+    if (docs[0]) await payload.update({ collection: "jobs", id: docs[0].id, data, context: ctx });
+    else await payload.create({ collection: "jobs", data, context: ctx });
+  }
+  payload.logger.info(`[seed] vacancies: ${jobsData.jobs.length}`);
+}
+
+async function seedCareers(payload: Payload) {
+  await payload.updateGlobal({
+    slug: "careers",
+    locale: "en",
+    context: ctx,
+    data: {
+      ...careersDefaults,
+      tracks: defaultTracks.map((t) => ({ track: t.track as never, title: t.title, body: t.body, points: t.points.map((label) => ({ label })) })),
+      values: defaultValues,
+    },
+  });
+  for (const [locale, tr] of Object.entries(careersTranslations) as [TranslatedLocale, (typeof careersTranslations)["fr"]][]) {
+    const current = await payload.findGlobal({ slug: "careers", locale: "en", depth: 0 });
+    await payload.updateGlobal({
+      slug: "careers",
+      locale,
+      context: ctx,
+      data: {
+        ...tr.text,
+        // Same rows (ids kept), localized texts replaced.
+        tracks: (current.tracks ?? []).map((row) => {
+          const t = tr.tracks[row.track];
+          return {
+            ...row,
+            title: t.title,
+            body: t.body,
+            points: (row.points ?? []).map((p, i) => ({ ...p, label: t.points[i] ?? p.label })),
+          };
+        }),
+        values: (current.values ?? []).map((row, i) => ({ ...row, ...tr.values[i] })),
+      },
+    });
+  }
+  payload.logger.info("[seed] careers page");
 }
 
 /**

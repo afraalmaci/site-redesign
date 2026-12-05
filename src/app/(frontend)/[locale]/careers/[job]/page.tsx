@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import { LiquidGlass } from "@/components/glass/liquid-glass";
+import { ApplyForm } from "@/components/careers/apply-form";
+import { getCareers, getJob, getJobs } from "@/lib/cms/queries";
+import { isLocale, locales, type Locale } from "@/i18n";
+import { fmt } from "@/lib/labels";
+import { RETENTION_MONTHS } from "@/payload/collections/Applications";
+import type { Office } from "@/payload-types";
+
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  if (!isLocale(params.locale)) return [];
+  return (await getJobs(params.locale)).map((j) => ({ job: j.slug }));
+}
+
+const path = (l: Locale, slug: string) => `/${l}/careers/${slug}`;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/careers/[job]">): Promise<Metadata> {
+  const { locale, job: slug } = await params;
+  if (!isLocale(locale)) return {};
+  const job = await getJob(slug, locale);
+  if (!job) return {};
+  return {
+    title: `${job.title} — Dekimo`,
+    description: job.intro || undefined,
+    alternates: {
+      canonical: path(locale, slug),
+      languages: { ...Object.fromEntries(locales.map((l) => [l, path(l, slug)])), "x-default": path("en", slug) },
+    },
+  };
+}
+
+/** Plain text of a Lexical document, for the JobPosting structured data. */
+type Node = { text?: string; children?: Node[] };
+const plain = (n: Node): string => n.text ?? (n.children ?? []).map(plain).join(n.children?.some((c) => c.children) ? "\n" : "");
+
+/** One vacancy: text in its own language, application form alongside. */
+export default async function JobPage({ params }: PageProps<"/[locale]/careers/[job]">) {
+  const { locale, job: slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const [job, { text, tracks }] = await Promise.all([getJob(slug, locale), getCareers(locale)]);
+  if (!job) notFound();
+
+  const office = typeof job.office === "object" ? (job.office as Office) : null;
+  const track = tracks.find((t) => t.track === job.track)?.title ?? job.track;
+  const posted = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(job.publishedAt));
+  const languageName = new Intl.DisplayNames([locale], { type: "language" }).of(job.language) ?? job.language;
+
+  // Google for Jobs: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: [job.intro, plain(job.description.root as Node)].filter(Boolean).join("\n\n"),
+    datePosted: job.publishedAt,
+    hiringOrganization: { "@type": "Organization", name: "Dekimo", sameAs: "https://www.dekimo.com" },
+    jobLocation: {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressLocality: office?.city ?? "", addressCountry: office?.country ?? "" },
+    },
+  };
+
+  return (
+    <main id="main" className="bg-[var(--paper)]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="mx-auto max-w-[90rem] px-5 pb-28 pt-32 sm:px-8 lg:pb-36 lg:pt-40">
+        <Link
+          href={`/${locale}/careers#jobs`}
+          className="group inline-flex items-center gap-2 text-[15px] text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-[6px] hover:decoration-[var(--link)]"
+        >
+          <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-1" />
+          {text.backToJobs}
+        </Link>
+
+        <header className="mt-10 max-w-[60rem]">
+          <p className="text-[15px] text-muted-foreground">
+            {office?.city} · {track}
+          </p>
+          <h1 lang={job.language} className="mt-3 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.02em]">
+            {job.title}
+          </h1>
+          <p className="mt-5 text-[15px] text-muted-foreground">
+            {fmt(text.postedOn, { date: posted })}
+            {job.language !== locale && <> · {fmt(text.writtenIn, { language: languageName })}</>}
+          </p>
+        </header>
+
+        <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <article lang={job.language} className="job-prose lg:col-span-7">
+            {job.intro && <p className="job-lead">{job.intro}</p>}
+            <RichText data={job.description} disableContainer />
+          </article>
+
+          <aside aria-labelledby="apply-title" className="lg:col-span-5 lg:col-start-8">
+            <LiquidGlass tone="light" radius={32} className="p-6 sm:p-8 lg:sticky lg:top-28">
+              <h2 id="apply-title" className="font-display text-[2rem] font-medium leading-tight">
+                {text.applyHeading}
+              </h2>
+              <div className="mt-6">
+                <ApplyForm text={text} locale={locale} months={RETENTION_MONTHS} jobId={job.id} />
+              </div>
+            </LiquidGlass>
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
+}

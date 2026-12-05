@@ -10,6 +10,10 @@ import { Media } from "./payload/collections/Media";
 import { Pages } from "./payload/collections/Pages";
 import { Services } from "./payload/collections/Services";
 import { Cases } from "./payload/collections/Cases";
+import { Jobs } from "./payload/collections/Jobs";
+import { Applications } from "./payload/collections/Applications";
+import { CvFiles } from "./payload/collections/CvFiles";
+import { Careers } from "./payload/globals/Careers";
 import { Header } from "./payload/globals/Header";
 import { Footer } from "./payload/globals/Footer";
 import { Labels } from "./payload/globals/Labels";
@@ -27,8 +31,8 @@ export default buildConfig({
     meta: { titleSuffix: " — Dekimo CMS" },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Pages, Services, Cases, Media, Offices, Users],
-  globals: [Header, Footer, Labels],
+  collections: [Pages, Services, Cases, Jobs, Applications, CvFiles, Media, Offices, Users],
+  globals: [Header, Footer, Labels, Careers],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,
