@@ -25,6 +25,7 @@ import { translations, type TranslatedLocale } from "@/content/translations";
 import { careersTranslations } from "@/content/careers-translations";
 import { careersDefaults, defaultTracks, defaultValues } from "@/lib/careers";
 import jobsData from "./seed-data/jobs.json" with { type: "json" };
+import contactsData from "./seed-data/contacts.json" with { type: "json" };
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
 const ctx = { disableRevalidate: true };
@@ -32,12 +33,12 @@ const imagesDir = path.resolve(process.cwd(), "public/images/dekimo");
 
 /* ---------- helpers ---------- */
 
-async function upsertMedia(payload: Payload, filename: string, alt: string) {
+async function upsertMedia(payload: Payload, filename: string, alt: string, dir = imagesDir) {
   const existing = await payload.find({ collection: "media", where: { filename: { equals: filename } }, limit: 1 });
   if (existing.docs[0]) {
     return payload.update({ collection: "media", id: existing.docs[0].id, data: { alt }, context: ctx });
   }
-  return payload.create({ collection: "media", data: { alt }, filePath: path.join(imagesDir, filename), context: ctx });
+  return payload.create({ collection: "media", data: { alt }, filePath: path.join(dir, filename), context: ctx });
 }
 
 async function findIdBySlug(payload: Payload, collection: "services" | "cases" | "pages", slug: string) {
@@ -296,7 +297,26 @@ function jobLexical(blocks: JobSeed["body"]) {
   return { root: { ...lexBase, type: "root", children } } as never;
 }
 
+/** Contact persons named on the dekimo.com vacancies, with their portraits. */
+async function seedContacts(payload: Payload) {
+  const dir = path.resolve(process.cwd(), "src/payload/seed-data/people");
+  const ids = new Map<string, number>();
+  for (const c of contactsData.contacts) {
+    const photo = c.photo ? (await upsertMedia(payload, c.photo, `Portrait of ${c.name}`, dir)).id : undefined;
+    const data = { name: c.name, email: c.email!, photo };
+    const { docs } = await payload.find({ collection: "contacts", where: { name: { equals: c.name } }, limit: 1, depth: 0 });
+    const doc = docs[0]
+      ? await payload.update({ collection: "contacts", id: docs[0].id, data, context: ctx })
+      : await payload.create({ collection: "contacts", data, context: ctx });
+    ids.set(c.name, doc.id);
+  }
+  payload.logger.info(`[seed] contact persons: ${ids.size}`);
+  return ids;
+}
+
 async function seedJobs(payload: Payload) {
+  const contacts = await seedContacts(payload);
+  const jobContact = contactsData.jobs as Record<string, string>;
   const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
   const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
   for (const j of jobsData.jobs) {
@@ -312,6 +332,7 @@ async function seedJobs(payload: Payload) {
       description: jobLexical(j.body),
       publishedAt: j.publishedAt,
       source: j.source,
+      contact: contacts.get(jobContact[j.slug]),
       _status: "published" as const,
     };
     const { docs } = await payload.find({ collection: "jobs", where: { slug: { equals: j.slug } }, limit: 1, draft: true, depth: 0 });

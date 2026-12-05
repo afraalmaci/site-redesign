@@ -32,3 +32,16 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - `src/content/careers-translations.ts`: careers pages.
 - Corrections can be made directly in the admin.
 - Vacancies are not translated; each one stays in the language it was posted in, as on dekimo.com.
+
+## Contact persons on vacancies
+
+- 19 contact persons were taken from the current dekimo.com vacancies: name, photo and email.
+- **Which person is shown:** the one the vacancy text asks applicants to email. If the text names no one, the person in the page's author box.
+- **Ask Dekimo to confirm the list is current.** Cases to check:
+  - **Embedded Software Engineer – Zwolle:** the page shows Sjors Van Tongeren but asks applicants to email Fréderic Exelmans. We use Fréderic.
+  - **Project Engineer – Goes:** the text names Wim Quist, but the email link points to André Keijts. We use Wim.
+  - **Leuven and Turnhout:** these use shared mailboxes (hr.leuven@, turnhout@) with Quentin Devroe and Bart Van Dun shown as the contact.
+  - **No photo on dekimo.com:** Ania Chabane Aber, Anja Van Den Broecke and Sophie Janssens. Their initials are shown instead.
+- **LinkedIn:**
+  - dekimo.com shows no personal LinkedIn profiles; its "LinkedIn" and "e-mail" buttons only share the vacancy.
+  - Each contact now has an optional LinkedIn field. Fill it in the admin under Careers → Contact persons, if the people agree.

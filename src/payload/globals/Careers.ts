@@ -83,6 +83,13 @@ export const Careers: GlobalConfig = {
             text("postedOn", { description: "{date} = posting date." }),
             text("writtenIn", { description: "Shown when the vacancy is in another language than the site. {language} = its language." }),
             text("applyHeading"),
+            text("contactHeading"),
+            text("contactLinkedIn", { description: "Screen-reader text of the LinkedIn icon. {name} = contact person." }),
+            text("shareHeading"),
+            text("shareLinkedIn"),
+            text("shareEmail"),
+            text("copyLink"),
+            text("linkCopied"),
           ],
         },
         {

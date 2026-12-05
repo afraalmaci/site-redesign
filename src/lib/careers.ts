@@ -29,6 +29,14 @@ export const careersDefaults = {
   /** {language} = language name, e.g. "Dutch". */
   writtenIn: "This vacancy is written in {language}.",
   applyHeading: "Apply for this job",
+  contactHeading: "Questions about this job?",
+  /** {name} = contact person. */
+  contactLinkedIn: "{name} on LinkedIn",
+  shareHeading: "Share this vacancy",
+  shareLinkedIn: "LinkedIn",
+  shareEmail: "Email",
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
   formName: "Name",
   formEmail: "Email",
   formMessage: "Something you want to say?",

@@ -66,6 +66,13 @@ export const Jobs: CollectionConfig = {
       ],
     },
     {
+      name: "contact",
+      label: "Contact person",
+      type: "relationship",
+      relationTo: "contacts",
+      admin: { description: "Shown next to the application form, with email and LinkedIn." },
+    },
+    {
       name: "intro",
       type: "textarea",
       admin: { description: "One or two sentences shown at the top of the vacancy and in search results." },

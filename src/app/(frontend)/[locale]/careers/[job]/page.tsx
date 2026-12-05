@@ -5,11 +5,13 @@ import { ArrowLeft } from "lucide-react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { ApplyForm } from "@/components/careers/apply-form";
+import { JobContact } from "@/components/careers/job-contact";
+import { ShareButtons } from "@/components/careers/share-buttons";
 import { getCareers, getJob, getJobs } from "@/lib/cms/queries";
 import { isLocale, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
-import type { Office } from "@/payload-types";
+import type { Contact, Office } from "@/payload-types";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
@@ -45,6 +47,8 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
   if (!job) notFound();
 
   const office = typeof job.office === "object" ? (job.office as Office) : null;
+  const contact = typeof job.contact === "object" ? (job.contact as Contact | null) : null;
+  const pageUrl = `${process.env.NEXT_PUBLIC_SERVER_URL ?? ""}${path(locale, slug)}`;
   const track = tracks.find((t) => t.track === job.track)?.title ?? job.track;
   const posted = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(job.publishedAt));
   const languageName = new Intl.DisplayNames([locale], { type: "language" }).of(job.language) ?? job.language;
@@ -89,19 +93,30 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
         </header>
 
         <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <article lang={job.language} className="job-prose lg:col-span-7">
-            {job.intro && <p className="job-lead">{job.intro}</p>}
-            <RichText data={job.description} disableContainer />
-          </article>
+          <div className="lg:col-span-7">
+            <article lang={job.language} className="job-prose">
+              {job.intro && <p className="job-lead">{job.intro}</p>}
+              <RichText data={job.description} disableContainer />
+            </article>
+            <div className="mt-14 border-t border-[#0b1620]/15 pt-8">
+              <ShareButtons url={pageUrl} title={job.title} text={text} />
+            </div>
+          </div>
 
           <aside aria-labelledby="apply-title" className="lg:col-span-5 lg:col-start-8">
-            <LiquidGlass tone="light" radius={32} className="p-6 sm:p-8 lg:sticky lg:top-28">
+            {/* Sticky only on tall screens: with the contact card the panel is ~55rem high. */}
+            <LiquidGlass tone="light" radius={32} className="p-6 sm:p-8 lg:top-28 lg:[@media(min-height:62rem)]:sticky">
               <h2 id="apply-title" className="font-display text-[2rem] font-medium leading-tight">
                 {text.applyHeading}
               </h2>
               <div className="mt-6">
                 <ApplyForm text={text} locale={locale} months={RETENTION_MONTHS} jobId={job.id} />
               </div>
+              {contact && (
+                <div className="mt-8 border-t border-[#0b1620]/10 pt-6">
+                  <JobContact contact={contact} text={text} />
+                </div>
+              )}
             </LiquidGlass>
           </aside>
         </div>

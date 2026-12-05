@@ -71,6 +71,7 @@ export interface Config {
     services: Service;
     cases: Case;
     jobs: Job;
+    contacts: Contact;
     applications: Application;
     'cv-files': CvFile;
     media: Media;
@@ -87,6 +88,7 @@ export interface Config {
     services: ServicesSelect<false> | ServicesSelect<true>;
     cases: CasesSelect<false> | CasesSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
+    contacts: ContactsSelect<false> | ContactsSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
     'cv-files': CvFilesSelect<false> | CvFilesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -427,6 +429,10 @@ export interface Job {
    */
   language: 'en' | 'fr' | 'de' | 'nl';
   /**
+   * Shown next to the application form, with email and LinkedIn.
+   */
+  contact?: (number | null) | Contact;
+  /**
    * One or two sentences shown at the top of the vacancy and in search results.
    */
   intro?: string | null;
@@ -479,6 +485,28 @@ export interface Office {
   address?: string | null;
   phone?: string | null;
   email?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts".
+ */
+export interface Contact {
+  id: number;
+  name: string;
+  /**
+   * Optional, e.g. "HR manager".
+   */
+  role?: string | null;
+  email: string;
+  phone?: string | null;
+  /**
+   * Full URL, e.g. https://www.linkedin.com/in/…
+   */
+  linkedin?: string | null;
+  photo?: (number | null) | Media;
+  offices?: (number | Office)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -604,6 +632,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'jobs';
         value: number | Job;
+      } | null)
+    | ({
+        relationTo: 'contacts';
+        value: number | Contact;
       } | null)
     | ({
         relationTo: 'applications';
@@ -836,6 +868,7 @@ export interface JobsSelect<T extends boolean = true> {
   office?: T;
   track?: T;
   language?: T;
+  contact?: T;
   intro?: T;
   description?: T;
   publishedAt?: T;
@@ -843,6 +876,21 @@ export interface JobsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts_select".
+ */
+export interface ContactsSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  email?: T;
+  phone?: T;
+  linkedin?: T;
+  photo?: T;
+  offices?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1210,6 +1258,16 @@ export interface Career {
    */
   writtenIn?: string | null;
   applyHeading?: string | null;
+  contactHeading?: string | null;
+  /**
+   * Screen-reader text of the LinkedIn icon. {name} = contact person.
+   */
+  contactLinkedIn?: string | null;
+  shareHeading?: string | null;
+  shareLinkedIn?: string | null;
+  shareEmail?: string | null;
+  copyLink?: string | null;
+  linkCopied?: string | null;
   formName?: string | null;
   formEmail?: string | null;
   formMessage?: string | null;
@@ -1362,6 +1420,13 @@ export interface CareersSelect<T extends boolean = true> {
   postedOn?: T;
   writtenIn?: T;
   applyHeading?: T;
+  contactHeading?: T;
+  contactLinkedIn?: T;
+  shareHeading?: T;
+  shareLinkedIn?: T;
+  shareEmail?: T;
+  copyLink?: T;
+  linkCopied?: T;
   formName?: T;
   formEmail?: T;
   formMessage?: T;

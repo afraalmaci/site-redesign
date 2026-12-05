@@ -127,7 +127,7 @@ export const getJob = cache(async (slug: string, locale: Locale) => {
     collection: "jobs",
     where: { slug: { equals: slug }, _status: { equals: "published" } },
     locale,
-    depth: 1,
+    depth: 2, // office, contact and the contact's photo
     limit: 1,
   });
   return docs[0] ?? null;

@@ -1,0 +1,146 @@
+{
+ "contacts": [
+  {
+   "name": "Ruud Verschuren",
+   "email": "ruud.verschuren@dekimo.com",
+   "photo": "person-ruud-verschuren.jpg"
+  },
+  {
+   "name": "Sander Bisschop",
+   "email": "sander.bisschop@dekimo.com",
+   "photo": "person-sander-bisschop.jpg"
+  },
+  {
+   "name": "Koen Broers",
+   "email": "koen.broers@dekimo.com",
+   "photo": "person-koen-broers.jpg"
+  },
+  {
+   "name": "Sjors Van Tongeren",
+   "email": "sjors.vantongeren@dekimo.com",
+   "photo": "person-sjors-van-tongeren.jpg"
+  },
+  {
+   "name": "Johan Heyrman",
+   "email": "johan.heyrman@dekimo.com",
+   "photo": "person-johan-heyrman.jpg"
+  },
+  {
+   "name": "Franklin Chemin",
+   "email": "franklin.chemin@dekimo.com",
+   "photo": "person-franklin-chemin.jpg"
+  },
+  {
+   "name": "Ania Chabane Aber",
+   "email": "ania.chabaneaber@dekimo.com",
+   "photo": null
+  },
+  {
+   "name": "Clarent Chemin",
+   "email": "clarent.chemin@dekimo.com",
+   "photo": "person-clarent-chemin.jpg"
+  },
+  {
+   "name": "Tom Wisman",
+   "email": "tom.wisman@dekimo.com",
+   "photo": "person-tom-wisman.jpg"
+  },
+  {
+   "name": "Fréderic Exelmans",
+   "email": "frederic.exelmans@dekimo.com",
+   "photo": "person-frederic-exelmans.jpg"
+  },
+  {
+   "name": "Dieter Dalle",
+   "email": "dieter.dalle@dekimo.com",
+   "photo": "person-dieter-dalle.jpg"
+  },
+  {
+   "name": "Mark Patmore",
+   "email": "mark.patmore@dekimo.com",
+   "photo": "person-mark-patmore.jpg"
+  },
+  {
+   "name": "Anja Van Den Broecke",
+   "email": "anja.vandenbroecke@dekimo.com",
+   "photo": null
+  },
+  {
+   "name": "Thomas Tillmann",
+   "email": "thomas.tillmann@dekimo.com",
+   "photo": "person-thomas-tillmann.jpg"
+  },
+  {
+   "name": "Stijn Verhertbrugge",
+   "email": "stijn.verhertbrugge@dekimo.com",
+   "photo": "person-stijn-verhertbrugge.jpg"
+  },
+  {
+   "name": "Quentin Devroe",
+   "email": "hr.leuven@dekimo.com",
+   "photo": "person-quentin-devroe.jpg"
+  },
+  {
+   "name": "Sophie Janssens",
+   "email": "sophie.janssens@dekimo.com",
+   "photo": null
+  },
+  {
+   "name": "Bart Van Dun",
+   "email": "turnhout@dekimo.com",
+   "photo": "person-bart-van-dun.jpg"
+  },
+  {
+   "name": "Wim Quist",
+   "email": "wim.quist@dekimo.com",
+   "photo": "person-wim-quist.jpg"
+  }
+ ],
+ "jobs": {
+  "electronics-engineer-cologne": "Ruud Verschuren",
+  "embedded-software-engineer-cologne": "Ruud Verschuren",
+  "test-und-inbetriebnahmetechniker": "Ruud Verschuren",
+  "standortleiter-mit-grundermentalitat-darmstadt": "Ruud Verschuren",
+  "senior-embedded-developper": "Sander Bisschop",
+  "embedded-software-engineer-2": "Koen Broers",
+  "senior-digital-hardware-designer": "Koen Broers",
+  "elektrotechnicus-enschede": "Sjors Van Tongeren",
+  "software-engineer-enschede": "Sjors Van Tongeren",
+  "business-manager-consultancy": "Johan Heyrman",
+  "data-engineer": "Franklin Chemin",
+  "senior-embedded-developer": "Franklin Chemin",
+  "embedded-software-engineer-4": "Ania Chabane Aber",
+  "senior-software-test-engineer": "Ania Chabane Aber",
+  "machine-learning-engineer": "Clarent Chemin",
+  "net-core-developer": "Clarent Chemin",
+  "senior-full-stack-java-developer": "Clarent Chemin",
+  "standortleiter-mit-grundermentalitat-stuttgart": "Ruud Verschuren",
+  "embedded-software-engineer-utrecht": "Tom Wisman",
+  "elektrotechnicus-zwolle": "Fréderic Exelmans",
+  "embedded-software-engineer-zwolle": "Fréderic Exelmans",
+  "account-manager-aachen": "Dieter Dalle",
+  "embedded-software-engineer": "Dieter Dalle",
+  "hardware-entwickler": "Dieter Dalle",
+  "mangaging-director-cambridge": "Mark Patmore",
+  "bestukker-monteerder": "Anja Van Den Broecke",
+  "bestukker": "Anja Van Den Broecke",
+  "operator-technieker-erpe-mere": "Anja Van Den Broecke",
+  "embedded-software-engineer-essen": "Thomas Tillmann",
+  "hardware-developer-essen": "Thomas Tillmann",
+  "hardware-engineer-gent": "Stijn Verhertbrugge",
+  "prototype-production-engineer-gent": "Stijn Verhertbrugge",
+  "vhdl-developer-gent": "Stijn Verhertbrugge",
+  "embedded-software-engineer-3": "Quentin Devroe",
+  "hardware-engineer-leuven": "Quentin Devroe",
+  "pcb-layout-engineer-nederland": "Quentin Devroe",
+  "electronics-engineer-2": "Sophie Janssens",
+  "production-technician": "Sophie Janssens",
+  "senior-hardware-engineer": "Sophie Janssens",
+  "hardware-engineer-turnhout": "Bart Van Dun",
+  "hardware-engineer-ei": "Wim Quist",
+  "project-engineer-2": "Wim Quist",
+  "technicus-ei": "Wim Quist",
+  "technische-projectleider-ei": "Wim Quist"
+ },
+ "source": "dekimo.com/jobs vacancy pages, captured 2026-12-05. Contact = person the vacancy text asks to email (else the page's author box)."
+}
