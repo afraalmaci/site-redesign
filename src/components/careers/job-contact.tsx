@@ -18,7 +18,8 @@ const src = (url: string) => {
 };
 
 /** The person candidates can contact about a vacancy. */
-export function JobContact({ contact, text }: { contact: Contact; text: CareersText }) {
+export function JobContact({ contact, email, text }: { contact: Contact; email?: string | null; text: CareersText }) {
+  const mail = email || contact.email;
   const photo = typeof contact.photo === "object" ? (contact.photo as Media | null) : null;
   const photoUrl = photo?.sizes?.thumbnail?.url ?? photo?.url;
   return (
@@ -45,9 +46,9 @@ export function JobContact({ contact, text }: { contact: Contact; text: CareersT
       </div>
       <ul className="mt-4 space-y-2 text-[15px]">
         <li>
-          <a href={`mailto:${contact.email}`} className="inline-flex max-w-full items-center gap-2 text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-4 hover:decoration-[var(--link)]">
+          <a href={`mailto:${mail}`} className="inline-flex max-w-full items-center gap-2 text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-4 hover:decoration-[var(--link)]">
             <Mail aria-hidden className="size-4 shrink-0" />
-            <span className="truncate">{contact.email}</span>
+            <span className="truncate">{mail}</span>
           </a>
         </li>
         {contact.phone && (

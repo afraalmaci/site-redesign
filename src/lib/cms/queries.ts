@@ -4,6 +4,7 @@ import config from "@payload-config";
 import type { Locale } from "@/i18n";
 import { withDefaults } from "@/lib/labels";
 import { careersWithDefaults } from "@/lib/careers";
+import { servicesPageWithDefaults } from "@/lib/services-page";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -140,4 +141,37 @@ export const getOfficeOptions = cache(async (locale: Locale) => {
   return docs
     .map((d) => ({ id: d.id, city: d.city ?? "" }))
     .sort((a, b) => a.city.localeCompare(b.city, locale));
+});
+
+/** Texts around the service pages, with English defaults. */
+export const getServicesPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return servicesPageWithDefaults(await payload.findGlobal({ slug: "services-page", locale, depth: 0 }));
+});
+
+/** All services in display order (card fields + image). */
+export const getServices = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({ collection: "services", locale, depth: 1, sort: "order", pagination: false });
+  return docs;
+});
+
+/** One service with its contacts (office, person and portrait populated). */
+export const getService = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({ collection: "services", where: { slug: { equals: slug } }, locale, depth: 2, limit: 1 });
+  return docs[0] ?? null;
+});
+
+/** Published cases that list this service. */
+export const getCasesForService = cache(async (serviceId: number, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "cases",
+    where: { services: { contains: serviceId }, _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    limit: 3,
+  });
+  return docs;
 });

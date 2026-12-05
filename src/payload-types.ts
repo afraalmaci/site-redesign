@@ -108,12 +108,14 @@ export interface Config {
     header: Header;
     footer: Footer;
     labels: Label;
+    'services-page': ServicesPage;
     careers: Career;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     labels: LabelsSelect<false> | LabelsSelect<true>;
+    'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
     careers: CareersSelect<false> | CareersSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
@@ -341,22 +343,123 @@ export interface ServicesShowcaseBlockFields {
 export interface Service {
   id: number;
   title?: string | null;
-  /**
-   * Used in the URL, e.g. "pcb-assembly".
-   */
-  slug: string;
   summary?: string | null;
-  capabilities?:
+  image?: (number | null) | Media;
+  /**
+   * Photo on the service page and the overview. Empty = the card photo.
+   */
+  pageImage?: (number | null) | Media;
+  /**
+   * Big heading at the top. Empty = the summary.
+   */
+  headline?: string | null;
+  /**
+   * Opening text. An empty line starts a new paragraph.
+   */
+  intro?: string | null;
+  /**
+   * Key figures, e.g. "140.000" + "components per hour".
+   */
+  facts?:
     | {
+        value?: string | null;
         label?: string | null;
         id?: string | null;
       }[]
     | null;
-  image?: (number | null) | Media;
+  capabilities?:
+    | {
+        label?: string | null;
+        description?: string | null;
+        points?:
+          | {
+              label?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Related websites, e.g. the BGEMC lab or Protoweb.
+   */
+  links?:
+    | {
+        label?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  contacts?:
+    | {
+        office: number | Office;
+        contact: number | Contact;
+        /**
+         * Address of this unit.
+         */
+        address?: string | null;
+        phone?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Used in the URL, e.g. "pcb-assembly".
+   */
+  slug: string;
   /**
    * Lower comes first.
    */
   order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "offices".
+ */
+export interface Office {
+  id: number;
+  name?: string | null;
+  /**
+   * URL-safe id, e.g. "ghent".
+   */
+  slug: string;
+  city?: string | null;
+  country?: string | null;
+  types: ('development' | 'consultancy' | 'lab')[];
+  /**
+   * For the map in the homepage animation, e.g. 51.05 (Gent).
+   */
+  lat?: number | null;
+  /**
+   * e.g. 3.72 (Gent).
+   */
+  lon?: number | null;
+  address?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts".
+ */
+export interface Contact {
+  id: number;
+  name: string;
+  /**
+   * Optional, e.g. "HR manager".
+   */
+  role?: string | null;
+  email: string;
+  phone?: string | null;
+  /**
+   * Full URL, e.g. https://www.linkedin.com/in/…
+   */
+  linkedin?: string | null;
+  photo?: (number | null) | Media;
+  offices?: (number | Office)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -433,6 +536,10 @@ export interface Job {
    */
   contact?: (number | null) | Contact;
   /**
+   * Optional. Replaces the person's own email on this vacancy, e.g. a shared HR mailbox.
+   */
+  contactEmail?: string | null;
+  /**
    * One or two sentences shown at the top of the vacancy and in search results.
    */
   intro?: string | null;
@@ -459,56 +566,6 @@ export interface Job {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "offices".
- */
-export interface Office {
-  id: number;
-  name?: string | null;
-  /**
-   * URL-safe id, e.g. "ghent".
-   */
-  slug: string;
-  city?: string | null;
-  country?: string | null;
-  types: ('development' | 'consultancy' | 'lab')[];
-  /**
-   * For the map in the homepage animation, e.g. 51.05 (Gent).
-   */
-  lat?: number | null;
-  /**
-   * e.g. 3.72 (Gent).
-   */
-  lon?: number | null;
-  address?: string | null;
-  phone?: string | null;
-  email?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contacts".
- */
-export interface Contact {
-  id: number;
-  name: string;
-  /**
-   * Optional, e.g. "HR manager".
-   */
-  role?: string | null;
-  email: string;
-  phone?: string | null;
-  /**
-   * Full URL, e.g. https://www.linkedin.com/in/…
-   */
-  linkedin?: string | null;
-  photo?: (number | null) | Media;
-  offices?: (number | Office)[] | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * Personal data: deleted automatically 6 months after arrival (npm run purge:applications).
@@ -823,15 +880,48 @@ export interface CaseFeatureBlockFieldsSelect<T extends boolean = true> {
  */
 export interface ServicesSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
   summary?: T;
+  image?: T;
+  pageImage?: T;
+  headline?: T;
+  intro?: T;
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
   capabilities?:
     | T
     | {
         label?: T;
+        description?: T;
+        points?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
         id?: T;
       };
-  image?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  contacts?:
+    | T
+    | {
+        office?: T;
+        contact?: T;
+        address?: T;
+        phone?: T;
+        id?: T;
+      };
+  slug?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -869,6 +959,7 @@ export interface JobsSelect<T extends boolean = true> {
   track?: T;
   language?: T;
   contact?: T;
+  contactEmail?: T;
   intro?: T;
   description?: T;
   publishedAt?: T;
@@ -1198,6 +1289,37 @@ export interface Label {
   createdAt?: string | null;
 }
 /**
+ * Texts around the services. The services themselves are under Content → Services.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page".
+ */
+export interface ServicesPage {
+  id: number;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * {title} = service, {title_lower} = in lowercase.
+   */
+  discover?: string | null;
+  capabilitiesHeading?: string | null;
+  casesHeading?: string | null;
+  allCases?: string | null;
+  contactsHeading?: string | null;
+  /**
+   * {title} = service.
+   */
+  contactsIntro?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  otherServices?: string | null;
+  allServices?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Texts around the vacancies. Leave a field empty to use the English default.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1370,6 +1492,29 @@ export interface LabelsSelect<T extends boolean = true> {
   moreAbout?: T;
   stepCounter?: T;
   viewCase?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page_select".
+ */
+export interface ServicesPageSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  discover?: T;
+  capabilitiesHeading?: T;
+  casesHeading?: T;
+  allCases?: T;
+  contactsHeading?: T;
+  contactsIntro?: T;
+  phone?: T;
+  email?: T;
+  otherServices?: T;
+  allServices?: T;
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

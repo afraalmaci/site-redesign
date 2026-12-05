@@ -1,101 +1,639 @@
 {
- "contacts": [
+ "source": "dekimo.com contact pages and vacancies, captured 2026-12-05",
+ "people": [
+  {
+   "name": "André van der Graaf",
+   "email": "andre.vandergraaf@dekimo.com",
+   "phone": "+31 (0)6 14 65 20 66",
+   "photo": "person-andre-van-der-graaf.jpg"
+  },
+  {
+   "name": "Ania Chabane Aber",
+   "email": "ania.chabaneaber@dekimo.com",
+   "phone": null,
+   "photo": null
+  },
+  {
+   "name": "Anja Van Den Broecke",
+   "email": "anja.vandenbroecke@dekimo.com",
+   "phone": null,
+   "photo": null
+  },
+  {
+   "name": "Bart Van Dun",
+   "email": "bart.vandun@dekimo.com",
+   "phone": "+32 (0)479 81 37 05",
+   "photo": "person-bart-van-dun.jpg"
+  },
+  {
+   "name": "Chris Loos",
+   "email": "chris.loos@dekimo.com",
+   "phone": null,
+   "photo": "person-chris-loos.jpg"
+  },
+  {
+   "name": "Clarent Chemin",
+   "email": "clarent.chemin@dekimo.com",
+   "phone": null,
+   "photo": "person-clarent-chemin.jpg"
+  },
+  {
+   "name": "Didier Miller",
+   "email": "didier.miller@dekimo.com",
+   "phone": null,
+   "photo": "person-didier-miller.jpg"
+  },
+  {
+   "name": "Dieter Dalle",
+   "email": "dieter.dalle@dekimo.com",
+   "phone": null,
+   "photo": "person-dieter-dalle.jpg"
+  },
+  {
+   "name": "Dimitri De Martelaere",
+   "email": "dimitri.demartelaere@parsprototo.be",
+   "phone": "+32 (0)478 242 665",
+   "photo": "person-dimitri-de-martelaere.jpg"
+  },
+  {
+   "name": "Frank Vandenbroecke",
+   "email": "frank.vandenbroecke@dekimo.com",
+   "phone": null,
+   "photo": "person-frank-vandenbroecke.jpg"
+  },
+  {
+   "name": "Franklin Chemin",
+   "email": "franklin.chemin@dekimo.com",
+   "phone": null,
+   "photo": "person-franklin-chemin.jpg"
+  },
+  {
+   "name": "Friedel Plasqui",
+   "email": "friedel.plasqui@dekimo.com",
+   "phone": null,
+   "photo": "person-friedel-plasqui.jpg"
+  },
+  {
+   "name": "Fréderic Exelmans",
+   "email": "frederic.exelmans@dekimo.com",
+   "phone": null,
+   "photo": "person-frederic-exelmans.jpg"
+  },
+  {
+   "name": "Guillaume Jalo",
+   "email": "guillaule.jalo@dekimo.com",
+   "phone": null,
+   "photo": "person-guillaume-jalo.jpg"
+  },
+  {
+   "name": "Ivan Malfait",
+   "email": "ivan.malfait@bgemc.com",
+   "phone": null,
+   "photo": "person-ivan-malfait.jpg"
+  },
+  {
+   "name": "Jean-François Lemaître",
+   "email": "jean-francois.lemaitre@dekimo.com",
+   "phone": "+32 (0)472 03 60 23",
+   "photo": "person-jean-francois-lemaitre.jpg"
+  },
+  {
+   "name": "Jeroen Galama",
+   "email": "jeroen.galama@dekimo.com",
+   "phone": "+31(0) 51 52 51 81",
+   "photo": "person-jeroen-galama.jpg"
+  },
+  {
+   "name": "Jo Tossyn",
+   "email": "jo.tossyn@dekimo.com",
+   "phone": "+32 (0)476 20 66 86",
+   "photo": "person-jo-tossyn.jpg"
+  },
+  {
+   "name": "Johan De Temmerman",
+   "email": "johan.detemmerman@dekimo.com",
+   "phone": null,
+   "photo": "person-johan-de-temmerman.jpg"
+  },
+  {
+   "name": "Johan Heyrman",
+   "email": "johan.heyrman@dekimo.com",
+   "phone": "+32 (0)495 38 19 21",
+   "photo": "person-johan-heyrman.jpg"
+  },
+  {
+   "name": "Johan Van Eemeren",
+   "email": "johan.vaneemeren@dekimo.com",
+   "phone": null,
+   "photo": "person-johan-van-eemeren.jpg"
+  },
+  {
+   "name": "Koen Boogaerts",
+   "email": "koen.boogaerts@dekimo.com",
+   "phone": "+32 (0)472 85 07 87",
+   "photo": "person-koen-boogaerts.jpg"
+  },
+  {
+   "name": "Koen Broers",
+   "email": "koen.broers@dekimo.com",
+   "phone": null,
+   "photo": "person-koen-broers.jpg"
+  },
+  {
+   "name": "Kristof Van Impe",
+   "email": "kristof.vanimpe@bgemc.com",
+   "phone": null,
+   "photo": "person-kristof-van-impe.jpg"
+  },
+  {
+   "name": "Mark Patmore",
+   "email": "mark.patmore@dekimo.com",
+   "phone": null,
+   "photo": "person-mark-patmore.jpg"
+  },
+  {
+   "name": "Olivier van de Werve",
+   "email": "olivier.vandewerve@dekimo.com",
+   "phone": "+32 (0)495 77 22 15",
+   "photo": "person-olivier-van-de-werve.jpg"
+  },
+  {
+   "name": "Peter Bodequin",
+   "email": "peter.bodequin@dekimo.com",
+   "phone": "+32 (0)471 85 32 99",
+   "photo": "person-peter-bodequin.jpg"
+  },
+  {
+   "name": "Quentin Devroe",
+   "email": "quentin.devroe@dekimo.com",
+   "phone": "+32 (0)472 26 42 20",
+   "photo": "person-quentin-devroe.jpg"
+  },
   {
    "name": "Ruud Verschuren",
    "email": "ruud.verschuren@dekimo.com",
+   "phone": null,
    "photo": "person-ruud-verschuren.jpg"
   },
   {
    "name": "Sander Bisschop",
    "email": "sander.bisschop@dekimo.com",
+   "phone": "+ 31 (0)6 23 646 564",
    "photo": "person-sander-bisschop.jpg"
-  },
-  {
-   "name": "Koen Broers",
-   "email": "koen.broers@dekimo.com",
-   "photo": "person-koen-broers.jpg"
   },
   {
    "name": "Sjors Van Tongeren",
    "email": "sjors.vantongeren@dekimo.com",
+   "phone": null,
    "photo": "person-sjors-van-tongeren.jpg"
-  },
-  {
-   "name": "Johan Heyrman",
-   "email": "johan.heyrman@dekimo.com",
-   "photo": "person-johan-heyrman.jpg"
-  },
-  {
-   "name": "Franklin Chemin",
-   "email": "franklin.chemin@dekimo.com",
-   "photo": "person-franklin-chemin.jpg"
-  },
-  {
-   "name": "Ania Chabane Aber",
-   "email": "ania.chabaneaber@dekimo.com",
-   "photo": null
-  },
-  {
-   "name": "Clarent Chemin",
-   "email": "clarent.chemin@dekimo.com",
-   "photo": "person-clarent-chemin.jpg"
-  },
-  {
-   "name": "Tom Wisman",
-   "email": "tom.wisman@dekimo.com",
-   "photo": "person-tom-wisman.jpg"
-  },
-  {
-   "name": "Fréderic Exelmans",
-   "email": "frederic.exelmans@dekimo.com",
-   "photo": "person-frederic-exelmans.jpg"
-  },
-  {
-   "name": "Dieter Dalle",
-   "email": "dieter.dalle@dekimo.com",
-   "photo": "person-dieter-dalle.jpg"
-  },
-  {
-   "name": "Mark Patmore",
-   "email": "mark.patmore@dekimo.com",
-   "photo": "person-mark-patmore.jpg"
-  },
-  {
-   "name": "Anja Van Den Broecke",
-   "email": "anja.vandenbroecke@dekimo.com",
-   "photo": null
-  },
-  {
-   "name": "Thomas Tillmann",
-   "email": "thomas.tillmann@dekimo.com",
-   "photo": "person-thomas-tillmann.jpg"
-  },
-  {
-   "name": "Stijn Verhertbrugge",
-   "email": "stijn.verhertbrugge@dekimo.com",
-   "photo": "person-stijn-verhertbrugge.jpg"
-  },
-  {
-   "name": "Quentin Devroe",
-   "email": "hr.leuven@dekimo.com",
-   "photo": "person-quentin-devroe.jpg"
   },
   {
    "name": "Sophie Janssens",
    "email": "sophie.janssens@dekimo.com",
+   "phone": null,
    "photo": null
   },
   {
-   "name": "Bart Van Dun",
-   "email": "turnhout@dekimo.com",
-   "photo": "person-bart-van-dun.jpg"
+   "name": "Steff Moorthamer",
+   "email": "steff.moorthamer@dekimo.com",
+   "phone": "+32 (0)4 94 05 51 83",
+   "photo": "person-steff-moorthamer.jpg"
+  },
+  {
+   "name": "Stijn Verhertbrugge",
+   "email": "stijn.verhertbrugge@dekimo.com",
+   "phone": null,
+   "photo": "person-stijn-verhertbrugge.jpg"
+  },
+  {
+   "name": "Thierry D’Haeyer",
+   "email": "thierry.dhaeyer@dekimo.com",
+   "phone": "+32 (0)490 40 70 12",
+   "photo": "person-thierry-dhaeyer.jpg"
+  },
+  {
+   "name": "Thomas Tillmann",
+   "email": "thomas.tillmann@dekimo.com",
+   "phone": null,
+   "photo": "person-thomas-tillmann.jpg"
+  },
+  {
+   "name": "Tom Wisman",
+   "email": "tom.wisman@dekimo.com",
+   "phone": null,
+   "photo": "person-tom-wisman.jpg"
+  },
+  {
+   "name": "Toon Chaerle",
+   "email": "toon.chaerle@dekimo.com",
+   "phone": "+32 (0)478 67 05 01",
+   "photo": "person-toon-chaerle.jpg"
+  },
+  {
+   "name": "Vincent Pouvreau",
+   "email": "vincent.pouvreau@dekimo.com",
+   "phone": null,
+   "photo": "person-vincent-pouvreau.jpg"
   },
   {
    "name": "Wim Quist",
    "email": "wim.quist@dekimo.com",
+   "phone": "+31 (0)6 26 76 21 92",
    "photo": "person-wim-quist.jpg"
   }
  ],
+ "serviceContacts": {
+  "development": [
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Peter Bodequin",
+    "address": "Brusselsesteenweg 708\nB-9050 Gentbrugge",
+    "officePhone": "+32 (0)9 231 07 90"
+   },
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Johan Van Eemeren",
+    "address": "Engels Plein 35 bus 0108\nB-3000 Leuven",
+    "officePhone": "+32 (0)16 44 14 14"
+   },
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Friedel Plasqui",
+    "address": "Brusselsesteenweg 708\nB-9050 Gentbrugge",
+    "officePhone": "+32 (0)9 231 07 90"
+   },
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Koen Boogaerts",
+    "address": "Engels Plein 35 bus 0108\nB-3000 Leuven",
+    "officePhone": "+32 (0)16 44 14 14"
+   },
+   {
+    "city": "Turnhout",
+    "office": "turnhout",
+    "name": "Bart Van Dun",
+    "address": "Slachthuisstraat 112 Bus 4\nB-2300 Turnhout",
+    "officePhone": "+32 (0)14 63 89 08"
+   },
+   {
+    "city": "Essen",
+    "office": "essen",
+    "name": "Thomas Tillmann",
+    "address": "Schnabelstr. 11\n45134 Essen",
+    "officePhone": "+49 155 10 212 433"
+   },
+   {
+    "city": "Goes",
+    "office": "goes",
+    "name": "André van der Graaf",
+    "address": "Nijverheidsstraat 14\nNL-4458 AV Eindewege",
+    "officePhone": "+31 (0)113 344 880"
+   },
+   {
+    "city": "Aachen",
+    "office": "aachen",
+    "name": "Dieter Dalle",
+    "address": "Charlottenburger Allee 61\n52068 Aachen",
+    "officePhone": "+49 (0)170 63 77 392"
+   },
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Quentin Devroe",
+    "address": "Engels Plein 35 bus 0108\nB-3000 Leuven",
+    "officePhone": "+32 (0)16 44 14 14"
+   },
+   {
+    "city": "Louvain-la-Neuve",
+    "office": "louvain-la-neuve",
+    "name": "Jean-François Lemaître",
+    "address": "Rue Laid Burniat 6\nB-1348 Louvain-la-Neuve",
+    "officePhone": "+32 (0)10 39 20 90"
+   },
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Steff Moorthamer",
+    "address": "Brusselsesteenweg 708\nB-9050 Gentbrugge",
+    "officePhone": "+32 (0)9 231 07 90"
+   },
+   {
+    "city": "Louvain-la-Neuve",
+    "office": "louvain-la-neuve",
+    "name": "Didier Miller",
+    "address": "Rue Laid Burniat 6\nB-1348 Louvain-la-Neuve",
+    "officePhone": "+32 (0)10 39 20 90"
+   },
+   {
+    "city": "Paris",
+    "office": "paris",
+    "name": "Vincent Pouvreau",
+    "address": "12 Avenue des Prés\nF-78180 Montigny-Le-Bretonneux",
+    "officePhone": "+33 (0)6 85 21 92 47"
+   },
+   {
+    "city": "Lille",
+    "office": "lille",
+    "name": "Thierry D’Haeyer",
+    "address": "14 Rue Vieux Faubourg\nF-59800 Lille",
+    "officePhone": null
+   },
+   {
+    "city": "Turnhout",
+    "office": "turnhout",
+    "name": "Toon Chaerle",
+    "address": "Slachthuisstraat 112 Bus 4\nB-2300 Turnhout",
+    "officePhone": "+32 (0)14 63 89 08"
+   },
+   {
+    "city": "Cambridge",
+    "office": "cambridge",
+    "name": "Mark Patmore",
+    "address": "St John's Innovation Centre\nMilton, Cambridge CB4 0WS\nUnited Kingdom\nUnit 2.45",
+    "officePhone": "+44 (0) 7795-385900"
+   },
+   {
+    "city": "Stuttgart",
+    "office": "stuttgart",
+    "name": "Dieter Dalle",
+    "address": "",
+    "officePhone": "+49 (0)170 63 77 392"
+   },
+   {
+    "city": "Darmstadt",
+    "office": "darmstadt",
+    "name": "Thomas Tillmann",
+    "address": "",
+    "officePhone": "+49 155 10 212 433"
+   }
+  ],
+  "consultancy": [
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Chris Loos",
+    "address": "Grauwmeer 1 bus 45\nB-3001 Leuven",
+    "officePhone": "+32 (0)16 66 14 49"
+   },
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Johan Heyrman",
+    "address": "Padoekstraat 6 bus 105\nB-9000 Gent",
+    "officePhone": "+32 (0)9 329 90 60"
+   },
+   {
+    "city": "Delft",
+    "office": "delft",
+    "name": "Sander Bisschop",
+    "address": "Rotterdamseweg 183c\nkamer 0.19 B\nNL-2629 HD Delft",
+    "officePhone": "+31 (0)15 268 26 14"
+   },
+   {
+    "city": "Louvain-la-Neuve",
+    "office": "louvain-la-neuve",
+    "name": "Olivier van de Werve",
+    "address": "Rue du Bosquet 15A\nB-1348 Louvain-la-Neuve",
+    "officePhone": "+32 (0)10 39 01 19"
+   },
+   {
+    "city": "Eindhoven",
+    "office": "eindhoven",
+    "name": "Koen Broers",
+    "address": "High Tech Campus 83\nNL-5656 AG Eindhoven",
+    "officePhone": "+31(0)61 550 40 81"
+   },
+   {
+    "city": "Enschede",
+    "office": "enschede",
+    "name": "Sjors Van Tongeren",
+    "address": "Hengelosestraat 500\nNL-7521 AN Enschede",
+    "officePhone": "+31(0)62 849 80 24"
+   },
+   {
+    "city": "Utrecht",
+    "office": "utrecht",
+    "name": "Tom Wisman",
+    "address": "Papendorpseweg 97\n3528 BJ Utrecht",
+    "officePhone": "+31(0)63 450 05 29"
+   },
+   {
+    "city": "Lille",
+    "office": "lille",
+    "name": "Guillaume Jalo",
+    "address": "14 rue du vieux Faubourg\nF-59800 Lille",
+    "officePhone": "+33 (0)7 86 36 17 15"
+   },
+   {
+    "city": "Paris",
+    "office": "paris",
+    "name": "Clarent Chemin",
+    "address": "80 rue Gallieni\nF-92100 Boulogne Billancourt",
+    "officePhone": "+33 (0)6 25 61 39 03"
+   },
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Jo Tossyn",
+    "address": "Grauwmeer 1 bus 45\nB-3001 Leuven",
+    "officePhone": "+32 (0)16 66 14 49"
+   },
+   {
+    "city": "Eindhoven",
+    "office": "eindhoven",
+    "name": "Jeroen Galama",
+    "address": "High Tech Campus 83\nNL-5656 AG Eindhoven",
+    "officePhone": "+31(0)61 550 40 81"
+   },
+   {
+    "city": "Cologne",
+    "office": "cologne",
+    "name": "Ruud Verschuren",
+    "address": "Butzweilerhofallee 3\n50829 Köln",
+    "officePhone": "+49 (0)151 18 18 9699"
+   },
+   {
+    "city": "Zwolle",
+    "office": "zwolle",
+    "name": "Fréderic Exelmans",
+    "address": "Dokter van Deenweg 162\nNL-8025 BM Zwolle",
+    "officePhone": "+31(0)68 285 88 73"
+   },
+   {
+    "city": "Stuttgart",
+    "office": "stuttgart",
+    "name": "Ruud Verschuren",
+    "address": "",
+    "officePhone": "+49 (0)151 18 18 9699"
+   },
+   {
+    "city": "Darmstadt",
+    "office": "darmstadt",
+    "name": "Ruud Verschuren",
+    "address": "",
+    "officePhone": "+49 (0)151 18 18 9699"
+   }
+  ],
+  "test-certification": [
+   {
+    "city": "Erpe-Mere",
+    "office": "erpe-mere",
+    "name": "Kristof Van Impe",
+    "address": "Joseph Cardijnstraat 21\nB-9420 Erpe-Mere",
+    "officePhone": "+32 (0)53 43 23 04"
+   },
+   {
+    "city": "Erpe-Mere",
+    "office": "erpe-mere",
+    "name": "Ivan Malfait",
+    "address": "Joseph Cardijnstraat 21\nB-9420 Erpe-Mere",
+    "officePhone": "+32 (0)53 43 23 04"
+   },
+   {
+    "city": "Erpe-Mere",
+    "office": "erpe-mere",
+    "name": "Peter Bodequin",
+    "address": "Joseph Cardijnstraat 21\nB-9420 Erpe-Mere",
+    "officePhone": "+32 (0)53 43 23 04"
+   },
+   {
+    "city": "Louvain-la-Neuve",
+    "office": "louvain-la-neuve",
+    "name": "Frank Vandenbroecke",
+    "address": "Avenue Alexander Fleming 2\nB-1348 Louvain-la-Neuve",
+    "officePhone": "+32 (0)10 28 02 30"
+   }
+  ],
+  "pcb-assembly": [
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Friedel Plasqui",
+    "address": "Brusselsesteenweg 708\nB-9050 Gentbrugge",
+    "officePhone": "+32 (0)9 231 07 90"
+   },
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Peter Bodequin",
+    "address": "Brusselsesteenweg 708\nB-9050 Gentbrugge",
+    "officePhone": "+32 (0)9 231 07 90"
+   },
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Quentin Devroe",
+    "address": "Engels Plein 35 bus 0108\nB-3000 Leuven",
+    "officePhone": "+32 (0)16 44 14 14"
+   },
+   {
+    "city": "Leuven",
+    "office": "leuven",
+    "name": "Koen Boogaerts",
+    "address": "Engels Plein 35 bus 0108\nB-3000 Leuven",
+    "officePhone": "+32 (0)16 44 14 14"
+   },
+   {
+    "city": "Aachen",
+    "office": "aachen",
+    "name": "Dieter Dalle",
+    "address": "Charlottenburger Allee 61\n52068 Aachen",
+    "officePhone": "+49 (0)170 63 77 392"
+   },
+   {
+    "city": "Essen",
+    "office": "essen",
+    "name": "Thomas Tillmann",
+    "address": "Schnabelstr. 11\n45134 Essen",
+    "officePhone": "+49 155 10 212 433"
+   },
+   {
+    "city": "Erpe-Mere",
+    "office": "erpe-mere",
+    "name": "Johan De Temmerman",
+    "address": "Joseph Cardijnstraat 31\nB-9420 Erpe-Mere",
+    "officePhone": "+32 (0)53 70 78 98"
+   },
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Steff Moorthamer",
+    "address": "Brusselsesteenweg 708\nB-9050 Gentbrugge",
+    "officePhone": "+32 (0)9 231 07 90"
+   },
+   {
+    "city": "Turnhout",
+    "office": "turnhout",
+    "name": "Bart Van Dun",
+    "address": "Slachthuisstraat 112 Bus 4\nB-2300 Turnhout",
+    "officePhone": "+32 (0)14 63 89 08"
+   },
+   {
+    "city": "Goes",
+    "office": "goes",
+    "name": "André van der Graaf",
+    "address": "Nijverheidsstraat 14\nNL-4458 AV Eindewege",
+    "officePhone": "+31 (0)113 34 48 80"
+   },
+   {
+    "city": "Louvain-la-Neuve",
+    "office": "louvain-la-neuve",
+    "name": "Jean-François Lemaître",
+    "address": "Rue Laid Burniat 6\nB-1348 Louvain-la-Neuve",
+    "officePhone": "+32 (0)10 39 20 90"
+   },
+   {
+    "city": "Paris",
+    "office": "paris",
+    "name": "Vincent Pouvreau",
+    "address": "12 Avenue des Prés\nF-78180 Montigny-Le-Bretonneux",
+    "officePhone": "+33 (0)6 85 21 92 47"
+   },
+   {
+    "city": "Lille",
+    "office": "lille",
+    "name": "Thierry D’Haeyer",
+    "address": "14 Rue Vieux Faubourg\nF-59800 Lille",
+    "officePhone": null
+   },
+   {
+    "city": "Turnhout",
+    "office": "turnhout",
+    "name": "Toon Chaerle",
+    "address": "Slachthuisstraat 112 Bus 4\nB-2300 Turnhout",
+    "officePhone": "+32 (0)14 63 89 08"
+   }
+  ],
+  "service-maintenance": [
+   {
+    "city": "Goes",
+    "office": "goes",
+    "name": "André van der Graaf",
+    "address": "Nijverheidsstraat 14\nNL-4458 AV Eindewege",
+    "officePhone": "+31 (0)113 34 48 80"
+   },
+   {
+    "city": "Goes",
+    "office": "goes",
+    "name": "Wim Quist",
+    "address": "Nijverheidsstraat 14\nNL-4458 AV Eindewege",
+    "officePhone": "+31 (0)113 246046"
+   }
+  ],
+  "product-design": [
+   {
+    "city": "Gent",
+    "office": "gent",
+    "name": "Dimitri De Martelaere",
+    "address": "Pars Pro Toto\nSnepkaai 5\nB-9000 Gent",
+    "officePhone": null
+   }
+  ]
+ },
  "jobs": {
   "electronics-engineer-cologne": "Ruud Verschuren",
   "embedded-software-engineer-cologne": "Ruud Verschuren",
@@ -142,5 +680,10 @@
   "technicus-ei": "Wim Quist",
   "technische-projectleider-ei": "Wim Quist"
  },
- "source": "dekimo.com/jobs vacancy pages, captured 2026-12-05. Contact = person the vacancy text asks to email (else the page's author box)."
+ "jobEmailOverrides": {
+  "embedded-software-engineer-3": "hr.leuven@dekimo.com",
+  "hardware-engineer-leuven": "hr.leuven@dekimo.com",
+  "pcb-layout-engineer-nederland": "hr.leuven@dekimo.com",
+  "hardware-engineer-turnhout": "turnhout@dekimo.com"
+ }
 }

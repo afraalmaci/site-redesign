@@ -114,7 +114,7 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
               </div>
               {contact && (
                 <div className="mt-8 border-t border-[#0b1620]/10 pt-6">
-                  <JobContact contact={contact} text={text} />
+                  <JobContact contact={contact} email={job.contactEmail} text={text} />
                 </div>
               )}
             </LiquidGlass>

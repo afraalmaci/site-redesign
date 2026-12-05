@@ -24,8 +24,10 @@ import { defaultLabels } from "@/lib/labels";
 import { translations, type TranslatedLocale } from "@/content/translations";
 import { careersTranslations } from "@/content/careers-translations";
 import { careersDefaults, defaultTracks, defaultValues } from "@/lib/careers";
+import { servicesPageDefaults, servicesPageTranslations } from "@/lib/services-page";
 import jobsData from "./seed-data/jobs.json" with { type: "json" };
 import contactsData from "./seed-data/contacts.json" with { type: "json" };
+import { serviceContent } from "./seed-data/services-content";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
 const ctx = { disableRevalidate: true };
@@ -114,7 +116,7 @@ async function seed() {
       title: s.title,
       slug: s.slug,
       summary: s.summary,
-      capabilities: s.capabilities.map((label) => ({ label })),
+      // Capabilities are written by seedServiceDetails (step 11).
       image: photo ? mediaByFile.get(fileOf(photo.src)!) : undefined,
       order,
     };
@@ -270,6 +272,9 @@ async function seed() {
 
   // 10. Careers page texts (English defaults + FR/DE/NL).
   await seedCareers(payload);
+
+  // 11. Service pages: details in 4 languages, contacts per location, page texts.
+  await seedServiceDetails(payload);
 }
 
 type JobSeed = (typeof jobsData)["jobs"][number];
@@ -297,13 +302,13 @@ function jobLexical(blocks: JobSeed["body"]) {
   return { root: { ...lexBase, type: "root", children } } as never;
 }
 
-/** Contact persons named on the dekimo.com vacancies, with their portraits. */
+/** Contact persons from dekimo.com's contact pages and vacancies, with their portraits. */
 async function seedContacts(payload: Payload) {
   const dir = path.resolve(process.cwd(), "src/payload/seed-data/people");
   const ids = new Map<string, number>();
-  for (const c of contactsData.contacts) {
+  for (const c of contactsData.people) {
     const photo = c.photo ? (await upsertMedia(payload, c.photo, `Portrait of ${c.name}`, dir)).id : undefined;
-    const data = { name: c.name, email: c.email!, photo };
+    const data = { name: c.name, email: c.email!, phone: c.phone ?? undefined, photo };
     const { docs } = await payload.find({ collection: "contacts", where: { name: { equals: c.name } }, limit: 1, depth: 0 });
     const doc = docs[0]
       ? await payload.update({ collection: "contacts", id: docs[0].id, data, context: ctx })
@@ -317,6 +322,7 @@ async function seedContacts(payload: Payload) {
 async function seedJobs(payload: Payload) {
   const contacts = await seedContacts(payload);
   const jobContact = contactsData.jobs as Record<string, string>;
+  const jobEmail = contactsData.jobEmailOverrides as Record<string, string>;
   const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
   const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
   for (const j of jobsData.jobs) {
@@ -333,6 +339,7 @@ async function seedJobs(payload: Payload) {
       publishedAt: j.publishedAt,
       source: j.source,
       contact: contacts.get(jobContact[j.slug]),
+      contactEmail: jobEmail[j.slug] ?? null,
       _status: "published" as const,
     };
     const { docs } = await payload.find({ collection: "jobs", where: { slug: { equals: j.slug } }, limit: 1, draft: true, depth: 0 });
@@ -422,8 +429,8 @@ async function applyTranslations(payload: Payload, locale: TranslatedLocale) {
   for (const doc of services.docs) {
     const t = tr.services[doc.slug];
     if (!t) continue;
-    const capabilities = (doc.capabilities ?? []).map((c, i) => ({ ...c, label: t.capabilities[i] ?? c.label }));
-    await payload.update({ collection: "services", id: doc.id, ...opts, data: { title: t.title, summary: t.summary, capabilities } });
+    // Capabilities and the rest of the page: seedServiceDetails.
+    await payload.update({ collection: "services", id: doc.id, ...opts, data: { title: t.title, summary: t.summary } });
   }
 
   // Cases (drafts stay drafts)
@@ -485,3 +492,73 @@ async function applyTranslations(payload: Payload, locale: TranslatedLocale) {
 
 await seed();
 process.exit(0);
+
+/** Service pages (dekimo.com/solutions): EN first, then FR/DE/NL onto the same rows. */
+async function seedServiceDetails(payload: Payload) {
+  const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
+  const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
+  const people = await payload.find({ collection: "contacts", depth: 0, pagination: false, select: { name: true } });
+  const personId = new Map(people.docs.map((p) => [p.name, p.id]));
+  const rowsBySlug = contactsData.serviceContacts as Record<string, { office: string; name: string; address: string; officePhone: string | null }[]>;
+
+  // The homepage photo for consultancy is a wide product shot on white; the page uses a board close-up instead.
+  const pageImages: Record<string, number> = {
+    consultancy: (await upsertMedia(payload, "hero-board-scan.jpg", "Close-up scan of a printed circuit board")).id,
+  };
+  for (const locale of Object.keys(translations) as TranslatedLocale[]) {
+    const alt = (translations[locale].media as Record<string, string>)["hero-board-scan.jpg"];
+    if (alt) await payload.update({ collection: "media", id: pageImages.consultancy, locale, data: { alt }, context: ctx });
+  }
+  for (const [slug, byLang] of Object.entries(serviceContent)) {
+    const { docs } = await payload.find({ collection: "services", where: { slug: { equals: slug } }, limit: 1, depth: 0 });
+    if (!docs[0]) throw new Error(`No service "${slug}"`);
+    const en = byLang.en;
+    const contacts = (rowsBySlug[slug] ?? []).map((r) => {
+      const office = officeId.get(r.office);
+      const contact = personId.get(r.name);
+      if (!office || !contact) throw new Error(`Service ${slug}: unknown office "${r.office}" or person "${r.name}"`);
+      return { office, contact, address: r.address, phone: r.officePhone };
+    });
+    const saved = await payload.update({
+      collection: "services",
+      id: docs[0].id,
+      locale: "en",
+      context: ctx,
+      data: {
+        pageImage: pageImages[slug] ?? null,
+        headline: en.headline,
+        intro: en.intro,
+        facts: en.facts,
+        capabilities: en.capabilities.map((c) => ({ label: c.label, description: c.description, points: c.points.map((label) => ({ label })) })),
+        links: en.links,
+        contacts,
+      },
+    });
+    for (const locale of ["fr", "de", "nl"] as const) {
+      const t = byLang[locale];
+      await payload.update({
+        collection: "services",
+        id: saved.id,
+        locale,
+        context: ctx,
+        data: {
+          headline: t.headline,
+          intro: t.intro,
+          facts: (saved.facts ?? []).map((row, i) => ({ ...row, ...t.facts[i] })),
+          capabilities: (saved.capabilities ?? []).map((row, i) => ({
+            ...row,
+            label: t.capabilities[i].label,
+            description: t.capabilities[i].description,
+            points: (row.points ?? []).map((p, k) => ({ ...p, label: t.capabilities[i].points[k] ?? p.label })),
+          })),
+          links: (saved.links ?? []).map((row, i) => ({ ...row, label: t.links[i]?.label ?? row.label })),
+        },
+      });
+    }
+  }
+  await payload.updateGlobal({ slug: "services-page", locale: "en", context: ctx, data: { ...servicesPageDefaults } });
+  for (const [locale, text] of Object.entries(servicesPageTranslations)) {
+    await payload.updateGlobal({ slug: "services-page", locale: locale as TranslatedLocale, context: ctx, data: text });
+  }
+  payload.logger.info(`[seed] service pages: ${Object.keys(serviceContent).length}`);
+}

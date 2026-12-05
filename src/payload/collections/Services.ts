@@ -21,16 +21,113 @@ export const Services: CollectionConfig = {
   },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
-    { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
-    slugField(),
-    { name: "summary", type: "textarea", localized: true, validate: requiredInDefaultLocale },
     {
-      name: "capabilities",
-      type: "array",
-      labels: { singular: "Capability", plural: "Capabilities" },
-      fields: [{ name: "label", type: "text", localized: true, validate: requiredInDefaultLocale }],
+      type: "tabs",
+      tabs: [
+        {
+          label: "Card",
+          description: "How the service appears on the homepage and the services overview.",
+          fields: [
+            { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "summary", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+            { name: "image", type: "upload", relationTo: "media" },
+          ],
+        },
+        {
+          label: "Page",
+          description: "The service's own page.",
+          fields: [
+            {
+              name: "pageImage",
+              type: "upload",
+              relationTo: "media",
+              admin: { description: "Photo on the service page and the overview. Empty = the card photo." },
+            },
+            { name: "headline", type: "text", localized: true, admin: { description: "Big heading at the top. Empty = the summary." } },
+            {
+              name: "intro",
+              type: "textarea",
+              localized: true,
+              admin: { description: "Opening text. An empty line starts a new paragraph." },
+            },
+            {
+              name: "facts",
+              type: "array",
+              maxRows: 4,
+              labels: { singular: "Fact", plural: "Facts" },
+              admin: { description: 'Key figures, e.g. "140.000" + "components per hour".' },
+              fields: [
+                {
+                  type: "row",
+                  fields: [
+                    { name: "value", type: "text", localized: true, validate: requiredInDefaultLocale },
+                    { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+                  ],
+                },
+              ],
+            },
+            {
+              name: "capabilities",
+              type: "array",
+              labels: { singular: "Capability", plural: "Capabilities" },
+              fields: [
+                { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+                { name: "description", type: "textarea", localized: true },
+                {
+                  name: "points",
+                  type: "array",
+                  labels: { singular: "Point", plural: "Points" },
+                  fields: [{ name: "label", type: "text", localized: true, validate: requiredInDefaultLocale }],
+                },
+              ],
+            },
+            {
+              name: "links",
+              type: "array",
+              labels: { singular: "Link", plural: "Links" },
+              admin: { description: "Related websites, e.g. the BGEMC lab or Protoweb." },
+              fields: [
+                {
+                  type: "row",
+                  fields: [
+                    { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+                    { name: "href", type: "text", required: true },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: "Contacts",
+          description: "Who to contact for this service, per location (as on dekimo.com's contact pages).",
+          fields: [
+            {
+              name: "contacts",
+              type: "array",
+              labels: { singular: "Contact", plural: "Contacts" },
+              fields: [
+                {
+                  type: "row",
+                  fields: [
+                    { name: "office", type: "relationship", relationTo: "offices", required: true },
+                    { name: "contact", label: "Person", type: "relationship", relationTo: "contacts", required: true },
+                  ],
+                },
+                {
+                  type: "row",
+                  fields: [
+                    { name: "address", type: "textarea", admin: { description: "Address of this unit." } },
+                    { name: "phone", label: "Office phone", type: "text" },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
-    { name: "image", type: "upload", relationTo: "media" },
+    slugField(),
     { name: "order", type: "number", defaultValue: 0, admin: { position: "sidebar", description: "Lower comes first." } },
   ],
 };

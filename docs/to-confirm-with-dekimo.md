@@ -45,3 +45,19 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 - **LinkedIn:**
   - dekimo.com shows no personal LinkedIn profiles; its "LinkedIn" and "e-mail" buttons only share the vacancy.
   - Each contact now has an optional LinkedIn field. Fill it in the admin under Careers → Contact persons, if the people agree.
+
+## Service pages
+
+- **Content source:** dekimo.com/solutions and its sub-pages, captured 2026-12-05.
+  - Titles, headlines, intros and one-line descriptions use dekimo.com's own FR and DE wording where it exists.
+  - The detail points under each capability (FR/DE), all NL texts, and the "Talk to us" / "Related cases" labels were translated by Claude. File: `src/payload/seed-data/services-content.ts`, `src/lib/services-page.ts`.
+  - dekimo.com's FR product design page is in English; our FR version is a translation.
+- **Inconsistent figures on dekimo.com.** Ask Dekimo which is correct:
+  - PCB series size: "25 – 500.000 pieces/year" (Business profile), "100 up to 100.000 units" (Solutions overview, used on our service card) and "up to 200.000" elsewhere. The service page uses 25 – 500.000.
+  - SMD capacity: 140.000 vs 150.000 components per hour. We use 140.000.
+- **Contact pages on dekimo.com:**
+  - Typo in an email address: `guillaule.jalo@dekimo.com` (probably `guillaume.jalo@`). Shown as on dekimo.com until confirmed.
+  - The development contact list includes "Paris | Thierry D'Haeyer", who is listed for Lille everywhere else. We left that row out.
+  - 40 contact persons in total (service contacts + vacancy contacts). Phone numbers shown are the direct numbers from dekimo.com.
+- **Vacancy email override:** vacancies that ask applicants to write to a shared mailbox (hr.leuven@, turnhout@) now show that address next to the named person. Field: "Email for this vacancy".
+- **Consultancy photo:** the homepage card photo (Lambda-X instruments) is a wide product shot on white, which does not crop well. The service page uses dekimo.com's circuit-board scan instead. Dekimo may want to supply a consultancy photo (people at work).

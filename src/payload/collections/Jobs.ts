@@ -73,6 +73,12 @@ export const Jobs: CollectionConfig = {
       admin: { description: "Shown next to the application form, with email and LinkedIn." },
     },
     {
+      name: "contactEmail",
+      label: "Email for this vacancy",
+      type: "email",
+      admin: { description: "Optional. Replaces the person's own email on this vacancy, e.g. a shared HR mailbox." },
+    },
+    {
       name: "intro",
       type: "textarea",
       admin: { description: "One or two sentences shown at the top of the vacancy and in search results." },

@@ -211,6 +211,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-enovates.jpg": "Le chargeur V2G d'eNovates, conçu par Dekimo, avec et sans sa porte",
       "case-lambda-x.jpg": "Instruments de contrôle de lentilles NIMOevo de Lambda-X",
       "case-dalemans.jpg": "Centrale de détection de gaz et capteur Dalemans",
+      "hero-board-scan.jpg": "Scan en gros plan d'une carte de circuit imprimé",
     },
     nav: { "/services": "Services", "/cases": "Réalisations", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
     footer: {
@@ -390,6 +391,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-enovates.jpg": "Das von Dekimo entwickelte V2G-Ladegerät von eNovates, mit und ohne Tür",
       "case-lambda-x.jpg": "NIMOevo-Linsenprüfgeräte von Lambda-X",
       "case-dalemans.jpg": "Gaswarnzentrale und Sensor von Dalemans",
+      "hero-board-scan.jpg": "Nahaufnahme-Scan einer Leiterplatte",
     },
     nav: { "/services": "Leistungen", "/cases": "Projekte", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
     footer: {
@@ -568,6 +570,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-enovates.jpg": "De V2G-lader van eNovates, ontworpen door Dekimo, met en zonder deur",
       "case-lambda-x.jpg": "NIMOevo-lensinspectie-instrumenten van Lambda-X",
       "case-dalemans.jpg": "Gasdetectiecentrale en sensor van Dalemans",
+      "hero-board-scan.jpg": "Close-up scan van een printplaat",
     },
     nav: { "/services": "Diensten", "/cases": "Cases", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
     footer: {
