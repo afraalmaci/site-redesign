@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
@@ -104,9 +103,7 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
           <h2 id="jobs-title" className="mb-10 border-t border-foreground pt-6 font-display text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-[0.95] tracking-[-0.015em]">
             {text.jobsHeading}
           </h2>
-          <Suspense>
-            <JobBoard jobs={jobs} tracks={tracks} text={text} locale={locale} />
-          </Suspense>
+          <JobBoard jobs={jobs} tracks={tracks} text={text} locale={locale} />
         </div>
       </section>
 

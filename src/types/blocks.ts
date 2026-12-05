@@ -54,6 +54,8 @@ export type CaseStudy = {
   highlights: string[];
   href: string;
   media: Media;
+  /** Client logo, shown when there is no product photo. */
+  logo?: Media;
 };
 
 export type LocationGroup = {

@@ -61,6 +61,7 @@ export function toCase(doc: Case, locale: Locale): CaseStudy {
     highlights: (doc.highlights ?? []).map((h) => t(h.label)),
     href: localizeHref(`/cases/${doc.slug}`, locale),
     media: toMedia(doc.image, doc.client),
+    logo: doc.logo ? toMedia(doc.logo, doc.client) : undefined,
   };
 }
 

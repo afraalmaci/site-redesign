@@ -57,12 +57,39 @@ export const Offices: CollectionConfig = {
         { name: "lon", label: "Longitude", type: "number", admin: { description: "e.g. 3.72 (Gent)." } },
       ],
     },
-    { name: "address", type: "textarea" },
     {
-      type: "row",
+      name: "units",
+      type: "array",
+      labels: { singular: "Unit", plural: "Units" },
+      admin: { description: "The Dekimo units in this city (e.g. Dekimo Gent, Dekimo Experts Gent), shown on the contact page." },
       fields: [
-        { name: "phone", type: "text" },
-        { name: "email", type: "email" },
+        {
+          type: "row",
+          fields: [
+            { name: "name", type: "text", required: true },
+            {
+              name: "type",
+              type: "select",
+              required: true,
+              options: [
+                { label: "Product development & PCB Assembly", value: "development" },
+                { label: "On-site Consultancy", value: "consultancy" },
+                { label: "Test & Certification Lab", value: "lab" },
+                { label: "Partner", value: "partner" },
+              ],
+            },
+          ],
+        },
+        { name: "address", type: "textarea" },
+        {
+          type: "row",
+          fields: [
+            { name: "phone", type: "text" },
+            { name: "email", type: "email" },
+          ],
+        },
+        { name: "contact", label: "Contact person", type: "relationship", relationTo: "contacts" },
+        { name: "source", type: "text", admin: { description: "Page on dekimo.com this came from." } },
       ],
     },
   ],

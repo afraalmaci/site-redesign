@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import type { CareersText } from "@/lib/careers";
 import type { JobSummary } from "@/lib/cms/queries";
 import { fmt } from "@/lib/labels";
 import { cn } from "@/lib/utils";
+import { useQueryParams } from "@/lib/use-query-param";
 
 /** Vacancy list with area and location filters; the filters live in the URL (?track=&city=). */
 export function JobBoard({
@@ -22,20 +22,11 @@ export function JobBoard({
   text: CareersText;
   locale: string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const params = useSearchParams();
-  const track = params.get("track") ?? "";
-  const city = params.get("city") ?? "";
-
-  const set = (key: "track" | "city", value: string) => {
-    // Read the live URL: two quick changes must not overwrite each other.
-    const next = new URLSearchParams(window.location.search);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    const qs = next.toString();
-    router.replace(`${pathname}${qs ? `?${qs}` : ""}#jobs`, { scroll: false });
-  };
+  const query = useQueryParams();
+  const track = query.get("track");
+  const city = query.get("city");
+  // Reads the live URL, so two quick changes don't overwrite each other.
+  const set = (key: "track" | "city", value: string) => query.set({ [key]: value });
 
   const cities = useMemo(
     () => Array.from(new Set(jobs.map((j) => j.city).filter(Boolean))).sort((a, b) => a.localeCompare(b, locale)),

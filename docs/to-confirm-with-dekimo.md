@@ -61,3 +61,41 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - 40 contact persons in total (service contacts + vacancy contacts). Phone numbers shown are the direct numbers from dekimo.com.
 - **Vacancy email override:** vacancies that ask applicants to write to a shared mailbox (hr.leuven@, turnhout@) now show that address next to the named person. Field: "Email for this vacancy".
 - **Consultancy photo:** the homepage card photo (Lambda-X instruments) is a wide product shot on white, which does not crop well. The service page uses dekimo.com's circuit-board scan instead. Dekimo may want to supply a consultancy photo (people at work).
+
+## Case pages
+
+- **Content source:** dekimo.com/cases, 7 cases (eNovates, Lambda-X, Dalemans, Mealhero, Lopos, Ampacimon, BubbleFlush), captured 2026-12-05.
+  - dekimo.com has the cases in English only. The EN story follows dekimo.com's text, lightly edited for readability and split into sections ("The client", "The challenge", "What we did", "The result"). The section headings are ours.
+  - All FR, DE and NL case texts were translated by Claude. File: `src/payload/seed-data/cases-content.ts`.
+  - Card titles, sectors and highlights for Mealhero, Ampacimon and BubbleFlush were written by us from the case text; dekimo.com has no such summaries.
+- **eNovates:** dekimo.com says the chargers are produced "in our assembly plant in Kortrijk", but the Dekimo plant is in Erpe-Mere. We wrote "in our own assembly plant". Ask which is correct.
+- **Photos:** only eNovates, Lambda-X, Dalemans and Mealhero have a photo on dekimo.com. Lopos, Ampacimon and BubbleFlush show the client logo instead. Better product photos would help, especially for the overview grid.
+- **Lopos quote:** the quote from "our colleague Martine" is on dekimo.com. Confirm it may be shown large, with her first name.
+- **Customer consent:** check that the customers are still happy to be shown (some cases date from 2021).
+
+## About page
+
+- **Sources on dekimo.com:**
+  - /mission: statement, the five services and the seven sectors.
+  - /solutions/consultancy/vision: the vision text (shortened) and the domains.
+  - Homepage counters: 480+, 550+, 25 locations, 35+ years.
+  - Footer: "development teams in 19 cities".
+- **Group structure** (Dekimo, Dekimo Experts, Blue Guide EMC Lab, partner Pars Pro Toto): the short descriptions were written by us from the service pages. Ask Dekimo to confirm the wording and whether Pars Pro Toto should be listed as part of "the group".
+- **References:**
+  - dekimo.com/references shows 522 client logos with no names, only file names. Several of those are misspelled or unclear (e.g. "onbekend", which is Dutch for "unknown").
+  - The moving band shows a selection of about 60 clearly identifiable names, in their official spelling. Dekimo should confirm the list, and ideally provide a current, approved list of names they may show.
+- **Translations:** FR, DE and NL were written by Claude. File: `src/lib/about-page.ts`.
+
+## Contact page
+
+- **No /contact page on dekimo.com.** The live site's "Contact" menu leads to six per-service contact pages and 25 location pages. Our /contact combines them: general address (info@dekimo.com), the contact persons per service (same data as the service pages), and all 25 units with address and phone. Confirm this is welcome, and that info@dekimo.com is the right general address.
+- **No contact form**, on purpose (dekimo.com has none either). Can be added later; it would need storage and a GDPR text.
+- **Darmstadt and Stuttgart** (Dekimo Experts) have no address or phone on dekimo.com yet; shown as "New office, address coming soon."
+- **Dekimo Paris** (development, Montigny-le-Bretonneux) has no phone on dekimo.com.
+- **Phone numbers** are copied from the location pages; a few were normalised in format only (e.g. "+31(0)61 550 40 81" → "+31 (0)6 15 50 40 81"). Eindhoven and Enschede share the same number on dekimo.com — confirm.
+- **Fax numbers** (Erpe-Mere, Leuven, Experts Leuven, Experts Louvain-la-Neuve) and the second GSM of Experts Gent are left out.
+- **Counts on dekimo.com disagree with each other**: location pages say "more than 22 locations" / "22 locations" and "more than 480 professionals", while the Contact menu lists 25 units in 19 cities. Experts Eindhoven's page lists "one in Germany (Cologne)", other Experts pages don't. Our page says "25 locations in 19 cities and 5 countries", which matches the menu.
+- **Dekimo Experts Lille** lists Paris vacancies under "Current job opportunities" on dekimo.com.
+- **Founding year**: the Gent location page says Dekimo was founded in 1987 as a spin-off of Ghent University. Not used yet; could go on the About page if confirmed.
+- **Direct contacts on location pages** (Dieter Dalle – Aachen, Mark Patmore – Cambridge, Thomas Tillmann – Essen, Sander Bisschop – Delft) are shown on those unit cards.
+- **Translations:** FR, DE and NL were written by Claude. File: `src/lib/contact-page.ts`.

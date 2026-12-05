@@ -212,6 +212,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-lambda-x.jpg": "Instruments de contrôle de lentilles NIMOevo de Lambda-X",
       "case-dalemans.jpg": "Centrale de détection de gaz et capteur Dalemans",
       "hero-board-scan.jpg": "Scan en gros plan d'une carte de circuit imprimé",
+      "case-mealhero.jpg": "Barquettes de repas Mealhero à côté des bacs du cuiseur vapeur",
     },
     nav: { "/services": "Services", "/cases": "Réalisations", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
     footer: {
@@ -392,6 +393,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-lambda-x.jpg": "NIMOevo-Linsenprüfgeräte von Lambda-X",
       "case-dalemans.jpg": "Gaswarnzentrale und Sensor von Dalemans",
       "hero-board-scan.jpg": "Nahaufnahme-Scan einer Leiterplatte",
+      "case-mealhero.jpg": "Mealhero-Mahlzeitboxen neben den Schalen des Dampfgarers",
     },
     nav: { "/services": "Leistungen", "/cases": "Projekte", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
     footer: {
@@ -571,6 +573,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-lambda-x.jpg": "NIMOevo-lensinspectie-instrumenten van Lambda-X",
       "case-dalemans.jpg": "Gasdetectiecentrale en sensor van Dalemans",
       "hero-board-scan.jpg": "Close-up scan van een printplaat",
+      "case-mealhero.jpg": "Maaltijdboxen van Mealhero naast de bakken van de stomer",
     },
     nav: { "/services": "Diensten", "/cases": "Cases", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
     footer: {

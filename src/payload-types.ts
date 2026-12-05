@@ -109,14 +109,20 @@ export interface Config {
     footer: Footer;
     labels: Label;
     'services-page': ServicesPage;
+    'cases-page': CasesPage;
     careers: Career;
+    'about-page': AboutPage;
+    'contact-page': ContactPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     labels: LabelsSelect<false> | LabelsSelect<true>;
     'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
+    'cases-page': CasesPageSelect<false> | CasesPageSelect<true>;
     careers: CareersSelect<false> | CareersSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -435,9 +441,24 @@ export interface Office {
    * e.g. 3.72 (Gent).
    */
   lon?: number | null;
-  address?: string | null;
-  phone?: string | null;
-  email?: string | null;
+  /**
+   * The Dekimo units in this city (e.g. Dekimo Gent, Dekimo Experts Gent), shown on the contact page.
+   */
+  units?:
+    | {
+        name: string;
+        type: 'development' | 'consultancy' | 'lab' | 'partner';
+        address?: string | null;
+        phone?: string | null;
+        email?: string | null;
+        contact?: (number | null) | Contact;
+        /**
+         * Page on dekimo.com this came from.
+         */
+        source?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -495,10 +516,6 @@ export interface CaseFeatureBlockFields {
 export interface Case {
   id: number;
   client: string;
-  /**
-   * Used in the URL, e.g. "pcb-assembly".
-   */
-  slug: string;
   title?: string | null;
   sector?: string | null;
   services?: (number | Service)[] | null;
@@ -509,7 +526,57 @@ export interface Case {
         id?: string | null;
       }[]
     | null;
-  image: number | Media;
+  /**
+   * Product photo, ideally on white. Empty = the logo is shown.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Client logo.
+   */
+  logo?: (number | null) | Media;
+  sections?:
+    | {
+        title?: string | null;
+        body?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional quote, shown large.
+   */
+  quote?: {
+    text?: string | null;
+    author?: string | null;
+  };
+  /**
+   * Optional link to a video about the case (opens on the video site).
+   */
+  video?: {
+    url?: string | null;
+    label?: string | null;
+  };
+  /**
+   * Used in the URL, e.g. "pcb-assembly".
+   */
+  slug: string;
+  /**
+   * Lower comes first. The first case is featured on /cases.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -932,7 +999,6 @@ export interface ServicesSelect<T extends boolean = true> {
  */
 export interface CasesSelect<T extends boolean = true> {
   client?: T;
-  slug?: T;
   title?: T;
   sector?: T;
   services?: T;
@@ -944,6 +1010,28 @@ export interface CasesSelect<T extends boolean = true> {
         id?: T;
       };
   image?: T;
+  logo?: T;
+  sections?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  quote?:
+    | T
+    | {
+        text?: T;
+        author?: T;
+      };
+  video?:
+    | T
+    | {
+        url?: T;
+        label?: T;
+      };
+  slug?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1086,9 +1174,18 @@ export interface OfficesSelect<T extends boolean = true> {
   types?: T;
   lat?: T;
   lon?: T;
-  address?: T;
-  phone?: T;
-  email?: T;
+  units?:
+    | T
+    | {
+        name?: T;
+        type?: T;
+        address?: T;
+        phone?: T;
+        email?: T;
+        contact?: T;
+        source?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1320,6 +1417,36 @@ export interface ServicesPage {
   createdAt?: string | null;
 }
 /**
+ * Texts around the cases. The cases themselves are under Content → Cases.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases-page".
+ */
+export interface CasesPage {
+  id: number;
+  heading?: string | null;
+  intro?: string | null;
+  filterLabel?: string | null;
+  filterAll?: string | null;
+  /**
+   * {n} = number of cases.
+   */
+  count?: string | null;
+  readCase?: string | null;
+  allCases?: string | null;
+  client?: string | null;
+  sector?: string | null;
+  services?: string | null;
+  nextCase?: string | null;
+  ctaHeading?: string | null;
+  ctaBody?: string | null;
+  ctaLabel?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Texts around the vacancies. Leave a field empty to use the English default.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1412,6 +1539,171 @@ export interface Career {
   errorCvSize?: string | null;
   errorConsent?: string | null;
   errorGeneric?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Key figures, e.g. "480+" + "Professionals".
+   */
+  stats?:
+    | {
+        value?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  offeringsHeading?: string | null;
+  /**
+   * Empty = the default list.
+   */
+  offerings?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  sectorsHeading?: string | null;
+  /**
+   * Empty = the default list.
+   */
+  sectors?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  visionHeading?: string | null;
+  /**
+   * An empty line starts a new paragraph.
+   */
+  visionBody?: string | null;
+  domainsHeading?: string | null;
+  /**
+   * Empty = the default list.
+   */
+  domains?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  groupHeading?: string | null;
+  groupIntro?: string | null;
+  /**
+   * Empty = the default list.
+   */
+  group?:
+    | {
+        name?: string | null;
+        role?: string | null;
+        body?: string | null;
+        /**
+         * Link, e.g. /services/consultancy
+         */
+        href?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  valuesHeading?: string | null;
+  /**
+   * Link to the careers page under the values.
+   */
+  valuesLink?: string | null;
+  /**
+   * Empty = the default list.
+   */
+  values?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  locationsHeading?: string | null;
+  locationsIntro?: string | null;
+  unitDevelopment?: string | null;
+  unitConsultancy?: string | null;
+  unitLab?: string | null;
+  referencesHeading?: string | null;
+  referencesIntro?: string | null;
+  /**
+   * Client names shown in the moving band.
+   */
+  references?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  certificationsHeading?: string | null;
+  /**
+   * Empty = the default list.
+   */
+  certifications?:
+    | {
+        label?: string | null;
+        detail?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Contact persons per topic are edited on each service (Contacts tab). Addresses are edited under Offices → Units.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  generalLabel?: string | null;
+  copy?: string | null;
+  copied?: string | null;
+  generalEmail?: string | null;
+  routerHeading?: string | null;
+  /**
+   * {title} = service.
+   */
+  routerIntro?: string | null;
+  serviceLink?: string | null;
+  /**
+   * {count} = number of contacts.
+   */
+  showAll?: string | null;
+  showLess?: string | null;
+  jobsTab?: string | null;
+  jobsHeading?: string | null;
+  jobsBody?: string | null;
+  jobsCta?: string | null;
+  locationsHeading?: string | null;
+  locationsIntro?: string | null;
+  locationsHint?: string | null;
+  filterAll?: string | null;
+  unitDevelopment?: string | null;
+  unitConsultancy?: string | null;
+  unitLab?: string | null;
+  unitPartner?: string | null;
+  directions?: string | null;
+  addressSoon?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1521,6 +1813,31 @@ export interface ServicesPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases-page_select".
+ */
+export interface CasesPageSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  filterLabel?: T;
+  filterAll?: T;
+  count?: T;
+  readCase?: T;
+  allCases?: T;
+  client?: T;
+  sector?: T;
+  services?: T;
+  nextCase?: T;
+  ctaHeading?: T;
+  ctaBody?: T;
+  ctaLabel?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "careers_select".
  */
 export interface CareersSelect<T extends boolean = true> {
@@ -1591,6 +1908,130 @@ export interface CareersSelect<T extends boolean = true> {
   errorCvSize?: T;
   errorConsent?: T;
   errorGeneric?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  offeringsHeading?: T;
+  offerings?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  sectorsHeading?: T;
+  sectors?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  visionHeading?: T;
+  visionBody?: T;
+  domainsHeading?: T;
+  domains?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  groupHeading?: T;
+  groupIntro?: T;
+  group?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        body?: T;
+        href?: T;
+        id?: T;
+      };
+  valuesHeading?: T;
+  valuesLink?: T;
+  values?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  locationsHeading?: T;
+  locationsIntro?: T;
+  unitDevelopment?: T;
+  unitConsultancy?: T;
+  unitLab?: T;
+  referencesHeading?: T;
+  referencesIntro?: T;
+  references?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  certificationsHeading?: T;
+  certifications?:
+    | T
+    | {
+        label?: T;
+        detail?: T;
+        id?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  generalLabel?: T;
+  copy?: T;
+  copied?: T;
+  generalEmail?: T;
+  routerHeading?: T;
+  routerIntro?: T;
+  serviceLink?: T;
+  showAll?: T;
+  showLess?: T;
+  jobsTab?: T;
+  jobsHeading?: T;
+  jobsBody?: T;
+  jobsCta?: T;
+  locationsHeading?: T;
+  locationsIntro?: T;
+  locationsHint?: T;
+  filterAll?: T;
+  unitDevelopment?: T;
+  unitConsultancy?: T;
+  unitLab?: T;
+  unitPartner?: T;
+  directions?: T;
+  addressSoon?: T;
+  phone?: T;
+  email?: T;
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

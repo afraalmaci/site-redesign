@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import type { Contact, Office, Service } from "@/payload-types";
 import { toMedia } from "@/lib/cms/to-blocks";
-import type { ServicesPageText } from "@/lib/services-page";
 
 type Row = NonNullable<Service["contacts"]>[number];
 
@@ -13,7 +12,7 @@ const initials = (name: string) => {
 const tel = (p: string) => `tel:${p.replace(/\(0\)/g, "").replace(/[^\d+]/g, "")}`;
 
 /** Contact persons per location, as on dekimo.com's contact pages. */
-export function ServiceContacts({ rows, text }: { rows: Row[]; text: ServicesPageText }) {
+export function ServiceContacts({ rows, text }: { rows: Row[]; text: { phone: string; email: string } }) {
   const people = rows.filter((r) => typeof r.contact === "object" && typeof r.office === "object");
   return (
     <ul className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

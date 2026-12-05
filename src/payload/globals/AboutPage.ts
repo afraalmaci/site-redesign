@@ -1,0 +1,84 @@
+import type { Field, GlobalConfig } from "payload";
+import { anyone, isLoggedIn } from "../access";
+import { aboutDefaults, type AboutText } from "../../lib/about-page";
+import { requiredInDefaultLocale } from "../fields";
+import { revalidateGlobalAfterChange } from "../revalidate";
+
+const text = (name: keyof AboutText, opts: { long?: boolean; description?: string } = {}): Field => {
+  const admin = { placeholder: aboutDefaults[name], description: opts.description };
+  return opts.long ? { name, type: "textarea", localized: true, admin } : { name, type: "text", localized: true, admin };
+};
+const t = (name: string): Field => ({ name, type: "text", localized: true, validate: requiredInDefaultLocale });
+const list = (name: string, fields: Field[], description?: string): Field => ({
+  name,
+  type: "array",
+  admin: { description: description ?? "Empty = the default list." },
+  fields,
+});
+
+/** /about. Empty texts and lists fall back to the English defaults. */
+export const AboutPage: GlobalConfig = {
+  slug: "about-page",
+  label: "About page",
+  admin: { group: "Content" },
+  access: { read: anyone, update: isLoggedIn },
+  hooks: { afterChange: [revalidateGlobalAfterChange] },
+  fields: [
+    {
+      type: "tabs",
+      tabs: [
+        {
+          label: "Intro",
+          fields: [
+            text("eyebrow"),
+            text("heading"),
+            text("intro", { long: true }),
+            list("stats", [{ type: "row", fields: [t("value"), t("label")] }], 'Key figures, e.g. "480+" + "Professionals".'),
+            text("offeringsHeading"),
+            list("offerings", [t("label")]),
+            text("sectorsHeading"),
+            list("sectors", [t("label")]),
+          ],
+        },
+        {
+          label: "Vision & group",
+          fields: [
+            text("visionHeading"),
+            text("visionBody", { long: true, description: "An empty line starts a new paragraph." }),
+            text("domainsHeading"),
+            list("domains", [t("label")]),
+            text("groupHeading"),
+            text("groupIntro", { long: true }),
+            list("group", [
+              { type: "row", fields: [t("name"), t("role")] },
+              { name: "body", type: "textarea", localized: true },
+              { name: "href", type: "text", admin: { description: "Link, e.g. /services/consultancy" } },
+            ]),
+            text("valuesHeading"),
+            text("valuesLink", { description: "Link to the careers page under the values." }),
+            list("values", [t("title"), { name: "body", type: "textarea", localized: true }]),
+          ],
+        },
+        {
+          label: "Locations & references",
+          fields: [
+            text("locationsHeading"),
+            text("locationsIntro"),
+            text("unitDevelopment"),
+            text("unitConsultancy"),
+            text("unitLab"),
+            text("referencesHeading"),
+            text("referencesIntro"),
+            list("references", [{ name: "name", type: "text", required: true }], "Client names shown in the moving band."),
+            text("certificationsHeading"),
+            list("certifications", [{ type: "row", fields: [t("label"), t("detail")] }]),
+          ],
+        },
+        {
+          label: "SEO",
+          fields: [text("metaTitle"), text("metaDescription", { long: true })],
+        },
+      ],
+    },
+  ],
+};

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CaseFeatureBlock, CaseStudy } from "@/types/blocks";
@@ -6,6 +5,7 @@ import { Reveal } from "@/components/shared/motion";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { cn } from "@/lib/utils";
 import { defaultLabels } from "@/lib/labels";
+import { CaseVisual } from "@/components/cases/case-visual";
 
 function CaseMeta({ c }: { c: CaseStudy }) {
   return (
@@ -52,13 +52,7 @@ export function CaseFeature({ heading, cases, cta, glass = false, labels = defau
         <Reveal>
           <Link href={lead.href} className="group mt-12 block">
             <div className={cn("relative aspect-[16/9] overflow-hidden bg-white sm:aspect-[20/9]", glass && "rounded-[32px]")}>
-              <Image
-                src={lead.media.src!}
-                alt={lead.media.alt}
-                fill
-                sizes="100vw"
-                className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
-              />
+              <CaseVisual c={lead} sizes="100vw" />
               {glass && <CaseChip label={labels.viewCase} />}
             </div>
             <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:gap-8">
@@ -82,13 +76,7 @@ export function CaseFeature({ heading, cases, cta, glass = false, labels = defau
               <Reveal delay={i * 0.1}>
                 <Link href={c.href} className="group block">
                   <div className={cn("relative aspect-[16/9] overflow-hidden bg-white", glass && "rounded-[28px]")}>
-                    <Image
-                      src={c.media.src!}
-                      alt={c.media.alt}
-                      fill
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
-                    />
+                    <CaseVisual c={c} sizes="(min-width: 768px) 50vw, 100vw" />
                     {glass && <CaseChip label={labels.viewCase} />}
                   </div>
                   <div className="mt-5">

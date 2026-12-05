@@ -5,6 +5,9 @@ import type { Locale } from "@/i18n";
 import { withDefaults } from "@/lib/labels";
 import { careersWithDefaults } from "@/lib/careers";
 import { servicesPageWithDefaults } from "@/lib/services-page";
+import { casesPageWithDefaults } from "@/lib/cases-page";
+import { aboutWithDefaults } from "@/lib/about-page";
+import { contactPageWithDefaults } from "@/lib/contact-page";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -171,7 +174,72 @@ export const getCasesForService = cache(async (serviceId: number, locale: Locale
     where: { services: { contains: serviceId }, _status: { equals: "published" } },
     locale,
     depth: 1,
+    sort: "order",
     limit: 3,
   });
+  return docs;
+});
+
+/** Texts around the case pages, with English defaults. */
+export const getCasesPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return casesPageWithDefaults(await payload.findGlobal({ slug: "cases-page", locale, depth: 0 }));
+});
+
+/** Published cases in display order, with services, photo and logo. */
+export const getCases = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "cases",
+    where: { _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    sort: "order",
+    pagination: false,
+  });
+  return docs;
+});
+
+/** One published case. */
+export const getCase = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "cases",
+    where: { slug: { equals: slug }, _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    limit: 1,
+  });
+  return docs[0] ?? null;
+});
+
+/** /about content, with English defaults. */
+export const getAbout = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return aboutWithDefaults((await payload.findGlobal({ slug: "about-page", locale, depth: 0 })) as unknown as Record<string, unknown>);
+});
+
+/** Offices for the locations section: city, country, units and coordinates. */
+export const getOffices = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "offices",
+    locale,
+    select: { city: true, country: true, types: true, lat: true, lon: true },
+    pagination: false,
+  });
+  return docs;
+});
+
+/** Texts of /contact, with English defaults. */
+export const getContactPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return contactPageWithDefaults(await payload.findGlobal({ slug: "contact-page", locale, depth: 0 }));
+});
+
+/** Offices with their units and unit contact persons (for /contact). */
+export const getOfficeUnits = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({ collection: "offices", locale, depth: 1, pagination: false });
   return docs;
 });
