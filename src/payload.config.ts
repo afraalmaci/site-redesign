@@ -10,6 +10,8 @@ import { Media } from "./payload/collections/Media";
 import { Pages } from "./payload/collections/Pages";
 import { Services } from "./payload/collections/Services";
 import { Cases } from "./payload/collections/Cases";
+import { Header } from "./payload/globals/Header";
+import { Footer } from "./payload/globals/Footer";
 import { defaultLocale, localeLabels, locales } from "./i18n";
 
 const filename = fileURLToPath(import.meta.url);
@@ -25,6 +27,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Pages, Services, Cases, Media, Offices, Users],
+  globals: [Header, Footer],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

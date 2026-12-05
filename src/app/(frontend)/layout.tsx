@@ -3,6 +3,7 @@ import { allFontVariables } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"),
   title: "Dekimo — Redesign",
   description: "Design directions for the Dekimo website redesign.",
   robots: { index: false, follow: false },

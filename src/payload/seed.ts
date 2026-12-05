@@ -9,7 +9,14 @@
 import path from "path";
 import { getPayload, type Payload } from "payload";
 import config from "@payload-config";
-import { cases as siteCases, services as siteServices } from "@/content/site";
+import {
+  cases as siteCases,
+  certifications,
+  company,
+  locationGroups,
+  mainNav,
+  services as siteServices,
+} from "@/content/site";
 import { blocksV2 } from "@/content/v2/home";
 import { blocksV5 } from "@/content/v5/home";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
@@ -187,6 +194,50 @@ async function seed() {
   if (homeId) await payload.update({ collection: "pages", id: homeId, data: home, context: ctx });
   else await payload.create({ collection: "pages", data: home, context: ctx });
   log("homepage published");
+
+  // 5. Offices: one per city; a city can host several kinds of work.
+  const officeTypes = { "Development & PCB Assembly": "development", "On-site Consultancy": "consultancy", "Test & Certification Lab": "lab" } as const;
+  const countries = { BE: "Belgium", NL: "Netherlands", DE: "Germany", FR: "France" } as const;
+  const byCity = new Map<string, { country: keyof typeof countries; types: Set<(typeof officeTypes)[keyof typeof officeTypes]> }>();
+  for (const group of locationGroups) {
+    const type = officeTypes[group.label as keyof typeof officeTypes];
+    for (const c of group.cities) {
+      const entry = byCity.get(c.name) ?? { country: c.country as keyof typeof countries, types: new Set() };
+      entry.types.add(type);
+      byCity.set(c.name, entry);
+    }
+  }
+  for (const [city, { country, types }] of byCity) {
+    const slug = city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+    const data = { name: `Dekimo ${city}`, slug, city, country: countries[country], types: [...types] };
+    const { docs } = await payload.find({ collection: "offices", where: { slug: { equals: slug } }, limit: 1 });
+    if (docs[0]) await payload.update({ collection: "offices", id: docs[0].id, data, context: ctx });
+    else await payload.create({ collection: "offices", data, context: ctx });
+  }
+  log(`offices: ${byCity.size}`);
+
+  // 6. Header and footer.
+  const cta = mainNav.find((n) => n.href === "/contact")!;
+  await payload.updateGlobal({
+    slug: "header",
+    data: { nav: mainNav.filter((n) => n !== cta), cta },
+    context: ctx,
+  });
+  await payload.updateGlobal({
+    slug: "footer",
+    data: {
+      tagline: `${company.tagline}.`,
+      cta: { label: "Start a conversation", href: "/contact" },
+      email: company.email,
+      links: mainNav,
+      social: [{ label: "LinkedIn", url: "https://www.linkedin.com/company/dekimo" }],
+      officesLabel: "Offices",
+      certifications,
+      copyright: "© {year} Dekimo. All rights reserved.",
+    },
+    context: ctx,
+  });
+  log("header & footer");
 }
 
 await seed();

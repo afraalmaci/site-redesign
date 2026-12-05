@@ -96,8 +96,14 @@ export interface Config {
   };
   fallbackLocale:
     ('false' | 'none' | 'null') | false | null | ('en' | 'fr' | 'de' | 'nl') | ('en' | 'fr' | 'de' | 'nl')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    header: Header;
+    footer: Footer;
+  };
+  globalsSelect: {
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+  };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
     collections: CollectionsWidget;
@@ -406,6 +412,7 @@ export interface Office {
   slug: string;
   city?: string | null;
   country?: string | null;
+  types: ('development' | 'consultancy' | 'lab')[];
   address?: string | null;
   phone?: string | null;
   email?: string | null;
@@ -755,6 +762,7 @@ export interface OfficesSelect<T extends boolean = true> {
   slug?: T;
   city?: T;
   country?: T;
+  types?: T;
   address?: T;
   phone?: T;
   email?: T;
@@ -826,6 +834,147 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  nav?:
+    | {
+        label?: string | null;
+        /**
+         * e.g. "/services"
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  /**
+   * Large closing line at the top of the footer.
+   */
+  tagline?: string | null;
+  cta: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href: string;
+  };
+  email: string;
+  /**
+   * Footer menu.
+   */
+  links?:
+    | {
+        label?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  social?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  officesLabel?: string | null;
+  certifications?:
+    | {
+        /**
+         * e.g. "ISO 9001:2015"
+         */
+        label: string;
+        detail?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * {year} is replaced with the current year.
+   */
+  copyright?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  nav?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  tagline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  email?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  social?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  officesLabel?: T;
+  certifications?:
+    | T
+    | {
+        label?: T;
+        detail?: T;
+        id?: T;
+      };
+  copyright?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,4 +1,4 @@
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "payload";
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from "payload";
 
 /**
  * Pages are statically generated. When content changes, regenerate the site
@@ -23,6 +23,11 @@ export const revalidateAfterChange: CollectionAfterChangeHook = async ({ doc, co
 };
 
 export const revalidateAfterDelete: CollectionAfterDeleteHook = async ({ doc, context }) => {
+  await revalidateSite(context);
+  return doc;
+};
+
+export const revalidateGlobalAfterChange: GlobalAfterChangeHook = async ({ doc, context }) => {
   await revalidateSite(context);
   return doc;
 };

@@ -1,39 +1,43 @@
 import { notFound } from "next/navigation";
-import { HeaderGlass } from "@/v6/chrome/header";
-import { FooterV2 } from "@/v2/chrome/footer";
-import { certifications, company, locationGroups, mainNav } from "@/content/site";
-import { isLocale, localizeHref, locales } from "@/i18n";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/footer";
+import { getFooter, getHeader, getOfficeCities } from "@/lib/cms/queries";
+import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
-/**
- * Site chrome for every language. Header/footer content still comes from
- * src/content/site.ts; it moves to Payload globals in a later step.
- */
+type Linkish = { label?: string | null; href?: string | null } | null | undefined;
+const link = (l: Linkish, locale: Locale) =>
+  l?.label && l.href ? { label: l.label, href: localizeHref(l.href, locale) } : undefined;
+
+/** Site chrome for every language. Content: Payload `header` / `footer` globals + Offices. */
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const nav = mainNav.map((n) => ({ ...n, href: localizeHref(n.href, locale) }));
-  const contact = localizeHref("/contact", locale);
+  const [header, footer, cities] = await Promise.all([getHeader(locale), getFooter(locale), getOfficeCities(locale)]);
+
+  const nav = (header.nav ?? []).map((n) => link(n, locale)).filter((n) => !!n);
+  const footerLinks = (footer.links ?? []).map((n) => link(n, locale)).filter((n) => !!n);
 
   return (
     <div lang={locale} className="v2 min-h-svh bg-background font-sans text-foreground">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <HeaderGlass nav={nav} cta={{ label: "Contact", href: contact }} homeHref={`/${locale}`} />
+      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} />
       {children}
-      <div data-tone="dark">
-        <FooterV2
-          tagline={company.tagline}
-          email={company.email}
-          nav={nav}
-          certifications={certifications}
-          locations={locationGroups}
-          contactHref={contact}
-        />
-      </div>
+      <SiteFooter
+        tagline={footer.tagline ?? ""}
+        cta={link(footer.cta, locale)}
+        email={footer.email}
+        links={footerLinks}
+        social={(footer.social ?? []).map((s) => ({ label: s.label, href: s.url }))}
+        officesLabel={footer.officesLabel ?? "Offices"}
+        cities={cities}
+        certifications={(footer.certifications ?? []).map((c) => ({ label: c.label, detail: c.detail ?? undefined }))}
+        copyright={(footer.copyright ?? "").replace("{year}", String(new Date().getFullYear()))}
+      />
     </div>
   );
 }

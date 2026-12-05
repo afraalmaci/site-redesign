@@ -32,3 +32,27 @@ export const getPageSlugs = cache(async () => {
   });
   return docs.map((d) => d.slug);
 });
+
+export const getHeader = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return payload.findGlobal({ slug: "header", locale, depth: 0 });
+});
+
+export const getFooter = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return payload.findGlobal({ slug: "footer", locale, depth: 0 });
+});
+
+/** Unique office cities, alphabetical, in the given language. */
+export const getOfficeCities = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "offices",
+    locale,
+    select: { city: true },
+    pagination: false,
+  });
+  // Sorted here: DB sort on a localized field isn't reliable across languages.
+  const cities = docs.map((d) => d.city).filter((c): c is string => !!c);
+  return Array.from(new Set(cities)).sort((a, b) => a.localeCompare(b, locale));
+});

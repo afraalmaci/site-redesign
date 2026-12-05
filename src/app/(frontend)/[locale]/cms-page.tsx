@@ -7,7 +7,7 @@ import { ServicesShowcase } from "@/v2/blocks/services-showcase";
 import { CaseFeature } from "@/v2/blocks/case-feature";
 import { getPage } from "@/lib/cms/queries";
 import { toBlocks } from "@/lib/cms/to-blocks";
-import type { Locale } from "@/i18n";
+import { locales, type Locale } from "@/i18n";
 
 /** Payload block slug → component. */
 const registry: BlockRegistry = {
@@ -31,8 +31,14 @@ export async function CmsPage({ slug, locale }: { slug: string; locale: Locale }
 export async function cmsMetadata(slug: string, locale: Locale): Promise<Metadata> {
   const page = await getPage(slug, locale);
   if (!page) return {};
+  const path = (l: Locale) => (slug === "home" ? `/${l}` : `/${l}/${slug}`);
   return {
     title: page.meta?.title || `${page.title} — Dekimo`,
     description: page.meta?.description || undefined,
+    // Tell search engines about the other language versions of this page.
+    alternates: {
+      canonical: path(locale),
+      languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
+    },
   };
 }

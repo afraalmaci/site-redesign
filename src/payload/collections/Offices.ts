@@ -7,9 +7,10 @@ export const Offices: CollectionConfig = {
   slug: "offices",
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "country", "city"],
+    defaultColumns: ["name", "city", "country", "types"],
     group: "Company",
   },
+  defaultSort: "city",
   access: {
     read: anyone,
     create: isAdmin,
@@ -31,6 +32,17 @@ export const Offices: CollectionConfig = {
       fields: [
         { name: "city", type: "text", localized: true, validate: requiredInDefaultLocale },
         { name: "country", type: "text", localized: true, validate: requiredInDefaultLocale },
+      ],
+    },
+    {
+      name: "types",
+      type: "select",
+      hasMany: true,
+      required: true,
+      options: [
+        { label: "Development & PCB Assembly", value: "development" },
+        { label: "On-site Consultancy", value: "consultancy" },
+        { label: "Test & Certification Lab", value: "lab" },
       ],
     },
     { name: "address", type: "textarea" },
