@@ -12,7 +12,15 @@ import { cn } from "@/lib/utils";
  * Tone follows whatever is underneath: sections mark themselves with
  * `data-tone="dark"`; everything else counts as light.
  */
-export function HeaderGlass({ nav, cta }: { nav: { label: string; href: string }[]; cta: { label: string; href: string } }) {
+export function HeaderGlass({
+  nav,
+  cta,
+  homeHref = "/v6",
+}: {
+  nav: { label: string; href: string }[];
+  cta: { label: string; href: string };
+  homeHref?: string;
+}) {
   const [tone, setTone] = useState<GlassTone>("dark");
   const [open, setOpen] = useState(false);
   const links = nav.filter((n) => n.href !== cta.href);
@@ -50,7 +58,7 @@ export function HeaderGlass({ nav, cta }: { nav: { label: string; href: string }
         className="mx-auto max-w-[72rem] transition-colors duration-300"
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 sm:h-[60px] sm:pl-6">
-          <Link href="/v6" aria-label="Dekimo home" className="rounded-full">
+          <Link href={homeHref} aria-label="Dekimo home" className="rounded-full">
             <DekimoLogo className="h-7" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">

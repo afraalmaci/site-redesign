@@ -7,13 +7,14 @@ import sharp from "sharp";
 import { Users } from "./payload/collections/Users";
 import { Offices } from "./payload/collections/Offices";
 import { Media } from "./payload/collections/Media";
+import { Pages } from "./payload/collections/Pages";
+import { Services } from "./payload/collections/Services";
+import { Cases } from "./payload/collections/Cases";
+import { defaultLocale, localeLabels, locales } from "./i18n";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-export const locales = ["en", "fr", "de", "nl"] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
@@ -23,14 +24,9 @@ export default buildConfig({
     meta: { titleSuffix: " — Dekimo CMS" },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Offices, Media],
+  collections: [Pages, Services, Cases, Media, Offices, Users],
   localization: {
-    locales: [
-      { label: "English", code: "en" },
-      { label: "Français", code: "fr" },
-      { label: "Deutsch", code: "de" },
-      { label: "Nederlands", code: "nl" },
-    ],
+    locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,
     // Missing translations fall back to English instead of showing empty fields.
     fallback: true,

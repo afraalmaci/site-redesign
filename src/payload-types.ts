@@ -67,9 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    offices: Office;
+    pages: Page;
+    services: Service;
+    cases: Case;
     media: Media;
+    offices: Office;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -77,9 +80,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    offices: OfficesSelect<false> | OfficesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    cases: CasesSelect<false> | CasesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    offices: OfficesSelect<false> | OfficesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -122,54 +128,119 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "pages".
  */
-export interface User {
+export interface Page {
   id: number;
-  name: string;
-  role: 'admin' | 'editor';
+  title?: string | null;
   /**
-   * Editors can only edit content that belongs to these offices.
+   * Used in the URL. "home" is the homepage.
    */
-  offices?: (number | Office)[] | null;
+  slug: string;
+  layout: (HeroBuildBlockFields | StatementBlockFields | ServicesShowcaseBlockFields | CaseFeatureBlockFields)[];
+  meta?: {
+    /**
+     * Defaults to the page title.
+     */
+    title?: string | null;
+    description?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "offices".
+ * via the `definition` "HeroBuildBlockFields".
  */
-export interface Office {
-  id: number;
-  name: string;
+export interface HeroBuildBlockFields {
+  heading?: string | null;
+  intro?: string | null;
+  primaryCta: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href: string;
+  };
+  secondaryCta?: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href?: string | null;
+  };
+  scrollHint?: string | null;
   /**
-   * URL-safe id, e.g. "ghent".
+   * One per lifecycle step of the animation, in order: design, develop, assemble, test.
    */
-  slug: string;
-  city: string;
-  country: string;
-  address?: string | null;
-  phone?: string | null;
-  email?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  stages?:
+    | {
+        title?: string | null;
+        body?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown over the location map at the end of the animation.
+   */
+  closing: {
+    heading?: string | null;
+    body?: string | null;
+    cta: {
+      label?: string | null;
+      /**
+       * Site path like "/contact" (language is added automatically) or a full URL.
+       */
+      href: string;
+    };
+  };
+  /**
+   * What the animation shows, for screen readers.
+   */
+  sceneDescription?: string | null;
+  /**
+   * Apple-style liquid glass panels and rounded photos.
+   */
+  glass?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heroBuild';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBlockFields".
+ */
+export interface StatementBlockFields {
+  /**
+   * One paragraph. Bold words are shown in full black, the rest in grey.
+   */
+  text?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image: number | Media;
+  caption?: string | null;
+  footnote?: string | null;
+  /**
+   * Apple-style liquid glass panels and rounded photos.
+   */
+  glass?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statement';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -180,7 +251,7 @@ export interface Media {
   /**
    * Describe the image for screen readers and SEO.
    */
-  alt: string;
+  alt?: string | null;
   caption?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -222,6 +293,159 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesShowcaseBlockFields".
+ */
+export interface ServicesShowcaseBlockFields {
+  heading?: string | null;
+  intro?: string | null;
+  items?:
+    | {
+        service: number | Service;
+        /**
+         * Optional. Leave empty to use the service's own image.
+         */
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Apple-style liquid glass panels and rounded photos.
+   */
+  glass?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'servicesShowcase';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title?: string | null;
+  /**
+   * Used in the URL, e.g. "pcb-assembly".
+   */
+  slug: string;
+  summary?: string | null;
+  capabilities?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  image?: (number | null) | Media;
+  /**
+   * Lower comes first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseFeatureBlockFields".
+ */
+export interface CaseFeatureBlockFields {
+  heading?: string | null;
+  /**
+   * First one is shown large, the next two below it.
+   */
+  cases: (number | Case)[];
+  cta: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href: string;
+  };
+  /**
+   * Apple-style liquid glass panels and rounded photos.
+   */
+  glass?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'caseFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases".
+ */
+export interface Case {
+  id: number;
+  client: string;
+  /**
+   * Used in the URL, e.g. "pcb-assembly".
+   */
+  slug: string;
+  title?: string | null;
+  sector?: string | null;
+  services?: (number | Service)[] | null;
+  summary?: string | null;
+  highlights?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "offices".
+ */
+export interface Office {
+  id: number;
+  name?: string | null;
+  /**
+   * URL-safe id, e.g. "ghent".
+   */
+  slug: string;
+  city?: string | null;
+  country?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name: string;
+  role: 'admin' | 'editor';
+  /**
+   * Editors can only edit content that belongs to these offices.
+   */
+  offices?: (number | Office)[] | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -245,16 +469,28 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'cases';
+        value: number | Case;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
       } | null)
     | ({
         relationTo: 'offices';
         value: number | Office;
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -300,44 +536,162 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "pages_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  offices?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  layout?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
+        heroBuild?: T | HeroBuildBlockFieldsSelect<T>;
+        statement?: T | StatementBlockFieldsSelect<T>;
+        servicesShowcase?: T | ServicesShowcaseBlockFieldsSelect<T>;
+        caseFeature?: T | CaseFeatureBlockFieldsSelect<T>;
       };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "offices_select".
+ * via the `definition` "HeroBuildBlockFields_select".
  */
-export interface OfficesSelect<T extends boolean = true> {
-  name?: T;
+export interface HeroBuildBlockFieldsSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  primaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  scrollHint?: T;
+  stages?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        href?: T;
+        id?: T;
+      };
+  closing?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  sceneDescription?: T;
+  glass?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBlockFields_select".
+ */
+export interface StatementBlockFieldsSelect<T extends boolean = true> {
+  text?: T;
+  image?: T;
+  caption?: T;
+  footnote?: T;
+  glass?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesShowcaseBlockFields_select".
+ */
+export interface ServicesShowcaseBlockFieldsSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        service?: T;
+        image?: T;
+        id?: T;
+      };
+  glass?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CaseFeatureBlockFields_select".
+ */
+export interface CaseFeatureBlockFieldsSelect<T extends boolean = true> {
+  heading?: T;
+  cases?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  glass?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
   slug?: T;
-  city?: T;
-  country?: T;
-  address?: T;
-  phone?: T;
-  email?: T;
+  summary?: T;
+  capabilities?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  image?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cases_select".
+ */
+export interface CasesSelect<T extends boolean = true> {
+  client?: T;
+  slug?: T;
+  title?: T;
+  sector?: T;
+  services?: T;
+  summary?: T;
+  highlights?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -390,6 +744,47 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "offices_select".
+ */
+export interface OfficesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  city?: T;
+  country?: T;
+  address?: T;
+  phone?: T;
+  email?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  offices?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
       };
 }
 /**

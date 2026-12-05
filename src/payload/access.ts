@@ -15,3 +15,9 @@ export const isAdminOrSelf: Access = ({ req }) => {
   if (hasRole(req, "admin")) return true;
   return { id: { equals: req.user.id } };
 };
+
+/** Drafts are visible to logged-in users only; the public sees published documents. */
+export const publishedOrLoggedIn: Access = ({ req }) => {
+  if (req.user) return true;
+  return { _status: { equals: "published" } };
+};

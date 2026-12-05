@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { RenderBlocks, type BlockRegistry } from "@/blocks/render-blocks";
+import { HeroBuild } from "@/v5/blocks/hero-build";
+import { Statement } from "@/v2/blocks/statement";
+import { ServicesShowcase } from "@/v2/blocks/services-showcase";
+import { CaseFeature } from "@/v2/blocks/case-feature";
+import { getPage } from "@/lib/cms/queries";
+import { toBlocks } from "@/lib/cms/to-blocks";
+import type { Locale } from "@/i18n";
+
+/** Payload block slug → component. */
+const registry: BlockRegistry = {
+  heroBuild: HeroBuild,
+  statement: Statement,
+  servicesShowcase: ServicesShowcase,
+  caseFeature: CaseFeature,
+};
+
+/** Renders a Payload page; shared by the homepage and /[locale]/[slug]. */
+export async function CmsPage({ slug, locale }: { slug: string; locale: Locale }) {
+  const page = await getPage(slug, locale);
+  if (!page) notFound();
+  return (
+    <main id="main">
+      <RenderBlocks blocks={toBlocks(page.layout, locale)} registry={registry} />
+    </main>
+  );
+}
+
+export async function cmsMetadata(slug: string, locale: Locale): Promise<Metadata> {
+  const page = await getPage(slug, locale);
+  if (!page) return {};
+  return {
+    title: page.meta?.title || `${page.title} — Dekimo`,
+    description: page.meta?.description || undefined,
+  };
+}

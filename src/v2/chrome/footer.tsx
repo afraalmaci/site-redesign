@@ -9,12 +9,14 @@ export function FooterV2({
   nav,
   certifications,
   locations,
+  contactHref = "/contact",
 }: {
   tagline: string;
   email: string;
   nav: { label: string; href: string }[];
   certifications: Certification[];
   locations: LocationGroup[];
+  contactHref?: string;
 }) {
   const cities = Array.from(new Set(locations.flatMap((g) => g.cities.map((c) => c.name)))).sort();
   return (
@@ -25,7 +27,7 @@ export function FooterV2({
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
           <Link
-            href="/contact"
+            href={contactHref}
             className="inline-flex h-12 items-center bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--signal)]"
           >
             Start a conversation

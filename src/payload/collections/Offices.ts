@@ -1,3 +1,4 @@
+import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin } from "../access";
 
@@ -16,7 +17,7 @@ export const Offices: CollectionConfig = {
     delete: isAdmin,
   },
   fields: [
-    { name: "name", type: "text", required: true, localized: true },
+    { name: "name", type: "text", localized: true, validate: requiredInDefaultLocale },
     {
       name: "slug",
       type: "text",
@@ -28,8 +29,8 @@ export const Offices: CollectionConfig = {
     {
       type: "row",
       fields: [
-        { name: "city", type: "text", required: true, localized: true },
-        { name: "country", type: "text", required: true, localized: true },
+        { name: "city", type: "text", localized: true, validate: requiredInDefaultLocale },
+        { name: "country", type: "text", localized: true, validate: requiredInDefaultLocale },
       ],
     },
     { name: "address", type: "textarea" },
