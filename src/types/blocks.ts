@@ -5,6 +5,8 @@
  * via props. Each `*Block` type below is designed to map 1:1 onto a Payload
  * CMS block later (`blockType` = Payload block slug, remaining keys = fields).
  */
+import type { UiLabels } from "@/lib/labels";
+import type { MapCity } from "@/v5/scene/map-data";
 
 export type Link = {
   label: string;
@@ -204,6 +206,7 @@ export type Hero3DBlock = {
 };
 
 /** Round 5: board builds itself through the lifecycle, ends in a location map. */
+/* Interface texts and map points are filled in by the CMS adapter; components fall back to defaults. */
 export type HeroBuildBlock = {
   blockType: "heroBuild";
   heading: string;
@@ -217,6 +220,9 @@ export type HeroBuildBlock = {
   sceneDescription: string;
   /** Round 6: overlays sit on liquid-glass panels. */
   glass?: boolean;
+  labels?: UiLabels;
+  /** Locations lit on the closing map (from Offices). */
+  mapCities?: MapCity[];
 };
 
 export type StatementBlock = {
@@ -237,6 +243,7 @@ export type ServicesShowcaseBlock = {
   items: { service: Service; media: Media }[];
   /** Round 6: rounded media with a liquid-glass label over the photo. */
   glass?: boolean;
+  labels?: UiLabels;
 };
 
 export type CaseFeatureBlock = {
@@ -246,6 +253,7 @@ export type CaseFeatureBlock = {
   cta: Link;
   /** Round 6: rounded media with a liquid-glass label over the photo. */
   glass?: boolean;
+  labels?: UiLabels;
 };
 
 export type DirectionMeta = {

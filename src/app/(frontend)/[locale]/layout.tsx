@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
-import { getFooter, getHeader, getOfficeCities } from "@/lib/cms/queries";
+import { getFooter, getHeader, getLabels, getOfficeCities } from "@/lib/cms/queries";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 
 export const dynamicParams = false;
@@ -15,7 +15,12 @@ const link = (l: Linkish, locale: Locale) =>
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [header, footer, cities] = await Promise.all([getHeader(locale), getFooter(locale), getOfficeCities(locale)]);
+  const [header, footer, cities, labels] = await Promise.all([
+    getHeader(locale),
+    getFooter(locale),
+    getOfficeCities(locale),
+    getLabels(locale),
+  ]);
 
   const nav = (header.nav ?? []).map((n) => link(n, locale)).filter((n) => !!n);
   const footerLinks = (footer.links ?? []).map((n) => link(n, locale)).filter((n) => !!n);
@@ -23,9 +28,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <div lang={locale} className="v2 min-h-svh bg-background font-sans text-foreground">
       <a href="#main" className="skip-link">
-        Skip to content
+        {labels.skipToContent}
       </a>
-      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} />
+      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} labels={labels} />
       {children}
       <SiteFooter
         tagline={footer.tagline ?? ""}
@@ -37,6 +42,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         cities={cities}
         certifications={(footer.certifications ?? []).map((c) => ({ label: c.label, detail: c.detail ?? undefined }))}
         copyright={(footer.copyright ?? "").replace("{year}", String(new Date().getFullYear()))}
+        menuLabel={labels.footerMenu}
       />
     </div>
   );

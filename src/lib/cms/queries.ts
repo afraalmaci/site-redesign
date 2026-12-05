@@ -2,6 +2,7 @@ import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Locale } from "@/i18n";
+import { withDefaults } from "@/lib/labels";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -55,4 +56,22 @@ export const getOfficeCities = cache(async (locale: Locale) => {
   // Sorted here: DB sort on a localized field isn't reliable across languages.
   const cities = docs.map((d) => d.city).filter((c): c is string => !!c);
   return Array.from(new Set(cities)).sort((a, b) => a.localeCompare(b, locale));
+});
+
+/** Interface texts for a language, with English defaults for anything empty. */
+export const getLabels = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return withDefaults(await payload.findGlobal({ slug: "labels", locale, depth: 0 }));
+});
+
+/** Offices with coordinates, for the map in the homepage animation. */
+export const getMapCities = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "offices",
+    locale,
+    select: { city: true, lat: true, lon: true },
+    pagination: false,
+  });
+  return docs.flatMap((d) => (typeof d.lat === "number" && typeof d.lon === "number" ? [{ name: d.city ?? "", lat: d.lat, lon: d.lon }] : []));
 });

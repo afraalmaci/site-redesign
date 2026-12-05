@@ -17,6 +17,7 @@ export function SiteFooter({
   cities,
   certifications,
   copyright,
+  menuLabel = "Footer",
 }: {
   tagline: string;
   cta?: NavLink;
@@ -27,6 +28,7 @@ export function SiteFooter({
   cities: string[];
   certifications: { label: string; detail?: string }[];
   copyright: string;
+  menuLabel?: string;
 }) {
   return (
     <footer data-tone="dark" className="bg-[var(--ink)] text-white">
@@ -57,7 +59,7 @@ export function SiteFooter({
           <div className="md:col-span-4">
             <DekimoLogo className="h-8" />
           </div>
-          <nav aria-label="Footer" className="md:col-span-2">
+          <nav aria-label={menuLabel} className="md:col-span-2">
             <ul className="space-y-2.5">
               {[...links, ...social].map((n) => (
                 <li key={n.href}>

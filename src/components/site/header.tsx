@@ -8,6 +8,7 @@ import { LiquidGlass, type GlassTone } from "@/components/glass/liquid-glass";
 import { LanguageMenu, LanguageRow } from "@/components/site/language-switcher";
 import type { Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { defaultLabels, type UiLabels } from "@/lib/labels";
 
 type NavLink = { label: string; href: string };
 
@@ -20,12 +21,12 @@ export function SiteHeader({
   nav,
   cta,
   locale,
-  languageLabel = "Language",
+  labels = defaultLabels,
 }: {
   nav: NavLink[];
   cta?: NavLink;
   locale: Locale;
-  languageLabel?: string;
+  labels?: UiLabels;
 }) {
   const [tone, setTone] = useState<GlassTone>("dark");
   const [open, setOpen] = useState(false);
@@ -66,10 +67,10 @@ export function SiteHeader({
         style={open ? { backgroundColor: "rgb(8 19 29 / 0.86)" } : undefined}
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 sm:h-[60px] sm:pl-6">
-          <Link href={`/${locale}`} aria-label="Dekimo home" className="rounded-full">
+          <Link href={`/${locale}`} aria-label={labels.home} className="rounded-full">
             <DekimoLogo className="h-7" />
           </Link>
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <nav aria-label={labels.mainMenu} className="hidden items-center gap-1 md:flex">
             {links.map((n) => (
               <Link
                 key={n.href}
@@ -84,7 +85,7 @@ export function SiteHeader({
                 {n.label}
               </Link>
             ))}
-            <LanguageMenu locale={locale} tone={dark ? "dark" : "light"} label={languageLabel} />
+            <LanguageMenu locale={locale} tone={dark ? "dark" : "light"} label={labels.language} />
             {cta && (
               <Link
                 href={cta.href}
@@ -102,7 +103,7 @@ export function SiteHeader({
             className="flex size-11 items-center justify-center rounded-full md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? labels.closeMenu : labels.openMenu}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
@@ -110,7 +111,7 @@ export function SiteHeader({
         </div>
         {open && (
           <div id="mobile-nav" className="px-5 pb-5 md:hidden">
-            <nav aria-label="Main mobile">
+            <nav aria-label={labels.mainMenu}>
               {[...links, ...(cta ? [cta] : [])].map((n) => (
                 <Link
                   key={n.href}
@@ -123,7 +124,7 @@ export function SiteHeader({
               ))}
             </nav>
             <div className="border-t border-white/10">
-              <LanguageRow locale={locale} label={languageLabel} onPick={() => setOpen(false)} />
+              <LanguageRow locale={locale} label={labels.language} onPick={() => setOpen(false)} />
             </div>
           </div>
         )}

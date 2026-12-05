@@ -8,12 +8,13 @@ import { ArrowRight } from "lucide-react";
 import type { ServicesShowcaseBlock } from "@/types/blocks";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { cn } from "@/lib/utils";
+import { defaultLabels, moreAbout } from "@/lib/labels";
 
 /**
  * Sticky photograph on the left that changes with the service you're reading
  * on the right. On mobile each service shows its own photo inline.
  */
-export function ServicesShowcase({ heading, intro, items, glass = false }: ServicesShowcaseBlock) {
+export function ServicesShowcase({ heading, intro, items, glass = false, labels = defaultLabels }: ServicesShowcaseBlock) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   const reduce = useReducedMotion();
@@ -129,7 +130,7 @@ export function ServicesShowcase({ heading, intro, items, glass = false }: Servi
                   href={service.href}
                   className="group mt-6 inline-flex items-center gap-2 text-[16px] text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-[6px] hover:decoration-[var(--link)]"
                 >
-                  More about {service.title.toLowerCase()}
+                  {moreAbout(labels, service.title)}
                   <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </li>

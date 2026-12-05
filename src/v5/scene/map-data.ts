@@ -6,7 +6,9 @@
 
 export const MAP_WINDOW = { lonMin: 1.0, lonMax: 9.0, latMin: 48.3, latMax: 53.8 };
 
-export const CITIES: { name: string; lon: number; lat: number }[] = [
+export type MapCity = { name: string; lon: number; lat: number };
+
+export const CITIES: MapCity[] = [
   { name: "Aachen", lon: 6.08, lat: 50.78 },
   { name: "Erpe-Mere", lon: 3.97, lat: 50.93 },
   { name: "Essen", lon: 7.01, lat: 51.46 },

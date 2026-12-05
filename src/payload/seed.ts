@@ -19,6 +19,8 @@ import {
 } from "@/content/site";
 import { blocksV2 } from "@/content/v2/home";
 import { blocksV5 } from "@/content/v5/home";
+import { CITIES } from "@/v5/scene/map-data";
+import { defaultLabels } from "@/lib/labels";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
 const ctx = { disableRevalidate: true };
@@ -209,7 +211,16 @@ async function seed() {
   }
   for (const [city, { country, types }] of byCity) {
     const slug = city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
-    const data = { name: `Dekimo ${city}`, slug, city, country: countries[country], types: [...types] };
+    const point = CITIES.find((p) => p.name === city);
+    const data = {
+      name: `Dekimo ${city}`,
+      slug,
+      city,
+      country: countries[country],
+      types: [...types],
+      lat: point?.lat,
+      lon: point?.lon,
+    };
     const { docs } = await payload.find({ collection: "offices", where: { slug: { equals: slug } }, limit: 1 });
     if (docs[0]) await payload.update({ collection: "offices", id: docs[0].id, data, context: ctx });
     else await payload.create({ collection: "offices", data, context: ctx });
@@ -238,6 +249,10 @@ async function seed() {
     context: ctx,
   });
   log("header & footer");
+
+  // 7. Interface texts (English; other languages fall back until translated).
+  await payload.updateGlobal({ slug: "labels", data: { ...defaultLabels }, context: ctx });
+  log("ui labels");
 }
 
 await seed();

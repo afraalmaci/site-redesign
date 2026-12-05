@@ -5,7 +5,7 @@ import { HeroBuild } from "@/v5/blocks/hero-build";
 import { Statement } from "@/v2/blocks/statement";
 import { ServicesShowcase } from "@/v2/blocks/services-showcase";
 import { CaseFeature } from "@/v2/blocks/case-feature";
-import { getPage } from "@/lib/cms/queries";
+import { getLabels, getMapCities, getPage } from "@/lib/cms/queries";
 import { toBlocks } from "@/lib/cms/to-blocks";
 import { locales, type Locale } from "@/i18n";
 
@@ -19,11 +19,11 @@ const registry: BlockRegistry = {
 
 /** Renders a Payload page; shared by the homepage and /[locale]/[slug]. */
 export async function CmsPage({ slug, locale }: { slug: string; locale: Locale }) {
-  const page = await getPage(slug, locale);
+  const [page, labels, mapCities] = await Promise.all([getPage(slug, locale), getLabels(locale), getMapCities(locale)]);
   if (!page) notFound();
   return (
     <main id="main">
-      <RenderBlocks blocks={toBlocks(page.layout, locale)} registry={registry} />
+      <RenderBlocks blocks={toBlocks(page.layout, locale, { labels, mapCities })} registry={registry} />
     </main>
   );
 }

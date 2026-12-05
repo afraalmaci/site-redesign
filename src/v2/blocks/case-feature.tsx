@@ -5,6 +5,7 @@ import type { CaseFeatureBlock, CaseStudy } from "@/types/blocks";
 import { Reveal } from "@/components/shared/motion";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { cn } from "@/lib/utils";
+import { defaultLabels } from "@/lib/labels";
 
 function CaseMeta({ c }: { c: CaseStudy }) {
   return (
@@ -29,7 +30,7 @@ function CaseChip({ label }: { label: string }) {
 }
 
 /** Product photography on white, like a catalogue; one lead case, two following. */
-export function CaseFeature({ heading, cases, cta, glass = false }: CaseFeatureBlock) {
+export function CaseFeature({ heading, cases, cta, glass = false, labels = defaultLabels }: CaseFeatureBlock) {
   const [lead, ...rest] = cases;
   return (
     <section aria-labelledby="cases-title" className="bg-[var(--paper)]">
@@ -58,7 +59,7 @@ export function CaseFeature({ heading, cases, cta, glass = false }: CaseFeatureB
                 sizes="100vw"
                 className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
               />
-              {glass && <CaseChip label="View case" />}
+              {glass && <CaseChip label={labels.viewCase} />}
             </div>
             <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-4">
@@ -88,7 +89,7 @@ export function CaseFeature({ heading, cases, cta, glass = false }: CaseFeatureB
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
                     />
-                    {glass && <CaseChip label="View case" />}
+                    {glass && <CaseChip label={labels.viewCase} />}
                   </div>
                   <div className="mt-5">
                     <CaseMeta c={c} />

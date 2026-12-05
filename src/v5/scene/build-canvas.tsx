@@ -17,7 +17,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { MotionValue } from "motion/react";
 import { BOARD, MAIN, PARTS, makePassives, makeTraces, pinsOf } from "@/v4/scene/layout";
-import { CITIES, COUNTRIES, inPoly, project, unproject } from "./map-data";
+import { CITIES, COUNTRIES, MAP_WINDOW, inPoly, project, unproject, type MapCity } from "./map-data";
 import { T } from "./timeline";
 
 const INK = "#08131d";
@@ -497,7 +497,7 @@ function Pulses({ progress, reduced }: { progress: MotionValue<number>; reduced:
 const N = 48;
 const DIE = 1.5;
 
-function DieMap({ progress, reduced }: { progress: MotionValue<number>; reduced: boolean }) {
+function DieMap({ progress, reduced, cities: cityList }: { progress: MotionValue<number>; reduced: boolean; cities: MapCity[] }) {
   const group = useRef<THREE.Group>(null);
   const cellsRef = useRef<THREE.InstancedMesh>(null);
   const sparkRef = useRef<THREE.InstancedMesh>(null);
@@ -509,23 +509,23 @@ function DieMap({ progress, reduced }: { progress: MotionValue<number>; reduced:
     const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     const cells: { x: number; z: number; land: number; delay: number }[] = [];
     const sparks: { x: number; z: number; phase: number }[] = [];
+    const city = cityList.map((c) => project(c.lon, c.lat));
     for (let i = 0; i < N; i++)
       for (let j = 0; j < N; j++) {
         const x = -DIE / 2 + cell * (i + 0.5);
         const z = -DIE / 2 + cell * (j + 0.5);
         const ll = unproject(x / DIE, z / DIE);
         const land = COUNTRIES.findIndex((poly) => inPoly(ll, poly));
-        const city = CITIES.map((c) => project(c.lon, c.lat));
         const dNearest = Math.min(...city.map((c) => Math.hypot(c.x * DIE - x, c.z * DIE - z)));
         cells.push({ x, z, land, delay: Math.min(1, dNearest / (DIE * 0.6)) * 0.7 + r() * 0.3 });
         if (r() < 0.06) sparks.push({ x, z, phase: r() * Math.PI * 2 });
       }
-    const cities = CITIES.map((c) => {
+    const cities = cityList.map((c) => {
       const { x, z } = project(c.lon, c.lat);
       return { x: x * DIE, z: z * DIE };
     });
     return { cells, sparks, cities };
-  }, [cell]);
+  }, [cell, cityList]);
 
   const mats = useMemo(
     () => ({
@@ -678,7 +678,24 @@ function ChipLight({ progress }: { progress: MotionValue<number> }) {
 
 /* ---------------- canvas ---------------- */
 
-export default function BuildCanvas({ progress, reduced }: { progress: MotionValue<number>; reduced: boolean }) {
+/** Only points inside the map window can light up on the die. */
+const onMap = (c: MapCity) =>
+  c.lon >= MAP_WINDOW.lonMin && c.lon <= MAP_WINDOW.lonMax && c.lat >= MAP_WINDOW.latMin && c.lat <= MAP_WINDOW.latMax;
+
+export default function BuildCanvas({
+  progress,
+  reduced,
+  cities = CITIES,
+}: {
+  progress: MotionValue<number>;
+  reduced: boolean;
+  /** Locations that light up on the closing map (default: the 16 from dekimo.com). */
+  cities?: MapCity[];
+}) {
+  const mapCities = useMemo(() => {
+    const visible = cities.filter(onMap);
+    return visible.length ? visible : CITIES;
+  }, [cities]);
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -707,7 +724,7 @@ export default function BuildCanvas({ progress, reduced }: { progress: MotionVal
 
       <Board progress={progress} />
       <Pulses progress={progress} reduced={reduced} />
-      <DieMap progress={progress} reduced={reduced} />
+      <DieMap progress={progress} reduced={reduced} cities={mapCities} />
       <Rig progress={progress} reduced={reduced} />
     </Canvas>
   );

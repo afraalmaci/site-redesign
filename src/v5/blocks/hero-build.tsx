@@ -19,6 +19,7 @@ import type { HeroBuildBlock } from "@/types/blocks";
 import { T } from "@/v5/scene/timeline";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { cn } from "@/lib/utils";
+import { defaultLabels, fmt, moreAbout, type UiLabels } from "@/lib/labels";
 
 const BuildCanvas = dynamic(() => import("@/v5/scene/build-canvas"), { ssr: false });
 
@@ -47,6 +48,7 @@ function StageCard({
   p,
   active,
   glass,
+  labels,
 }: {
   stage: HeroBuildBlock["stages"][number];
   index: number;
@@ -54,12 +56,13 @@ function StageCard({
   p: MotionValue<number>;
   active: boolean;
   glass?: boolean;
+  labels: UiLabels;
 }) {
   const style = useWindow(p, STAGE_WINDOWS[index]);
   const content = (
     <>
       <p className="text-sm text-white/60">
-        {index + 1} of {total}
+        {fmt(labels.stepCounter, { n: index + 1, total })}
       </p>
       <h2 className="mt-1 font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-none text-white">{stage.title}</h2>
       <p className="mt-3 text-[17px] leading-relaxed text-white/80">{stage.body}</p>
@@ -68,7 +71,7 @@ function StageCard({
         tabIndex={active ? 0 : -1}
         className="group pointer-events-auto mt-4 inline-flex items-center gap-2 text-[16px] text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
       >
-        More about {stage.title.toLowerCase()}
+        {moreAbout(labels, stage.title)}
         <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
       </Link>
     </>
@@ -103,6 +106,8 @@ export function HeroBuild({
   closing,
   sceneDescription,
   glass = false,
+  labels = defaultLabels,
+  mapCities,
 }: HeroBuildBlock) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() === true;
@@ -145,14 +150,14 @@ export function HeroBuild({
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div style={{ clipPath: still ? undefined : clip }} className="absolute inset-0 bg-[var(--ink)]">
-          {webgl && <BuildCanvas progress={p} reduced={reduce} />}
+          {webgl && <BuildCanvas progress={p} reduced={reduce} cities={mapCities} />}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,rgb(8_19_29/0.8),transparent)]" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(8_19_29/0.85),transparent)]" />
 
           {!still && (
             <div className="pointer-events-none absolute inset-0">
               {stages.map((s, i) => (
-                <StageCard key={s.title} stage={s} index={i} total={stages.length} p={p} active={stageIdx === i} glass={glass} />
+                <StageCard key={s.title} stage={s} index={i} total={stages.length} p={p} active={stageIdx === i} glass={glass} labels={labels} />
               ))}
 
               {/* lifecycle progress, bottom right */}

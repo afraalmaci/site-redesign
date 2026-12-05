@@ -5,6 +5,11 @@
 import type { Case, Media as MediaDoc, Page, Service as ServiceDoc } from "@/payload-types";
 import type { Block, CaseStudy, Link, Media, Service } from "@/types/blocks";
 import { localizeHref, type Locale } from "@/i18n";
+import type { UiLabels } from "@/lib/labels";
+import type { MapCity } from "@/v5/scene/map-data";
+
+/** Site-wide data some blocks need besides their own fields. */
+export type BlockContext = { labels: UiLabels; mapCities: MapCity[] };
 
 type Populated<T> = T | number | null | undefined;
 const isDoc = <T extends object>(v: Populated<T>): v is T => typeof v === "object" && v !== null;
@@ -72,7 +77,7 @@ function toSegments(value: { root: { children: LexicalNode[] } } | null | undefi
   return segments;
 }
 
-export function toBlocks(layout: Page["layout"], locale: Locale): Block[] {
+export function toBlocks(layout: Page["layout"], locale: Locale, { labels, mapCities }: BlockContext): Block[] {
   return layout.flatMap((b): Block[] => {
     switch (b.blockType) {
       case "heroBuild":
@@ -88,6 +93,8 @@ export function toBlocks(layout: Page["layout"], locale: Locale): Block[] {
             closing: { heading: t(b.closing.heading), body: t(b.closing.body), cta: toLink(b.closing.cta, locale)! },
             sceneDescription: t(b.sceneDescription),
             glass: b.glass ?? false,
+            labels,
+            mapCities,
           },
         ];
       case "statement": {
@@ -116,6 +123,7 @@ export function toBlocks(layout: Page["layout"], locale: Locale): Block[] {
                 return { service: toService(service, locale), media: toMedia(it.image ?? service.image, t(service.title)) };
               }),
             glass: b.glass ?? false,
+            labels,
           },
         ];
       case "caseFeature": {
@@ -128,6 +136,7 @@ export function toBlocks(layout: Page["layout"], locale: Locale): Block[] {
             cases: cases.map((c) => toCase(c, locale)),
             cta: toLink(b.cta, locale)!,
             glass: b.glass ?? false,
+            labels,
           },
         ];
       }

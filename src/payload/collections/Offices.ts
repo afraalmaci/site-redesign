@@ -45,6 +45,18 @@ export const Offices: CollectionConfig = {
         { label: "Test & Certification Lab", value: "lab" },
       ],
     },
+    {
+      type: "row",
+      fields: [
+        {
+          name: "lat",
+          label: "Latitude",
+          type: "number",
+          admin: { description: "For the map in the homepage animation, e.g. 51.05 (Gent)." },
+        },
+        { name: "lon", label: "Longitude", type: "number", admin: { description: "e.g. 3.72 (Gent)." } },
+      ],
+    },
     { name: "address", type: "textarea" },
     {
       type: "row",
