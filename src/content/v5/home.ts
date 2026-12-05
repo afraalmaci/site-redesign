@@ -1,6 +1,6 @@
 /**
  * Round 5 homepage: the board builds itself through Dekimo's lifecycle,
- * the camera dives into the chip and the die becomes a map of 19 locations.
+ * the camera dives into the chip and the die becomes a map of Dekimo's locations.
  * Sections below the hero come from round 2.
  */
 import type { Block, DirectionMeta } from "@/types/blocks";
@@ -11,7 +11,7 @@ export const metaV5: DirectionMeta = {
   id: "v5",
   name: "Round 5 — the board builds itself, the chip becomes the map",
   concept:
-    "Scrolling is Dekimo's lifecycle. A blueprint of the board sits under the headline (Product design); the solder mask fades in and copper routes grow out of the chip (Development); components drop into place like a pick-and-place machine (PCB Assembly); signals start to flow and EMC field rings sweep the board (Test & Certification). Then the camera dives into the chip, the package dissolves, and the silicon re-lights as a pixel map of Belgium, the Netherlands, Germany, France and the UK with Dekimo's 19 locations glowing: inside the chip, there are people.",
+    "Scrolling is Dekimo's lifecycle. A blueprint of the board sits under the headline (Product design); the solder mask fades in and copper routes grow out of the chip (Development); components drop into place like a pick-and-place machine (PCB Assembly); signals start to flow and EMC field rings sweep the board (Test & Certification). Then the camera dives into the chip, the package dissolves, and the silicon re-lights as a pixel map of Belgium, the Netherlands, Germany, France and the UK with Dekimo's 19 location cities glowing: inside the chip, there are people.",
   pros: [
     "The hero is also the services overview: each stop names a service and links to it",
     "Shows what Dekimo does instead of telling it; memorable closing moment",
@@ -58,7 +58,7 @@ export const blocksV5: Block[] = [
       },
     ],
     closing: {
-      heading: "480+ professionals.\n19 locations.",
+      heading: "480+ professionals.\n25 locations.",
       body: "In our own offices, or on-site in your team. Across Belgium, the Netherlands, Germany, France and the United Kingdom.",
       cta: { label: "Find your nearest team", href: "/contact" },
     },

@@ -22,15 +22,15 @@ export const company = {
 };
 
 /**
- * NOTE: dekimo.com is inconsistent (homepage counter "385+ employees",
- * mission page "more than 480 professionals"; locations counter shows "1").
- * We use the mission-page figure and the actual number of listed
- * development locations. Confirm with Dekimo before launch.
+ * dekimo.com homepage counters (they animate from a start value; these are the
+ * final data-to-value figures): 480 employees, 25 locations, 550 customers,
+ * 35 years. 25 locations = 11 development/PCBA + 13 consultancy + 1 lab,
+ * spread over 19 cities in 5 countries.
  */
 export const stats: Stat[] = [
   { value: 480, suffix: "+", label: "Professionals" },
-  { value: 518, suffix: "+", label: "Customers" },
-  { value: 19, label: "Locations" },
+  { value: 550, suffix: "+", label: "Customers" },
+  { value: 25, label: "Locations" },
   { value: 5, label: "Countries" },
 ];
 
