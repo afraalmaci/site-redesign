@@ -9,7 +9,9 @@ const pill =
   "inline-flex h-10 items-center gap-2 rounded-full border border-[#0b1620]/15 bg-white px-4 text-[15px] transition-colors hover:border-[#0b1620]/40";
 
 /** Share a vacancy on LinkedIn, by email, or copy its link (as on dekimo.com, plus copy). */
-export function ShareButtons({ url, title, text }: { url: string; title: string; text: CareersText }) {
+type ShareText = Pick<CareersText, "shareHeading" | "shareLinkedIn" | "shareEmail" | "copyLink" | "linkCopied">;
+
+export function ShareButtons({ url, title, text }: { url: string; title: string; text: ShareText }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     await navigator.clipboard.writeText(url);

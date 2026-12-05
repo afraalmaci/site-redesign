@@ -8,6 +8,7 @@ import { servicesPageWithDefaults } from "@/lib/services-page";
 import { casesPageWithDefaults } from "@/lib/cases-page";
 import { aboutWithDefaults } from "@/lib/about-page";
 import { contactPageWithDefaults } from "@/lib/contact-page";
+import { newsPageWithDefaults } from "@/lib/news-page";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -242,4 +243,38 @@ export const getOfficeUnits = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({ collection: "offices", locale, depth: 1, pagination: false });
   return docs;
+});
+
+/** Texts of /news and the article pages, with English defaults. */
+export const getNewsPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return newsPageWithDefaults(await payload.findGlobal({ slug: "news-page", locale, depth: 0 }));
+});
+
+/** Published articles, newest first, without their bodies (for lists). */
+export const getNewsList = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "news",
+    where: { _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    sort: "-date",
+    pagination: false,
+    select: { title: true, excerpt: true, image: true, date: true, slug: true },
+  });
+  return docs;
+});
+
+/** One published article, plus whether it is shown in this language (written in it or translated, no fallback). */
+export const getNewsArticle = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const where = { slug: { equals: slug }, _status: { equals: "published" } } as const;
+  const { docs } = await payload.find({ collection: "news", where, locale, depth: 1, limit: 1 });
+  if (!docs[0]) return null;
+  // Written in this language, or (not English) translated into it. The English fields hold the original.
+  if (docs[0].language === locale) return { article: docs[0], translated: true };
+  if (locale === "en") return { article: docs[0], translated: false };
+  const own = await payload.find({ collection: "news", where, locale, fallbackLocale: false, depth: 0, limit: 1, select: { title: true } });
+  return { article: docs[0], translated: !!own.docs[0]?.title };
 });

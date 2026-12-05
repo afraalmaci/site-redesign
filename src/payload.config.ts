@@ -9,6 +9,7 @@ import { Offices } from "./payload/collections/Offices";
 import { Media } from "./payload/collections/Media";
 import { Pages } from "./payload/collections/Pages";
 import { Services } from "./payload/collections/Services";
+import { News } from "./payload/collections/News";
 import { Cases } from "./payload/collections/Cases";
 import { Jobs } from "./payload/collections/Jobs";
 import { Applications } from "./payload/collections/Applications";
@@ -19,6 +20,7 @@ import { ServicesPage } from "./payload/globals/ServicesPage";
 import { CasesPage } from "./payload/globals/CasesPage";
 import { AboutPage } from "./payload/globals/AboutPage";
 import { ContactPage } from "./payload/globals/ContactPage";
+import { NewsPage } from "./payload/globals/NewsPage";
 import { Header } from "./payload/globals/Header";
 import { Footer } from "./payload/globals/Footer";
 import { Labels } from "./payload/globals/Labels";
@@ -36,8 +38,8 @@ export default buildConfig({
     meta: { titleSuffix: " — Dekimo CMS" },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Pages, Services, Cases, Jobs, Contacts, Applications, CvFiles, Media, Offices, Users],
-  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage],
+  collections: [Pages, Services, Cases, News, Jobs, Contacts, Applications, CvFiles, Media, Offices, Users],
+  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

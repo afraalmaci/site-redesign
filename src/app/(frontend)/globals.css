@@ -286,3 +286,8 @@
 .job-prose li::marker { color: #00a3cc; }
 .job-prose strong { font-weight: 600; color: var(--foreground); }
 .job-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+.job-prose blockquote { margin: 1.75rem 0; padding-left: 1.25rem; border-left: 3px solid #00a3cc; font-style: italic; color: var(--foreground); }
+.job-prose figure img { display: block; }
+/* Consecutive images (news galleries) sit side by side, two per row. */
+.job-prose figure:has(+ figure), .job-prose figure + figure { display: inline-block; width: calc(50% - 0.5rem); margin: 0.5rem 0.25rem; vertical-align: top; }
+.job-prose figure:has(+ figure) img, .job-prose figure + figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; max-height: none; }

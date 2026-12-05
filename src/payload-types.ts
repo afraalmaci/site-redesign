@@ -70,6 +70,7 @@ export interface Config {
     pages: Page;
     services: Service;
     cases: Case;
+    news: News;
     jobs: Job;
     contacts: Contact;
     applications: Application;
@@ -87,6 +88,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     cases: CasesSelect<false> | CasesSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     contacts: ContactsSelect<false> | ContactsSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
@@ -113,6 +115,7 @@ export interface Config {
     careers: Career;
     'about-page': AboutPage;
     'contact-page': ContactPage;
+    'news-page': NewsPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
@@ -123,6 +126,7 @@ export interface Config {
     careers: CareersSelect<false> | CareersSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -583,6 +587,57 @@ export interface Case {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  title?: string | null;
+  /**
+   * One or two sentences for the news overview and search engines.
+   */
+  excerpt?: string | null;
+  /**
+   * Optional intro paragraph, shown larger above the article.
+   */
+  lead?: string | null;
+  /**
+   * Cover image. Without one, a Dekimo visual is shown.
+   */
+  image?: (number | null) | Media;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  date: string;
+  /**
+   * Used in the URL, e.g. "dekimo-cambridge".
+   */
+  slug: string;
+  /**
+   * Language the article is written in. Languages without their own text show it with a note.
+   */
+  language: 'en' | 'fr' | 'de' | 'nl';
+  /**
+   * Original address on dekimo.com (for redirects).
+   */
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "jobs".
  */
 export interface Job {
@@ -752,6 +807,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cases';
         value: number | Case;
+      } | null)
+    | ({
+        relationTo: 'news';
+        value: number | News;
       } | null)
     | ({
         relationTo: 'jobs';
@@ -1032,6 +1091,24 @@ export interface CasesSelect<T extends boolean = true> {
       };
   slug?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  title?: T;
+  excerpt?: T;
+  lead?: T;
+  image?: T;
+  body?: T;
+  date?: T;
+  slug?: T;
+  language?: T;
+  source?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1708,6 +1785,43 @@ export interface ContactPage {
   createdAt?: string | null;
 }
 /**
+ * Texts around the news. Articles are edited under Content → News.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-page".
+ */
+export interface NewsPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  latest?: string | null;
+  filterAll?: string | null;
+  filterOlder?: string | null;
+  /**
+   * {count} = number of articles.
+   */
+  count?: string | null;
+  readMore?: string | null;
+  back?: string | null;
+  moreHeading?: string | null;
+  previous?: string | null;
+  next?: string | null;
+  shareHeading?: string | null;
+  shareLinkedIn?: string | null;
+  shareEmail?: string | null;
+  copyLink?: string | null;
+  linkCopied?: string | null;
+  /**
+   * Shown on articles without their own text in this language. {language} = the language it is written in.
+   */
+  onlyIn?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -2030,6 +2144,35 @@ export interface ContactPageSelect<T extends boolean = true> {
   addressSoon?: T;
   phone?: T;
   email?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-page_select".
+ */
+export interface NewsPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  latest?: T;
+  filterAll?: T;
+  filterOlder?: T;
+  count?: T;
+  readMore?: T;
+  back?: T;
+  moreHeading?: T;
+  previous?: T;
+  next?: T;
+  shareHeading?: T;
+  shareLinkedIn?: T;
+  shareEmail?: T;
+  copyLink?: T;
+  linkCopied?: T;
+  onlyIn?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;

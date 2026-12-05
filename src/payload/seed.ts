@@ -28,6 +28,9 @@ import { servicesPageDefaults, servicesPageTranslations } from "@/lib/services-p
 import { casesPageDefaults, casesPageTranslations } from "@/lib/cases-page";
 import { aboutDefaults, aboutTranslations } from "@/lib/about-page";
 import { contactPageDefaults, contactPageTranslations } from "@/lib/contact-page";
+import { newsPageDefaults, newsPageTranslations } from "@/lib/news-page";
+import { createHash } from "crypto";
+import newsData from "./seed-data/news/news.json";
 import { officeUnits } from "./seed-data/office-units";
 import jobsData from "./seed-data/jobs.json" with { type: "json" };
 import contactsData from "./seed-data/contacts.json" with { type: "json" };
@@ -288,6 +291,9 @@ async function seed() {
 
   // 14. Contact page: units per office (addresses from dekimo.com) and page texts.
   await seedContactPage(payload);
+
+  // 15. News: 43 articles from dekimo.com (English; one also in German) and the page texts.
+  await seedNews(payload);
 }
 
 type JobSeed = (typeof jobsData)["jobs"][number];
@@ -697,4 +703,121 @@ async function seedContactPage(payload: Payload) {
     await payload.updateGlobal({ slug: "contact-page", locale: locale as TranslatedLocale, context: ctx, data: text });
   }
   payload.logger.info(`[seed] contact page: ${officeUnits.length} units`);
+}
+
+type NewsInline = { text?: string; b?: boolean; i?: boolean; href?: string; br?: boolean };
+type NewsBlock = { t: string; c?: NewsInline[]; items?: NewsInline[][]; file?: string; alt?: string };
+type NewsSeed = {
+  slug: string;
+  date: string;
+  title: string;
+  excerpt: string;
+  lead: string;
+  image: string | null;
+  imageAlt: string;
+  body: NewsBlock[];
+  source: string;
+  language: "en" | "fr" | "de" | "nl";
+  translations?: Partial<Record<TranslatedLocale, { title: string; excerpt: string; lead: string; body: NewsBlock[] }>>;
+};
+
+/** Inline runs → Lexical text, line breaks and links (bold = 1, italic = 2). */
+function newsInline(runs: NewsInline[]) {
+  const out: Record<string, unknown>[] = [];
+  let link: { url: string; children: Record<string, unknown>[] } | null = null;
+  for (const r of runs) {
+    const node = r.br ? { type: "linebreak", version: 1 } : { ...lexText(r.text ?? ""), format: (r.b ? 1 : 0) | (r.i ? 2 : 0) };
+    if (r.href && !r.br) {
+      if (!link || link.url !== r.href) {
+        link = { url: r.href, children: [] };
+        out.push({
+          ...lexBase,
+          type: "link",
+          version: 3,
+          fields: { linkType: "custom", url: r.href, newTab: /^https?:/.test(r.href) },
+          children: link.children,
+        });
+      }
+      link.children.push(node);
+    } else {
+      link = null;
+      out.push(node);
+    }
+  }
+  return out;
+}
+
+/** Converted dekimo.com article blocks → Lexical, uploading inline images to Media. */
+async function newsLexical(payload: Payload, slug: string, blocks: NewsBlock[], dir: string, fallbackAlt: string) {
+  const children: Record<string, unknown>[] = [];
+  for (const b of blocks) {
+    if (b.t === "ul" || b.t === "ol") {
+      children.push({
+        ...lexBase,
+        type: "list",
+        listType: b.t === "ol" ? "number" : "bullet",
+        tag: b.t,
+        start: 1,
+        children: (b.items ?? []).map((item, i) => ({ ...lexBase, type: "listitem", value: i + 1, children: newsInline(item) })),
+      });
+    } else if (b.t === "img" && b.file) {
+      const media = await upsertMedia(payload, b.file, b.alt || fallbackAlt, dir);
+      children.push({
+        type: "upload",
+        version: 3,
+        format: "",
+        id: createHash("md5").update(`${slug}/${b.file}`).digest("hex").slice(0, 24),
+        fields: null,
+        relationTo: "media",
+        value: media.id,
+      });
+    } else if (b.t === "h2" || b.t === "h3") {
+      children.push({ ...lexBase, type: "heading", tag: b.t, children: newsInline(b.c ?? []) });
+    } else if (b.t === "quote") {
+      children.push({ ...lexBase, type: "quote", children: newsInline(b.c ?? []) });
+    } else {
+      children.push({ ...lexBase, type: "paragraph", textFormat: 0, children: newsInline(b.c ?? []) });
+    }
+  }
+  return { root: { ...lexBase, type: "root", children } } as never;
+}
+
+async function seedNews(payload: Payload) {
+  const dir = path.resolve(process.cwd(), "src/payload/seed-data/news");
+  for (const n of newsData as NewsSeed[]) {
+    const image = n.image ? (await upsertMedia(payload, n.image, n.imageAlt || n.title, dir)).id : null;
+    const data = {
+      title: n.title,
+      excerpt: n.excerpt,
+      lead: n.lead || null,
+      image,
+      body: await newsLexical(payload, n.slug, n.body, dir, n.title),
+      date: n.date,
+      slug: n.slug,
+      source: n.source,
+      language: n.language,
+      _status: "published" as const,
+    };
+    const { docs } = await payload.find({ collection: "news", where: { slug: { equals: n.slug } }, limit: 1, depth: 0, draft: true });
+    const doc = await (docs[0]
+      ? payload.update({ collection: "news", id: docs[0].id, locale: "en", data, context: ctx })
+      : payload.create({ collection: "news", locale: "en", data, context: ctx })
+    ).catch((e: { data?: { errors?: unknown } }) => {
+      throw new Error(`News "${n.slug}": ${JSON.stringify(e.data?.errors ?? e)}`);
+    });
+    for (const [locale, t] of Object.entries(n.translations ?? {})) {
+      await payload.update({
+        collection: "news",
+        id: doc.id,
+        locale: locale as TranslatedLocale,
+        context: ctx,
+        data: { title: t.title, excerpt: t.excerpt, lead: t.lead || null, body: await newsLexical(payload, n.slug, t.body, dir, n.title), _status: "published" },
+      });
+    }
+  }
+  await payload.updateGlobal({ slug: "news-page", locale: "en", context: ctx, data: { ...newsPageDefaults } });
+  for (const [locale, text] of Object.entries(newsPageTranslations)) {
+    await payload.updateGlobal({ slug: "news-page", locale: locale as TranslatedLocale, context: ctx, data: text });
+  }
+  payload.logger.info(`[seed] news: ${newsData.length} articles`);
 }

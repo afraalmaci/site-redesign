@@ -214,7 +214,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "hero-board-scan.jpg": "Scan en gros plan d'une carte de circuit imprimé",
       "case-mealhero.jpg": "Barquettes de repas Mealhero à côté des bacs du cuiseur vapeur",
     },
-    nav: { "/services": "Services", "/cases": "Réalisations", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
+    nav: { "/services": "Services", "/cases": "Réalisations", "/news": "Actualités", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
     footer: {
       tagline: "Ensemble, nous construisons l'avenir.",
       cta: "Prenons contact",
@@ -395,7 +395,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "hero-board-scan.jpg": "Nahaufnahme-Scan einer Leiterplatte",
       "case-mealhero.jpg": "Mealhero-Mahlzeitboxen neben den Schalen des Dampfgarers",
     },
-    nav: { "/services": "Leistungen", "/cases": "Projekte", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
+    nav: { "/services": "Leistungen", "/cases": "Projekte", "/news": "News", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
     footer: {
       tagline: "Gemeinsam bauen wir die Zukunft.",
       cta: "Kontakt aufnehmen",
@@ -575,7 +575,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "hero-board-scan.jpg": "Close-up scan van een printplaat",
       "case-mealhero.jpg": "Maaltijdboxen van Mealhero naast de bakken van de stomer",
     },
-    nav: { "/services": "Diensten", "/cases": "Cases", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
+    nav: { "/services": "Diensten", "/cases": "Cases", "/news": "Nieuws", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
     footer: {
       tagline: "Samen bouwen we aan de toekomst.",
       cta: "Neem contact op",

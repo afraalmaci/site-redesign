@@ -99,3 +99,17 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 - **Founding year**: the Gent location page says Dekimo was founded in 1987 as a spin-off of Ghent University. Not used yet; could go on the About page if confirmed.
 - **Direct contacts on location pages** (Dieter Dalle – Aachen, Mark Patmore – Cambridge, Thomas Tillmann – Essen, Sander Bisschop – Delft) are shown on those unit cards.
 - **Translations:** FR, DE and NL were written by Claude. File: `src/lib/contact-page.ts`.
+
+## News
+
+- **Source:** all 43 news articles from dekimo.com (WordPress, "news" category, captured 2026-12-05), with their dates, cover images and inline images. The "Overview latest news" post is a listing page, not an article, so it is left out. Old addresses are stored per article (field "source") for the redirect map.
+- **Languages:**
+  - dekimo.com publishes news in one language only; the FR and DE news categories are empty.
+  - Our FR, DE and NL pages show those articles in their original language, with a note such as "This article is only available in English".
+  - The German version of "Dekimo now also sets foot on the German market" was a separate post on dekimo.com. It is now the German version of the same article.
+  - "Dekimo Kortrijk leaves the Dekimo Group" had English, Dutch and French in one post. It is split per language. The Dutch and French **titles** were translated by Claude.
+  - Three older articles are not in English: "Dekimo devient membre de trois associations" (French), "Beursgadget voor WOTS 2020" (Dutch) and "Sander Bisschop wordt de nieuwe Managing Director" (Dutch).
+- **Not taken over:** the embedded Google Maps (location pages will show those), and the "Dutch and French versions below" line.
+- **Dead links on dekimo.com:** the challenge articles link to dekimo.com/challenge/, which returns "Page not found". The homepage links there too. The links are kept as they are; ask Dekimo whether the challenge still exists.
+- **Content to check:** several articles announce events that are now in the past (fairs 2021–2026). That is fine for an archive. Ask whether old event posts should stay.
+- **Translations of the page texts** (FR, DE, NL) were written by Claude. File: `src/lib/news-page.ts`.

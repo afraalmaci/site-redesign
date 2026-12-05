@@ -279,6 +279,7 @@ export const careerTracks = [
 export const mainNav = [
   { label: "Services", href: "/services" },
   { label: "Cases", href: "/cases" },
+  { label: "News", href: "/news" },
   { label: "Careers", href: "/careers" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
