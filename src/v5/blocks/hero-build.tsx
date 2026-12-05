@@ -17,6 +17,8 @@ import {
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { HeroBuildBlock } from "@/types/blocks";
 import { T } from "@/v5/scene/timeline";
+import { LiquidGlass } from "@/components/glass/liquid-glass";
+import { cn } from "@/lib/utils";
 
 const BuildCanvas = dynamic(() => import("@/v5/scene/build-canvas"), { ssr: false });
 
@@ -44,20 +46,18 @@ function StageCard({
   total,
   p,
   active,
+  glass,
 }: {
   stage: HeroBuildBlock["stages"][number];
   index: number;
   total: number;
   p: MotionValue<number>;
   active: boolean;
+  glass?: boolean;
 }) {
   const style = useWindow(p, STAGE_WINDOWS[index]);
-  return (
-    <motion.div
-      style={style}
-      aria-hidden={!active}
-      className="absolute bottom-8 left-5 right-5 max-w-md sm:bottom-12 sm:left-10"
-    >
+  const content = (
+    <>
       <p className="text-sm text-white/60">
         {index + 1} of {total}
       </p>
@@ -71,11 +71,39 @@ function StageCard({
         More about {stage.title.toLowerCase()}
         <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
       </Link>
+    </>
+  );
+  return (
+    <motion.div
+      style={style}
+      aria-hidden={!active}
+      className={cn(
+        "absolute max-w-md",
+        glass ? "bottom-5 left-3 right-3 sm:bottom-10 sm:left-8" : "bottom-8 left-5 right-5 sm:bottom-12 sm:left-10",
+      )}
+    >
+      {glass ? (
+        <LiquidGlass tone="dark" radius={28} bevelDepth={18} className="p-6 sm:p-7">
+          {content}
+        </LiquidGlass>
+      ) : (
+        content
+      )}
     </motion.div>
   );
 }
 
-export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint, stages, closing, sceneDescription }: HeroBuildBlock) {
+export function HeroBuild({
+  heading,
+  intro,
+  primaryCta,
+  secondaryCta,
+  scrollHint,
+  stages,
+  closing,
+  sceneDescription,
+  glass = false,
+}: HeroBuildBlock) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() === true;
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -112,6 +140,7 @@ export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint
     <section
       ref={ref}
       aria-labelledby="hero-title"
+      data-tone="dark"
       className={still ? "relative h-[100svh] min-h-[620px] bg-[var(--ink)]" : "relative h-[680vh] bg-[var(--paper)]"}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
@@ -123,15 +152,16 @@ export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint
           {!still && (
             <div className="pointer-events-none absolute inset-0">
               {stages.map((s, i) => (
-                <StageCard key={s.title} stage={s} index={i} total={stages.length} p={p} active={stageIdx === i} />
+                <StageCard key={s.title} stage={s} index={i} total={stages.length} p={p} active={stageIdx === i} glass={glass} />
               ))}
 
               {/* lifecycle progress, bottom right */}
               <motion.div
                 style={{ opacity: progressOpacity }}
-                className="absolute bottom-12 right-10 hidden w-56 sm:block"
+                className={cn("absolute hidden sm:block", glass ? "bottom-10 right-8 w-72" : "bottom-12 right-10 w-56")}
                 aria-hidden
               >
+                <ProgressShell glass={glass}>
                 <div className="h-px bg-white/20">
                   <motion.div style={{ scaleX: progressScale }} className="h-px origin-left bg-[var(--signal)]" />
                 </div>
@@ -142,14 +172,19 @@ export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint
                     </span>
                   ))}
                 </div>
+                </ProgressShell>
               </motion.div>
 
               {/* closing over the location map */}
               <motion.div
                 style={closingStyle}
                 aria-hidden={!closingActive}
-                className="absolute bottom-10 left-5 right-5 max-w-lg sm:bottom-14 sm:left-10"
+                className={cn(
+                  "absolute max-w-lg",
+                  glass ? "bottom-5 left-3 right-3 sm:bottom-12 sm:left-8" : "bottom-10 left-5 right-5 sm:bottom-14 sm:left-10",
+                )}
               >
+                <PanelShell glass={glass}>
                 <h2 className="whitespace-pre-line font-display text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[0.95] text-white">
                   {closing.heading}
                 </h2>
@@ -162,6 +197,7 @@ export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint
                   {closing.cta.label}
                   <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
+                </PanelShell>
               </motion.div>
             </div>
           )}
@@ -182,14 +218,21 @@ export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint
                 {primaryCta.label}
                 <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              {secondaryCta && (
-                <Link
-                  href={secondaryCta.href}
-                  className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 text-[17px] text-white backdrop-blur-sm transition-colors hover:border-white"
-                >
-                  {secondaryCta.label}
-                </Link>
-              )}
+              {secondaryCta &&
+                (glass ? (
+                  <LiquidGlass tone="dark" className="transition-transform duration-300 hover:scale-[1.03]">
+                    <Link href={secondaryCta.href} className="inline-flex h-12 items-center rounded-full px-6 text-[17px] text-white">
+                      {secondaryCta.label}
+                    </Link>
+                  </LiquidGlass>
+                ) : (
+                  <Link
+                    href={secondaryCta.href}
+                    className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 text-[17px] text-white backdrop-blur-sm transition-colors hover:border-white"
+                  >
+                    {secondaryCta.label}
+                  </Link>
+                ))}
             </div>
           </div>
         </motion.div>
@@ -221,5 +264,24 @@ export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint
         </p>
       </div>
     </section>
+  );
+}
+
+/** Glass wrappers used when `glass` is on; plain fragments otherwise. */
+function PanelShell({ glass, children }: { glass: boolean; children: React.ReactNode }) {
+  if (!glass) return <>{children}</>;
+  return (
+    <LiquidGlass tone="dark" radius={32} bevelDepth={20} className="p-6 sm:p-8">
+      {children}
+    </LiquidGlass>
+  );
+}
+
+function ProgressShell({ glass, children }: { glass: boolean; children: React.ReactNode }) {
+  if (!glass) return <>{children}</>;
+  return (
+    <LiquidGlass tone="dark" radius={20} bevelDepth={10} scale={24} className="px-5 py-4">
+      {children}
+    </LiquidGlass>
   );
 }

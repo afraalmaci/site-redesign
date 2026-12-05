@@ -6,12 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import type { ServicesShowcaseBlock } from "@/types/blocks";
+import { LiquidGlass } from "@/components/glass/liquid-glass";
+import { cn } from "@/lib/utils";
 
 /**
  * Sticky photograph on the left that changes with the service you're reading
  * on the right. On mobile each service shows its own photo inline.
  */
-export function ServicesShowcase({ heading, intro, items }: ServicesShowcaseBlock) {
+export function ServicesShowcase({ heading, intro, items, glass = false }: ServicesShowcaseBlock) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   const reduce = useReducedMotion();
@@ -50,7 +52,7 @@ export function ServicesShowcase({ heading, intro, items }: ServicesShowcaseBloc
           {/* Sticky photo (desktop) */}
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[var(--ink)]">
+              <div className={cn("relative aspect-[4/5] overflow-hidden bg-[var(--ink)]", glass && "rounded-[32px]")}>
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.div
                     key={current.service.slug}
@@ -69,13 +71,27 @@ export function ServicesShowcase({ heading, intro, items }: ServicesShowcaseBloc
                     />
                   </motion.div>
                 </AnimatePresence>
+                {glass && (
+                  <LiquidGlass
+                    tone="dark"
+                    aria-hidden
+                    className="absolute bottom-4 left-4 right-4 flex items-center justify-between px-5 py-3 text-[15px]"
+                  >
+                    <span className="font-medium">{current.service.title}</span>
+                    <span className="tabular-nums text-white/75">
+                      {active + 1} / {items.length}
+                    </span>
+                  </LiquidGlass>
+                )}
               </div>
-              <p className="mt-3 flex justify-between text-sm text-muted-foreground" aria-hidden>
-                <span>{current.service.title}</span>
-                <span className="tabular-nums">
-                  {active + 1} / {items.length}
-                </span>
-              </p>
+              {!glass && (
+                <p className="mt-3 flex justify-between text-sm text-muted-foreground" aria-hidden>
+                  <span>{current.service.title}</span>
+                  <span className="tabular-nums">
+                    {active + 1} / {items.length}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 
@@ -90,8 +106,13 @@ export function ServicesShowcase({ heading, intro, items }: ServicesShowcaseBloc
                 data-index={i}
                 className="border-t border-line py-10 first:border-t-0 first:pt-0 lg:py-16"
               >
-                <div className="relative mb-6 aspect-[3/2] overflow-hidden bg-[var(--paper-2)] lg:hidden">
+                <div className={cn("relative mb-6 aspect-[3/2] overflow-hidden bg-[var(--paper-2)] lg:hidden", glass && "rounded-[24px]")}>
                   <Image src={media.src!} alt={media.alt} fill sizes="100vw" className="object-cover" />
+                  {glass && (
+                    <LiquidGlass tone="dark" aria-hidden className="absolute bottom-3 left-3 px-4 py-2 text-sm tabular-nums">
+                      {i + 1} / {items.length}
+                    </LiquidGlass>
+                  )}
                 </div>
                 <h3
                   className={`font-display text-[clamp(1.9rem,3vw,2.75rem)] font-medium leading-none tracking-[-0.01em] transition-colors duration-500 ${

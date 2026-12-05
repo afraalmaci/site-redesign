@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CaseFeatureBlock, CaseStudy } from "@/types/blocks";
 import { Reveal } from "@/components/shared/motion";
+import { LiquidGlass } from "@/components/glass/liquid-glass";
+import { cn } from "@/lib/utils";
 
 function CaseMeta({ c }: { c: CaseStudy }) {
   return (
@@ -12,8 +14,22 @@ function CaseMeta({ c }: { c: CaseStudy }) {
   );
 }
 
+/** Glass pill that slides in over the photo on hover/focus (decorative; the whole card is the link). */
+function CaseChip({ label }: { label: string }) {
+  return (
+    <LiquidGlass
+      tone="light"
+      aria-hidden
+      className="absolute bottom-4 right-4 flex items-center gap-2 px-4 py-2.5 text-[15px] font-medium opacity-0 transition-all duration-500 ease-[var(--ease-out-expo)] translate-y-2 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+    >
+      {label}
+      <ArrowRight className="size-4" />
+    </LiquidGlass>
+  );
+}
+
 /** Product photography on white, like a catalogue; one lead case, two following. */
-export function CaseFeature({ heading, cases, cta }: CaseFeatureBlock) {
+export function CaseFeature({ heading, cases, cta, glass = false }: CaseFeatureBlock) {
   const [lead, ...rest] = cases;
   return (
     <section aria-labelledby="cases-title" className="bg-[var(--paper)]">
@@ -34,7 +50,7 @@ export function CaseFeature({ heading, cases, cta }: CaseFeatureBlock) {
         {/* Lead case */}
         <Reveal>
           <Link href={lead.href} className="group mt-12 block">
-            <div className="relative aspect-[16/9] overflow-hidden bg-white sm:aspect-[20/9]">
+            <div className={cn("relative aspect-[16/9] overflow-hidden bg-white sm:aspect-[20/9]", glass && "rounded-[32px]")}>
               <Image
                 src={lead.media.src!}
                 alt={lead.media.alt}
@@ -42,6 +58,7 @@ export function CaseFeature({ heading, cases, cta }: CaseFeatureBlock) {
                 sizes="100vw"
                 className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
               />
+              {glass && <CaseChip label="View case" />}
             </div>
             <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-4">
@@ -63,7 +80,7 @@ export function CaseFeature({ heading, cases, cta }: CaseFeatureBlock) {
             <li key={c.slug}>
               <Reveal delay={i * 0.1}>
                 <Link href={c.href} className="group block">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-white">
+                  <div className={cn("relative aspect-[16/9] overflow-hidden bg-white", glass && "rounded-[28px]")}>
                     <Image
                       src={c.media.src!}
                       alt={c.media.alt}
@@ -71,6 +88,7 @@ export function CaseFeature({ heading, cases, cta }: CaseFeatureBlock) {
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
                     />
+                    {glass && <CaseChip label="View case" />}
                   </div>
                   <div className="mt-5">
                     <CaseMeta c={c} />

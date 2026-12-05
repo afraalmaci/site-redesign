@@ -16,11 +16,15 @@ export default function Home() {
         current site. Pick one, or mix elements.
       </p>
       <Link
-        href="/v5"
+        href="/v6"
         className="mt-10 block rounded-lg border-2 border-[#14202e] p-6 transition-colors hover:bg-[#f4f5f7]"
       >
-        <span className="text-sm font-medium text-muted-foreground">Round 5 · current</span>
-        <span className="mt-1 block text-xl font-semibold">The board builds itself, the chip becomes the map →</span>
+        <span className="text-sm font-medium text-muted-foreground">Round 6 · current</span>
+        <span className="mt-1 block text-xl font-semibold">Round 5 + Apple-style liquid glass →</span>
+      </Link>
+      <Link href="/v5" className="mt-3 block rounded-lg border border-line p-5 transition-colors hover:border-[#14202e]">
+        <span className="text-sm font-medium text-muted-foreground">Round 5 · approved</span>
+        <span className="mt-1 block text-lg font-semibold">The board builds itself, the chip becomes the map →</span>
       </Link>
       <h2 className="mt-14 text-sm font-medium text-muted-foreground">Round 1 (kept for reference)</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-3">

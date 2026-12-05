@@ -215,6 +215,8 @@ export type HeroBuildBlock = {
   stages: { title: string; body: string; href: string }[];
   closing: { heading: string; body: string; cta: Link };
   sceneDescription: string;
+  /** Round 6: overlays sit on liquid-glass panels. */
+  glass?: boolean;
 };
 
 export type StatementBlock = {
@@ -224,6 +226,8 @@ export type StatementBlock = {
   media: Media;
   caption: string;
   footnote: string;
+  /** Round 6: rounded photo. */
+  glass?: boolean;
 };
 
 export type ServicesShowcaseBlock = {
@@ -231,6 +235,8 @@ export type ServicesShowcaseBlock = {
   heading: string;
   intro: string;
   items: { service: Service; media: Media }[];
+  /** Round 6: rounded media with a liquid-glass label over the photo. */
+  glass?: boolean;
 };
 
 export type CaseFeatureBlock = {
@@ -238,6 +244,8 @@ export type CaseFeatureBlock = {
   heading: string;
   cases: CaseStudy[];
   cta: Link;
+  /** Round 6: rounded media with a liquid-glass label over the photo. */
+  glass?: boolean;
 };
 
 export type DirectionMeta = {

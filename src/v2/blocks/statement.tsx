@@ -6,7 +6,7 @@ import { Reveal } from "@/components/shared/motion";
  * One editorial paragraph instead of counter boxes: the numbers live inside
  * the sentence, set in full ink; the connecting words are quieter.
  */
-export function Statement({ segments, media, caption, footnote }: StatementBlock) {
+export function Statement({ segments, media, caption, footnote, glass = false }: StatementBlock) {
   return (
     <section aria-label="About Dekimo" className="bg-[var(--paper)]">
       <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-40">
@@ -26,7 +26,7 @@ export function Statement({ segments, media, caption, footnote }: StatementBlock
         </Reveal>
         <Reveal delay={0.15} className="lg:col-span-4 lg:pt-3">
           <figure>
-            <div className="relative aspect-[4/5] overflow-hidden bg-[var(--paper-2)]">
+            <div className={`relative aspect-[4/5] overflow-hidden bg-[var(--paper-2)]${glass ? " rounded-[32px]" : ""}`}>
               <Image src={media.src!} alt={media.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
             </div>
             <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">{caption}</figcaption>
