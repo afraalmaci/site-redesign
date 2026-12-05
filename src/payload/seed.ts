@@ -21,6 +21,7 @@ import { blocksV2 } from "@/content/v2/home";
 import { blocksV5 } from "@/content/v5/home";
 import { CITIES } from "@/v5/scene/map-data";
 import { defaultLabels } from "@/lib/labels";
+import { translations, type TranslatedLocale } from "@/content/translations";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
 const ctx = { disableRevalidate: true };
@@ -253,6 +254,117 @@ async function seed() {
   // 7. Interface texts (English; other languages fall back until translated).
   await payload.updateGlobal({ slug: "labels", data: { ...defaultLabels }, context: ctx });
   log("ui labels");
+
+  // 8. FR / DE / NL (Claude's translations, to be reviewed by Dekimo).
+  for (const locale of Object.keys(translations) as TranslatedLocale[]) {
+    await applyTranslations(payload, locale);
+    log(`translations: ${locale}`);
+  }
+}
+
+/**
+ * Writes one language on top of the English documents. Arrays and blocks are
+ * matched by position and keep their row ids, so only the localized texts change.
+ */
+async function applyTranslations(payload: Payload, locale: TranslatedLocale) {
+  const tr = translations[locale];
+  const opts = { locale, context: ctx } as const;
+
+  // Homepage
+  const { docs: [home] } = await payload.find({ collection: "pages", where: { slug: { equals: "home" } }, locale: "en", depth: 0, limit: 1 });
+  if (home) {
+    const h = tr.home;
+    const layout = home.layout.map((b) => {
+      switch (b.blockType) {
+        case "heroBuild":
+          return {
+            ...b,
+            heading: h.hero.heading,
+            intro: h.hero.intro,
+            primaryCta: { ...b.primaryCta, label: h.hero.primaryCta },
+            secondaryCta: { ...b.secondaryCta, label: h.hero.secondaryCta },
+            scrollHint: h.hero.scrollHint,
+            stages: (b.stages ?? []).map((s, i) => ({ ...s, ...h.hero.stages[i] })),
+            closing: { ...b.closing, heading: h.hero.closing.heading, body: h.hero.closing.body, cta: { ...b.closing.cta, label: h.hero.closing.cta } },
+            sceneDescription: h.hero.sceneDescription,
+          };
+        case "statement":
+          return { ...b, text: toLexical(h.statement.segments), caption: h.statement.caption, footnote: h.statement.footnote };
+        case "servicesShowcase":
+          return { ...b, heading: h.services.heading, intro: h.services.intro };
+        case "caseFeature":
+          return { ...b, heading: h.cases.heading, cta: { ...b.cta, label: h.cases.cta } };
+        default:
+          return b;
+      }
+    });
+    await payload.update({ collection: "pages", id: home.id, ...opts, data: { title: h.title, meta: h.meta, layout, _status: "published" } });
+  }
+
+  // Services
+  const services = await payload.find({ collection: "services", locale: "en", depth: 0, pagination: false });
+  for (const doc of services.docs) {
+    const t = tr.services[doc.slug];
+    if (!t) continue;
+    const capabilities = (doc.capabilities ?? []).map((c, i) => ({ ...c, label: t.capabilities[i] ?? c.label }));
+    await payload.update({ collection: "services", id: doc.id, ...opts, data: { title: t.title, summary: t.summary, capabilities } });
+  }
+
+  // Cases (drafts stay drafts)
+  const cases = await payload.find({ collection: "cases", locale: "en", depth: 0, pagination: false, draft: true });
+  for (const doc of cases.docs) {
+    const t = tr.cases[doc.slug];
+    if (!t) continue;
+    const highlights = (doc.highlights ?? []).map((x, i) => ({ ...x, label: t.highlights[i] ?? x.label }));
+    const isDraft = doc._status !== "published";
+    await payload.update({
+      collection: "cases",
+      id: doc.id,
+      ...opts,
+      draft: isDraft,
+      data: { title: t.title, sector: t.sector, summary: t.summary, highlights },
+    });
+  }
+
+  // Image alt texts
+  const media = await payload.find({ collection: "media", depth: 0, pagination: false });
+  for (const doc of media.docs) {
+    const alt = doc.filename ? tr.media[doc.filename] : undefined;
+    if (alt) await payload.update({ collection: "media", id: doc.id, ...opts, data: { alt } });
+  }
+
+  // Offices: country names and local city names
+  const offices = await payload.find({ collection: "offices", locale: "en", depth: 0, pagination: false });
+  for (const doc of offices.docs) {
+    const city = tr.cities[doc.city ?? ""] ?? doc.city ?? "";
+    const country = tr.countries[doc.country as keyof typeof tr.countries] ?? doc.country ?? "";
+    await payload.update({ collection: "offices", id: doc.id, ...opts, data: { name: `Dekimo ${city}`, city, country } });
+  }
+
+  // Header, footer, UI labels
+  const header = await payload.findGlobal({ slug: "header", locale: "en", depth: 0 });
+  await payload.updateGlobal({
+    slug: "header",
+    ...opts,
+    data: {
+      nav: (header.nav ?? []).map((n) => ({ ...n, label: tr.nav[n.href] ?? n.label })),
+      cta: { ...header.cta, label: tr.nav[header.cta.href] ?? header.cta.label },
+    },
+  });
+  const footer = await payload.findGlobal({ slug: "footer", locale: "en", depth: 0 });
+  await payload.updateGlobal({
+    slug: "footer",
+    ...opts,
+    data: {
+      tagline: tr.footer.tagline,
+      cta: { ...footer.cta, label: tr.footer.cta },
+      links: (footer.links ?? []).map((n) => ({ ...n, label: tr.nav[n.href] ?? n.label })),
+      officesLabel: tr.footer.officesLabel,
+      certifications: (footer.certifications ?? []).map((c) => ({ ...c, detail: tr.footer.certifications[c.label] ?? c.detail })),
+      copyright: tr.footer.copyright,
+    },
+  });
+  await payload.updateGlobal({ slug: "labels", ...opts, data: tr.labels });
 }
 
 await seed();

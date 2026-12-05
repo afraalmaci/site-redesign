@@ -1,0 +1,587 @@
+/**
+ * FR / DE / NL translations of the homepage content, written by Claude
+ * (2026-12-05) for the pitch. NOT reviewed by native speakers yet:
+ * Dekimo should have FR and NL (and DE) copy checked before launch.
+ *
+ * Applied by the seed (src/payload/seed.ts → applyTranslations).
+ * English source lives in src/content/site.ts and src/content/v2|v5/home.ts.
+ */
+import type { UiLabels } from "@/lib/labels";
+
+type Seg = { text: string; strong?: boolean };
+const B = (text: string): Seg => ({ text, strong: true });
+
+export type TranslatedLocale = "fr" | "de" | "nl";
+
+type HomeTr = {
+  title: string;
+  meta: { title: string; description: string };
+  hero: {
+    heading: string;
+    intro: string;
+    primaryCta: string;
+    secondaryCta: string;
+    scrollHint: string;
+    /** In order: design, develop, assemble, test. */
+    stages: { title: string; body: string }[];
+    closing: { heading: string; body: string; cta: string };
+    sceneDescription: string;
+  };
+  statement: { segments: Seg[]; caption: string; footnote: string };
+  services: { heading: string; intro: string };
+  cases: { heading: string; cta: string };
+};
+
+type ServiceTr = { title: string; summary: string; capabilities: string[] };
+type CaseTr = { title: string; sector: string; summary: string; highlights: string[] };
+
+type SiteTr = {
+  home: HomeTr;
+  /** By service slug. */
+  services: Record<string, ServiceTr>;
+  /** By case slug. */
+  cases: Record<string, CaseTr>;
+  /** Image alt texts by file name. */
+  media: Record<string, string>;
+  /** Menu labels by href. */
+  nav: Record<string, string>;
+  footer: { tagline: string; cta: string; officesLabel: string; copyright: string; certifications: Record<string, string> };
+  labels: UiLabels;
+  countries: Record<"Belgium" | "Netherlands" | "Germany" | "France", string>;
+  /** Local names for cities that have one (others stay as in English). */
+  cities: Record<string, string>;
+};
+
+export const translations: Record<TranslatedLocale, SiteTr> = {
+  /* =============================== FRANÇAIS =============================== */
+  fr: {
+    home: {
+      title: "Accueil",
+      meta: {
+        title: "Dekimo — De l'idée à la production en série",
+        description: "Dekimo développe, teste, produit et entretient l'électronique et les logiciels de systèmes intelligents.",
+      },
+      hero: {
+        heading: "De l'idée à la production en série.",
+        intro: "Dekimo développe, teste, produit et entretient l'électronique et les logiciels de systèmes intelligents.",
+        primaryCta: "Parlons de votre projet",
+        secondaryCta: "Nos réalisations",
+        scrollHint: "Faites défiler pour assembler la carte",
+        stages: [
+          { title: "Design produit", body: "Design industriel et innovation produit, avec notre partenaire Pars Pro Toto." },
+          {
+            title: "Développement",
+            body: "Logiciel embarqué, FPGA en VHDL, conception électronique analogique et numérique et routage avancé de circuits imprimés.",
+          },
+          {
+            title: "Assemblage de PCB",
+            body: "Prototypes et séries de 100 à 100 000 unités, produits localement pour la qualité et la flexibilité.",
+          },
+          {
+            title: "Tests & certification",
+            body: "Essais CEM, basse tension (LVD), climatiques et mécaniques dans notre laboratoire accrédité BGEMC Lab (BELAC 082-TEST).",
+          },
+        ],
+        closing: {
+          heading: "480+ professionnels.\n16 sites.",
+          body: "Dans nos propres bureaux ou sur site, au sein de votre équipe. En Belgique, aux Pays-Bas, en Allemagne et en France.",
+          cta: "Trouvez l'équipe la plus proche",
+        },
+        sceneDescription:
+          "Illustration 3D animée : au fil du défilement, une carte électronique est conçue, routée, assemblée et testée. La caméra plonge ensuite dans la puce principale, qui se transforme en carte des sites de Dekimo.",
+      },
+      statement: {
+        segments: [
+          B("Dekimo est un fournisseur indépendant de premier plan de services électroniques. "),
+          { text: "Nos " },
+          B("480+ professionnels"),
+          { text: " développent, testent, fabriquent et entretiennent l'électronique et les logiciels depuis " },
+          B("16 sites"),
+          { text: " en Belgique, aux Pays-Bas, en Allemagne et en France, au plus près de " },
+          B("518+ clients"),
+          { text: " dans l'automobile, le médical, la pharma, les télécoms, l'électronique de puissance et l'industrie." },
+        ],
+        caption: "Atelier de production. Prototypes et séries de 100 à 100 000 unités, produits localement.",
+        footnote:
+          "Certifié ISO 9001:2015. Notre laboratoire d'essais CEM est accrédité BELAC 082-TEST. La satisfaction de nos clients est notre plus belle réussite.",
+      },
+      services: {
+        heading: "Nos services",
+        intro:
+          "Du premier design au contrat de maintenance, ou seulement pour la phase où vous avez besoin de nous. Dekimo a de l'expérience et des clients dans l'électronique, l'industrie, l'automobile, les télécoms, l'électronique de puissance, la pharma, le médical et les applications internet.",
+      },
+      cases: { heading: "Réalisations récentes", cta: "Toutes les réalisations" },
+    },
+    services: {
+      "product-design": {
+        title: "Design produit",
+        summary:
+          "Nous avons récemment noué un partenariat avec Pars Pro Toto, une agence pluridisciplinaire de design industriel et d'innovation.",
+        capabilities: ["Design industriel", "Innovation", "Stratégie produit"],
+      },
+      development: {
+        title: "Développement",
+        summary:
+          "Nous développons des applications pour plateformes PC, des logiciels embarqués, des microcontrôleurs et PIC, des applications FPGA en VHDL, de la conception électronique (numérique et analogique), du routage avancé de circuits imprimés et de la mécatronique.",
+        capabilities: [
+          "Développement logiciel",
+          "Logiciel embarqué",
+          "FPGA & CPLD",
+          "Conception électronique",
+          "Conception et prototypage de PCB",
+          "Ingénierie mécanique",
+        ],
+      },
+      consultancy: {
+        title: "Consultance",
+        summary:
+          "Nous mettons à disposition des consultants en régie, spécialisés dans l'ingénierie high-tech et l'amélioration des processus pour les systèmes intelligents (embarqués).",
+        capabilities: [
+          "Firmware & logiciel embarqué",
+          "Logiciel applicatif",
+          "Conception électronique",
+          "Layout de PCB",
+          "Support processus & qualité",
+          "Data & IA",
+          "Cloud & Ops",
+        ],
+      },
+      "test-certification": {
+        title: "Tests & certification",
+        summary:
+          "BGEMC Lab est un laboratoire d'essais entièrement conforme pour les essais CEM, basse tension (LVD), climatiques et mécaniques. Toutes les mesures sont réalisées conformément aux normes. Notre laboratoire est accrédité (BELAC 082-TEST).",
+        capabilities: ["CEM", "LVD", "Climatique", "Mécanique"],
+      },
+      "pcb-assembly": {
+        title: "Assemblage de PCB",
+        summary:
+          "Notre site de production assemble aussi bien des prototypes que des séries de 100 à 100 000 unités. Dekimo privilégie la production locale pour garantir une qualité et une flexibilité optimales.",
+        capabilities: [
+          "Fabrication électronique",
+          "Conception pour la fabrication (DFM)",
+          "Du prototype à la série",
+          "Commande en ligne de prototypes PCBA",
+        ],
+      },
+      "service-maintenance": {
+        title: "Service & maintenance",
+        summary:
+          "Nous proposons des contrats de maintenance préventive et corrective, ainsi qu'un service de réparation pour l'électronique (nos propres développements comme l'électronique de tiers).",
+        capabilities: ["Contrats de maintenance", "Réparation électronique", "Suivi de navires"],
+      },
+    },
+    cases: {
+      enovates: {
+        title: "Un chargeur V2G bidirectionnel et compact, conçu et fabriqué selon les normes",
+        sector: "E-mobilité",
+        summary:
+          "eNovates souhaitait commercialiser un chargeur vehicle-to-grid léger et compact. Dekimo a conçu la borne de recharge V2G conformément aux différentes normes, a renforcé leur équipe sur le logiciel et produit les chargeurs dans sa propre usine d'assemblage.",
+        highlights: ["Boîtier IP54", "Résistance aux chocs IK10", "Produit en interne"],
+      },
+      "lambda-x": {
+        title: "Des versions livrées plus vite pour le leader du contrôle de lentilles",
+        sector: "Optique & médical",
+        summary:
+          "Les Dekimo Experts ont développé et maintenu un serveur de compilation qui automatise le déploiement, les tests et la mesure de la qualité du code, permettant à Lambda-X de finaliser son nouveau logiciel CLE MENTOR plus rapidement et plus efficacement que d'habitude.",
+        highlights: ["Automatisation des builds", "Méthodologie améliorée", "Qualité produit accrue"],
+      },
+      dalemans: {
+        title: "Transformer une centrale de détection de gaz en produit IoT connecté",
+        sector: "Sécurité industrielle",
+        summary:
+          "Les Dekimo Experts ont implémenté le logiciel embarqué de la nouvelle centrale de Dalemans, modernisé les méthodes de développement et créé des modules réutilisables. Le projet a été bouclé plus rapidement que d'habitude.",
+        highlights: ["Logiciel embarqué", "Modules réutilisables", "Délai raccourci"],
+      },
+      lopos: {
+        title: "Production prioritaire d'un wearable de distanciation sociale",
+        sector: "Wearables",
+        summary:
+          "Lopos, une spin-off de l'imec et de l'UGent, a créé un capteur qui émet une alarme et vibre lorsque deux appareils se trouvent à moins d'un mètre et demi l'un de l'autre. Dekimo a donné la priorité à sa production pour répondre à la demande.",
+        highlights: ["Spin-off de l'imec et de l'UGent", "Détection de haute précision", "Montée en cadence rapide"],
+      },
+    },
+    media: {
+      "hero-board.jpg": "Gros plan d'une carte électronique avec un dissipateur thermique",
+      "plant-floor.jpg": "Rayonnages d'électronique assemblée dans l'atelier de production de Dekimo",
+      "boards-rack.jpg": "Cartes électroniques assemblées alignées après la production",
+      "emc-chamber.jpg": "Antenne dans la chambre anéchoïque du laboratoire d'essais CEM",
+      "technician-rack.jpg": "Un technicien de Dekimo câble un rack 19 pouces",
+      "case-enovates.jpg": "Le chargeur V2G d'eNovates, conçu par Dekimo, avec et sans sa porte",
+      "case-lambda-x.jpg": "Instruments de contrôle de lentilles NIMO de Lambda-X",
+      "case-dalemans.jpg": "Centrale de détection de gaz et capteur Dalemans",
+    },
+    nav: { "/services": "Services", "/cases": "Réalisations", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
+    footer: {
+      tagline: "Ensemble, nous construisons l'avenir.",
+      cta: "Prenons contact",
+      officesLabel: "Nos sites",
+      copyright: "© {year} Dekimo. Tous droits réservés.",
+      certifications: { "ISO 9001:2015": "Management de la qualité certifié", "BELAC 082-TEST": "Laboratoire d'essais CEM accrédité" },
+    },
+    labels: {
+      skipToContent: "Aller au contenu",
+      home: "Accueil Dekimo",
+      mainMenu: "Menu principal",
+      footerMenu: "Pied de page",
+      openMenu: "Ouvrir le menu",
+      closeMenu: "Fermer le menu",
+      language: "Langue",
+      moreAbout: "En savoir plus : {title}",
+      stepCounter: "{n} sur {total}",
+      viewCase: "Voir la réalisation",
+    },
+    countries: { Belgium: "Belgique", Netherlands: "Pays-Bas", Germany: "Allemagne", France: "France" },
+    cities: { Gent: "Gand", Leuven: "Louvain", Aachen: "Aix-la-Chapelle" },
+  },
+
+  /* =============================== DEUTSCH =============================== */
+  de: {
+    home: {
+      title: "Startseite",
+      meta: {
+        title: "Dekimo — Von der Idee bis zur Serienproduktion",
+        description: "Dekimo entwickelt, testet, produziert und wartet Elektronik und Software für intelligente Systeme.",
+      },
+      hero: {
+        heading: "Von der Idee bis zur Serienproduktion.",
+        intro: "Dekimo entwickelt, testet, produziert und wartet Elektronik und Software für intelligente Systeme.",
+        primaryCta: "Projekt besprechen",
+        secondaryCta: "Unsere Projekte",
+        scrollHint: "Scrollen Sie, um die Platine zu bauen",
+        stages: [
+          { title: "Produktdesign", body: "Industrielles Produktdesign und Innovation, gemeinsam mit unserem Partner Pars Pro Toto." },
+          {
+            title: "Entwicklung",
+            body: "Embedded Software, FPGA in VHDL, analoges und digitales Elektronikdesign sowie anspruchsvolles Leiterplatten-Routing.",
+          },
+          {
+            title: "Leiterplattenbestückung",
+            body: "Prototypen und Serien von 100 bis 100.000 Stück, lokal gefertigt für Qualität und Flexibilität.",
+          },
+          {
+            title: "Test & Zertifizierung",
+            body: "EMV-, Niederspannungs- (LVD), Klima- und mechanische Prüfungen in unserem akkreditierten BGEMC Lab (BELAC 082-TEST).",
+          },
+        ],
+        closing: {
+          heading: "480+ Fachkräfte.\n16 Standorte.",
+          body: "In unseren eigenen Büros oder vor Ort in Ihrem Team. In Belgien, den Niederlanden, Deutschland und Frankreich.",
+          cta: "Team in Ihrer Nähe finden",
+        },
+        sceneDescription:
+          "Animierte 3D-Illustration: Beim Scrollen wird eine Leiterplatte entworfen, geroutet, bestückt und getestet. Dann fährt die Kamera in den Hauptchip, der sich in eine Karte der Dekimo-Standorte verwandelt.",
+      },
+      statement: {
+        segments: [
+          B("Dekimo ist ein führender unabhängiger Anbieter von Elektronikdienstleistungen. "),
+          { text: "Unsere " },
+          B("480+ Fachkräfte"),
+          { text: " entwickeln, testen, bauen und warten Elektronik und Software an " },
+          B("16 Standorten"),
+          { text: " in Belgien, den Niederlanden, Deutschland und Frankreich, nah an " },
+          B("518+ Kunden"),
+          { text: " aus Automobilbau, Medizintechnik, Pharma, Telekommunikation, Leistungselektronik und Industrie." },
+        ],
+        caption: "Produktionshalle. Prototypen und Serien von 100 bis 100.000 Stück, lokal gefertigt.",
+        footnote:
+          "Zertifiziert nach ISO 9001:2015. Unser EMV-Prüflabor ist unter BELAC 082-TEST akkreditiert. Die Zufriedenheit unserer Kunden ist unser wichtigster Erfolg.",
+      },
+      services: {
+        heading: "Was wir tun",
+        intro:
+          "Vom ersten Entwurf bis zum Wartungsvertrag – oder nur für die eine Phase, in der Sie uns brauchen. Dekimo hat Erfahrung und Kunden in Elektronik, Industrie, Automobilbau, Telekommunikation, Leistungselektronik, Pharma, Medizintechnik und Internetanwendungen.",
+      },
+      cases: { heading: "Aktuelle Projekte", cta: "Alle Projekte" },
+    },
+    services: {
+      "product-design": {
+        title: "Produktdesign",
+        summary:
+          "Wir arbeiten seit Kurzem mit Pars Pro Toto zusammen, einer multidisziplinären Agentur für industrielles Produktdesign und Innovation.",
+        capabilities: ["Industriedesign", "Innovation", "Produktstrategie"],
+      },
+      development: {
+        title: "Entwicklung",
+        summary:
+          "Wir entwickeln Anwendungen für PC-Plattformen, Embedded Software, Mikrocontroller und PICs, FPGA-Anwendungen in VHDL, Elektronikdesign (digital und analog), anspruchsvolles Leiterplatten-Routing und Mechatronik.",
+        capabilities: [
+          "Softwareentwicklung",
+          "Embedded Software",
+          "FPGA & CPLD",
+          "Elektronikdesign",
+          "Leiterplattendesign & Prototyping",
+          "Maschinenbau",
+        ],
+      },
+      consultancy: {
+        title: "Consulting",
+        summary:
+          "Wir stellen Consultants auf Time-and-Material-Basis bereit, breit spezialisiert auf High-Tech-Engineering und Prozessverbesserung für intelligente (Embedded-)Systeme.",
+        capabilities: [
+          "Firmware & Embedded Software",
+          "Anwendungssoftware",
+          "Elektronikdesign",
+          "PCB-Layout",
+          "Prozess- & Qualitätsunterstützung",
+          "Data & KI",
+          "Cloud & Ops",
+        ],
+      },
+      "test-certification": {
+        title: "Test & Zertifizierung",
+        summary:
+          "Das BGEMC Lab ist ein vollständig normkonformes Prüflabor für EMV-, Niederspannungs- (LVD), Klima- und mechanische Prüfungen. Alle Messungen werden normgerecht durchgeführt. Unser Labor ist akkreditiert (BELAC 082-TEST).",
+        capabilities: ["EMV", "LVD", "Klima", "Mechanik"],
+      },
+      "pcb-assembly": {
+        title: "Leiterplattenbestückung",
+        summary:
+          "Unser Produktionswerk bestückt sowohl Prototypen als auch Serien von 100 bis 100.000 Stück. Dekimo setzt auf lokale Fertigung, um optimale Qualität und Flexibilität zu gewährleisten.",
+        capabilities: ["Elektronikfertigung", "Design for Manufacturing", "Vom Prototyp zur Serie", "Online-Bestellung von PCBA-Prototypen"],
+      },
+      "service-maintenance": {
+        title: "Service & Wartung",
+        summary:
+          "Wir bieten Verträge für vorbeugende und korrektive Wartung sowie einen Reparaturservice für Elektronik – für eigene Entwicklungen ebenso wie für Fremdelektronik.",
+        capabilities: ["Wartungsverträge", "Elektronikreparatur", "Schiffsortung"],
+      },
+    },
+    cases: {
+      enovates: {
+        title: "Ein kompaktes, bidirektionales V2G-Ladegerät, normgerecht entwickelt und gebaut",
+        sector: "E-Mobilität",
+        summary:
+          "eNovates wollte ein leichtes und kompaktes Vehicle-to-Grid-Ladegerät auf den Markt bringen. Dekimo hat die V2G-Ladestation normkonform entwickelt, das Team bei der Software unterstützt und fertigt die Ladegeräte im eigenen Montagewerk.",
+        highlights: ["IP54-Gehäuse", "Stoßfestigkeit IK10", "Eigene Fertigung"],
+      },
+      "lambda-x": {
+        title: "Schnellere Releases für den Marktführer in der Linsenprüfung",
+        sector: "Optik & Medizin",
+        summary:
+          "Dekimo Experts haben einen Build-Server entwickelt und betreut, der Deployment, Tests und Codequalitätsmessung automatisiert. So konnte Lambda-X seine erneuerte CLE-MENTOR-Software schneller und effizienter als üblich fertigstellen.",
+        highlights: ["Build-Automatisierung", "Verbesserte Methodik", "Höhere Produktqualität"],
+      },
+      dalemans: {
+        title: "Eine Gaswarnzentrale wird zum vernetzten IoT-Produkt",
+        sector: "Industrielle Sicherheit",
+        summary:
+          "Dekimo Experts haben die Embedded Software für die neue Steuereinheit von Dalemans implementiert, die Entwicklungsmethoden modernisiert und wiederverwendbare Module gebaut. Das Projekt wurde schneller als üblich abgeschlossen.",
+        highlights: ["Embedded Software", "Wiederverwendbare Module", "Kürzere Durchlaufzeit"],
+      },
+      lopos: {
+        title: "Priorisierte Produktion eines Wearables für Social Distancing",
+        sector: "Wearables",
+        summary:
+          "Lopos, ein Spin-off von imec und UGent, hat einen Sensor entwickelt, der Alarm schlägt und vibriert, sobald sich zwei Geräte auf weniger als anderthalb Meter nähern. Dekimo hat die Produktion priorisiert, um die Nachfrage zu decken.",
+        highlights: ["Spin-off von imec & UGent", "Hochpräzise Sensorik", "Schneller Hochlauf"],
+      },
+    },
+    media: {
+      "hero-board.jpg": "Nahaufnahme einer Leiterplatte mit Kühlkörper",
+      "plant-floor.jpg": "Regale mit bestückter Elektronik in der Produktionshalle von Dekimo",
+      "boards-rack.jpg": "Bestückte Leiterplatten nach der Produktion aufgereiht",
+      "emc-chamber.jpg": "Antenne in der Absorberkammer des EMV-Prüflabors",
+      "technician-rack.jpg": "Ein Dekimo-Techniker verkabelt ein 19-Zoll-Racksystem",
+      "case-enovates.jpg": "Das von Dekimo entwickelte V2G-Ladegerät von eNovates, mit und ohne Tür",
+      "case-lambda-x.jpg": "NIMO-Linsenprüfgeräte von Lambda-X",
+      "case-dalemans.jpg": "Gaswarnzentrale und Sensor von Dalemans",
+    },
+    nav: { "/services": "Leistungen", "/cases": "Projekte", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
+    footer: {
+      tagline: "Gemeinsam bauen wir die Zukunft.",
+      cta: "Kontakt aufnehmen",
+      officesLabel: "Standorte",
+      copyright: "© {year} Dekimo. Alle Rechte vorbehalten.",
+      certifications: { "ISO 9001:2015": "Zertifiziertes Qualitätsmanagement", "BELAC 082-TEST": "Akkreditiertes EMV-Prüflabor" },
+    },
+    labels: {
+      skipToContent: "Zum Inhalt springen",
+      home: "Dekimo Startseite",
+      mainMenu: "Hauptmenü",
+      footerMenu: "Fußzeile",
+      openMenu: "Menü öffnen",
+      closeMenu: "Menü schließen",
+      language: "Sprache",
+      moreAbout: "Mehr über {title}",
+      stepCounter: "{n} von {total}",
+      viewCase: "Projekt ansehen",
+    },
+    countries: { Belgium: "Belgien", Netherlands: "Niederlande", Germany: "Deutschland", France: "Frankreich" },
+    cities: { Cologne: "Köln" },
+  },
+
+  /* ============================== NEDERLANDS ============================== */
+  nl: {
+    home: {
+      title: "Home",
+      meta: {
+        title: "Dekimo — Van idee tot serieproductie",
+        description: "Dekimo ontwikkelt, test, produceert en onderhoudt elektronica en software voor slimme systemen.",
+      },
+      hero: {
+        heading: "Van idee tot serieproductie.",
+        intro: "Dekimo ontwikkelt, test, produceert en onderhoudt elektronica en software voor slimme systemen.",
+        primaryCta: "Bespreek uw project",
+        secondaryCta: "Bekijk ons werk",
+        scrollHint: "Scroll om de printplaat te bouwen",
+        stages: [
+          { title: "Productontwerp", body: "Industrieel productontwerp en innovatie, samen met onze partner Pars Pro Toto." },
+          {
+            title: "Ontwikkeling",
+            body: "Embedded software, FPGA in VHDL, analoog en digitaal elektronisch ontwerp en geavanceerde PCB-routing.",
+          },
+          {
+            title: "PCB-assemblage",
+            body: "Prototypes en series van 100 tot 100.000 stuks, lokaal geproduceerd voor kwaliteit en flexibiliteit.",
+          },
+          {
+            title: "Test & certificering",
+            body: "EMC-, LVD-, klimaat- en mechanische testen in ons geaccrediteerde BGEMC Lab (BELAC 082-TEST).",
+          },
+        ],
+        closing: {
+          heading: "480+ professionals.\n16 locaties.",
+          body: "In onze eigen kantoren of on-site in uw team. In België, Nederland, Duitsland en Frankrijk.",
+          cta: "Vind het team bij u in de buurt",
+        },
+        sceneDescription:
+          "Geanimeerde 3D-illustratie: terwijl u scrolt, wordt een printplaat ontworpen, gerouteerd, geassembleerd en getest. Daarna beweegt de camera de hoofdchip in, die verandert in een kaart van de Dekimo-locaties.",
+      },
+      statement: {
+        segments: [
+          B("Dekimo is een toonaangevende onafhankelijke leverancier van elektronische diensten. "),
+          { text: "Onze " },
+          B("480+ professionals"),
+          { text: " ontwikkelen, testen, bouwen en onderhouden elektronica en software vanuit " },
+          B("16 locaties"),
+          { text: " in België, Nederland, Duitsland en Frankrijk, dicht bij " },
+          B("518+ klanten"),
+          { text: " in automotive, medische technologie, farma, telecom, vermogenselektronica en industrie." },
+        ],
+        caption: "Productievloer. Prototypes en series van 100 tot 100.000 stuks, lokaal geproduceerd.",
+        footnote:
+          "ISO 9001:2015-gecertificeerd. Ons EMC-testlab is geaccrediteerd onder BELAC 082-TEST. Klanttevredenheid is onze belangrijkste prestatie.",
+      },
+      services: {
+        heading: "Wat we doen",
+        intro:
+          "Van het eerste ontwerp tot het onderhoudscontract, of alleen die ene fase waarin u ons nodig hebt. Dekimo heeft ervaring en klanten in elektronica, industrie, automotive, telecom, vermogenselektronica, farma, medische technologie en internettoepassingen.",
+      },
+      cases: { heading: "Recent werk", cta: "Alle cases" },
+    },
+    services: {
+      "product-design": {
+        title: "Productontwerp",
+        summary: "We werken sinds kort samen met Pars Pro Toto, een multidisciplinair bureau voor industrieel productontwerp en innovatie.",
+        capabilities: ["Industrieel ontwerp", "Innovatie", "Productstrategie"],
+      },
+      development: {
+        title: "Ontwikkeling",
+        summary:
+          "We ontwikkelen toepassingen voor pc-platformen, embedded software, microcontrollers en PIC's, FPGA-toepassingen in VHDL, elektronisch ontwerp (digitaal en analoog), geavanceerde PCB-routing en mechatronica.",
+        capabilities: [
+          "Softwareontwikkeling",
+          "Embedded software",
+          "FPGA & CPLD",
+          "Elektronisch ontwerp",
+          "PCB-ontwerp & prototyping",
+          "Werktuigbouwkunde",
+        ],
+      },
+      consultancy: {
+        title: "Consultancy",
+        summary:
+          "We leveren consultants op regiebasis, breed gespecialiseerd in hightech engineering en procesverbetering voor slimme (embedded) systemen.",
+        capabilities: [
+          "Firmware & embedded software",
+          "Applicatiesoftware",
+          "Elektronica-ontwerp",
+          "PCB-layout",
+          "Proces- & kwaliteitsondersteuning",
+          "Data & AI",
+          "Cloud & Ops",
+        ],
+      },
+      "test-certification": {
+        title: "Test & certificering",
+        summary:
+          "BGEMC Lab is een volledig conform testlab voor EMC-, LVD-, klimaat- en mechanische testen. Alle metingen worden uitgevoerd volgens de normen. Ons lab is geaccrediteerd (BELAC 082-TEST).",
+        capabilities: ["EMC", "LVD", "Klimaat", "Mechanisch"],
+      },
+      "pcb-assembly": {
+        title: "PCB-assemblage",
+        summary:
+          "Onze productie-afdeling assembleert zowel prototypes als series van 100 tot 100.000 stuks. Dekimo kiest bewust voor lokale productie om optimale kwaliteit en flexibiliteit te garanderen.",
+        capabilities: ["Elektronicaproductie", "Design for manufacturing", "Van prototype tot serie", "Online PCBA-prototypes bestellen"],
+      },
+      "service-maintenance": {
+        title: "Service & onderhoud",
+        summary:
+          "We bieden contracten voor preventief en correctief onderhoud, en een herstellingsdienst voor elektronica (zowel eigen ontwikkelingen als elektronica van derden).",
+        capabilities: ["Onderhoudscontracten", "Herstelling van elektronica", "Scheepstracking"],
+      },
+    },
+    cases: {
+      enovates: {
+        title: "Een compacte, bidirectionele V2G-lader, ontworpen en gebouwd volgens de normen",
+        sector: "E-mobility",
+        summary:
+          "eNovates wilde een lichte en compacte vehicle-to-grid-lader op de markt brengen. Dekimo ontwierp het V2G-laadstation volgens de verschillende normen, versterkte hun team op het vlak van software en produceert de laders in de eigen assemblagefabriek.",
+        highlights: ["IP54-behuizing", "IK10-slagvast", "In eigen huis geproduceerd"],
+      },
+      "lambda-x": {
+        title: "Snellere releases voor de marktleider in lensinspectie",
+        sector: "Optiek & medisch",
+        summary:
+          "Dekimo Experts ontwikkelden en onderhielden een compilatieserver die deployment, testen en het meten van codekwaliteit automatiseert. Zo kon Lambda-X zijn vernieuwde CLE MENTOR-software sneller en efficiënter dan gewoonlijk afwerken.",
+        highlights: ["Build-automatisering", "Verbeterde methodologie", "Hogere productkwaliteit"],
+      },
+      dalemans: {
+        title: "Een gasdetectiecentrale omvormen tot een verbonden IoT-product",
+        sector: "Industriële veiligheid",
+        summary:
+          "Dekimo Experts implementeerden de embedded software voor de nieuwe centrale van Dalemans, moderniseerden de ontwikkelmethodes en bouwden herbruikbare modules. Het project werd sneller dan gewoonlijk afgerond.",
+        highlights: ["Embedded software", "Herbruikbare modules", "Kortere doorlooptijd"],
+      },
+      lopos: {
+        title: "Voorrang voor de productie van een social-distancing-wearable",
+        sector: "Wearables",
+        summary:
+          "Lopos, een spin-off van imec en UGent, ontwikkelde een sensor die alarm slaat en trilt wanneer twee toestellen binnen anderhalve meter van elkaar komen. Dekimo gaf de productie voorrang om aan de vraag te voldoen.",
+        highlights: ["Spin-off van imec & UGent", "Uiterst nauwkeurige detectie", "Snelle opschaling"],
+      },
+    },
+    media: {
+      "hero-board.jpg": "Close-up van een printplaat met een koellichaam",
+      "plant-floor.jpg": "Rekken met geassembleerde elektronica op de productievloer van Dekimo",
+      "boards-rack.jpg": "Geassembleerde printplaten op een rij na de productie",
+      "emc-chamber.jpg": "Antenne in de echovrije kamer van het EMC-testlab",
+      "technician-rack.jpg": "Een technicus van Dekimo bekabelt een 19-inch racksysteem",
+      "case-enovates.jpg": "De V2G-lader van eNovates, ontworpen door Dekimo, met en zonder deur",
+      "case-lambda-x.jpg": "NIMO-lensinspectie-instrumenten van Lambda-X",
+      "case-dalemans.jpg": "Gasdetectiecentrale en sensor van Dalemans",
+    },
+    nav: { "/services": "Diensten", "/cases": "Cases", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
+    footer: {
+      tagline: "Samen bouwen we aan de toekomst.",
+      cta: "Neem contact op",
+      officesLabel: "Vestigingen",
+      copyright: "© {year} Dekimo. Alle rechten voorbehouden.",
+      certifications: { "ISO 9001:2015": "Gecertificeerd kwaliteitsmanagement", "BELAC 082-TEST": "Geaccrediteerd EMC-testlab" },
+    },
+    labels: {
+      skipToContent: "Naar de inhoud",
+      home: "Dekimo home",
+      mainMenu: "Hoofdmenu",
+      footerMenu: "Voettekst",
+      openMenu: "Menu openen",
+      closeMenu: "Menu sluiten",
+      language: "Taal",
+      moreAbout: "Meer over {title}",
+      stepCounter: "{n} van {total}",
+      viewCase: "Bekijk de case",
+    },
+    countries: { Belgium: "België", Netherlands: "Nederland", Germany: "Duitsland", France: "Frankrijk" },
+    cities: { Cologne: "Keulen", Aachen: "Aken" },
+  },
+};

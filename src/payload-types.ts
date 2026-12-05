@@ -99,10 +99,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    labels: Label;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    labels: LabelsSelect<false> | LabelsSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -413,6 +415,14 @@ export interface Office {
   city?: string | null;
   country?: string | null;
   types: ('development' | 'consultancy' | 'lab')[];
+  /**
+   * For the map in the homepage animation, e.g. 51.05 (Gent).
+   */
+  lat?: number | null;
+  /**
+   * e.g. 3.72 (Gent).
+   */
+  lon?: number | null;
   address?: string | null;
   phone?: string | null;
   email?: string | null;
@@ -763,6 +773,8 @@ export interface OfficesSelect<T extends boolean = true> {
   city?: T;
   country?: T;
   types?: T;
+  lat?: T;
+  lon?: T;
   address?: T;
   phone?: T;
   email?: T;
@@ -915,6 +927,57 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Short texts in buttons and menus. Leave empty to use the English default.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labels".
+ */
+export interface Label {
+  id: number;
+  /**
+   * First link for keyboard users; jumps past the menu.
+   */
+  skipToContent?: string | null;
+  /**
+   * Screen-reader name of the logo link.
+   */
+  home?: string | null;
+  /**
+   * Screen-reader name of the main menu.
+   */
+  mainMenu?: string | null;
+  /**
+   * Screen-reader name of the footer menu.
+   */
+  footerMenu?: string | null;
+  /**
+   * Screen-reader name of the mobile menu button.
+   */
+  openMenu?: string | null;
+  /**
+   * Screen-reader name of the mobile menu button when open.
+   */
+  closeMenu?: string | null;
+  /**
+   * Name of the language menu.
+   */
+  language?: string | null;
+  /**
+   * Link under each service. {title} = service name, {title_lower} = service name in lowercase.
+   */
+  moreAbout?: string | null;
+  /**
+   * Counter in the hero animation, e.g. "2 of 4". {n} = step, {total} = number of steps.
+   */
+  stepCounter?: string | null;
+  /**
+   * Button that appears over a case photo on hover.
+   */
+  viewCase?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -972,6 +1035,25 @@ export interface FooterSelect<T extends boolean = true> {
         id?: T;
       };
   copyright?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labels_select".
+ */
+export interface LabelsSelect<T extends boolean = true> {
+  skipToContent?: T;
+  home?: T;
+  mainMenu?: T;
+  footerMenu?: T;
+  openMenu?: T;
+  closeMenu?: T;
+  language?: T;
+  moreAbout?: T;
+  stepCounter?: T;
+  viewCase?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
