@@ -199,8 +199,8 @@ async function seed() {
   log("homepage published");
 
   // 5. Offices: one per city; a city can host several kinds of work.
-  const officeTypes = { "Development & PCB Assembly": "development", "On-site Consultancy": "consultancy", "Test & Certification Lab": "lab" } as const;
-  const countries = { BE: "Belgium", NL: "Netherlands", DE: "Germany", FR: "France" } as const;
+  const officeTypes = { "Product development & PCB Assembly": "development", "On-site Consultancy": "consultancy", "Test & Certification Lab": "lab" } as const;
+  const countries = { BE: "Belgium", NL: "Netherlands", DE: "Germany", FR: "France", UK: "United Kingdom" } as const;
   const byCity = new Map<string, { country: keyof typeof countries; types: Set<(typeof officeTypes)[keyof typeof officeTypes]> }>();
   for (const group of locationGroups) {
     const type = officeTypes[group.label as keyof typeof officeTypes];

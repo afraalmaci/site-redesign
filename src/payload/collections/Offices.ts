@@ -40,7 +40,7 @@ export const Offices: CollectionConfig = {
       hasMany: true,
       required: true,
       options: [
-        { label: "Development & PCB Assembly", value: "development" },
+        { label: "Product development & PCB Assembly", value: "development" },
         { label: "On-site Consultancy", value: "consultancy" },
         { label: "Test & Certification Lab", value: "lab" },
       ],

@@ -1,6 +1,6 @@
 /**
  * FR / DE / NL translations of the homepage content, written by Claude
- * (2026-12-05) for the pitch. NOT reviewed by native speakers yet:
+ * (2026-12-05) for the pitch; facts follow dekimo.com as of 2026-12-05. NOT reviewed by native speakers yet:
  * Dekimo should have FR and NL (and DE) copy checked before launch.
  *
  * Applied by the seed (src/payload/seed.ts → applyTranslations).
@@ -47,7 +47,7 @@ type SiteTr = {
   nav: Record<string, string>;
   footer: { tagline: string; cta: string; officesLabel: string; copyright: string; certifications: Record<string, string> };
   labels: UiLabels;
-  countries: Record<"Belgium" | "Netherlands" | "Germany" | "France", string>;
+  countries: Record<"Belgium" | "Netherlands" | "Germany" | "France" | "United Kingdom", string>;
   /** Local names for cities that have one (others stay as in English). */
   cities: Record<string, string>;
 };
@@ -83,8 +83,8 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           },
         ],
         closing: {
-          heading: "480+ professionnels.\n16 sites.",
-          body: "Dans nos propres bureaux ou sur site, au sein de votre équipe. En Belgique, aux Pays-Bas, en Allemagne et en France.",
+          heading: "480+ professionnels.\n19 sites.",
+          body: "Dans nos propres bureaux ou sur site, au sein de votre équipe. En Belgique, aux Pays-Bas, en Allemagne, en France et au Royaume-Uni.",
           cta: "Trouvez l'équipe la plus proche",
         },
         sceneDescription:
@@ -96,10 +96,10 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           { text: "Nos " },
           B("480+ professionnels"),
           { text: " développent, testent, fabriquent et entretiennent l'électronique et les logiciels depuis " },
-          B("16 sites"),
-          { text: " en Belgique, aux Pays-Bas, en Allemagne et en France, au plus près de " },
+          B("19 sites"),
+          { text: " en Belgique, aux Pays-Bas, en Allemagne, en France et au Royaume-Uni, au plus près de " },
           B("518+ clients"),
-          { text: " dans l'automobile, le médical, la pharma, les télécoms, l'électronique de puissance et l'industrie." },
+          { text: " dans l'industrie électronique, l'automobile, les télécoms, l'électronique de puissance, la pharma, le médical et les applications internet." },
         ],
         caption: "Atelier de production. Prototypes et séries de 100 à 100 000 unités, produits localement.",
         footnote:
@@ -117,7 +117,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         title: "Design produit",
         summary:
           "Nous avons récemment noué un partenariat avec Pars Pro Toto, une agence pluridisciplinaire de design industriel et d'innovation.",
-        capabilities: ["Design industriel", "Innovation", "Stratégie produit"],
+        capabilities: ["Conseil stratégique", "Développement de concepts", "Ingénierie", "Analyse", "Production"],
       },
       development: {
         title: "Développement",
@@ -125,11 +125,12 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           "Nous développons des applications pour plateformes PC, des logiciels embarqués, des microcontrôleurs et PIC, des applications FPGA en VHDL, de la conception électronique (numérique et analogique), du routage avancé de circuits imprimés et de la mécatronique.",
         capabilities: [
           "Développement logiciel",
-          "Logiciel embarqué",
-          "FPGA & CPLD",
-          "Conception électronique",
-          "Conception et prototypage de PCB",
+          "Conception et prototypage de cartes PCB",
+          "Développement de logiciels embarqués",
+          "Développement de code FPGA & CPLD",
           "Ingénierie mécanique",
+          "Conception électronique",
+          "Conception de PCB sur site",
         ],
       },
       consultancy: {
@@ -137,20 +138,22 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         summary:
           "Nous mettons à disposition des consultants en régie, spécialisés dans l'ingénierie high-tech et l'amélioration des processus pour les systèmes intelligents (embarqués).",
         capabilities: [
-          "Firmware & logiciel embarqué",
-          "Logiciel applicatif",
           "Conception électronique",
+          "Gestion de projets IT",
+          "Firmware & logiciel embarqué",
           "Layout de PCB",
+          "Ingénierie mécanique",
+          "Expertise Data & IA",
+          "Logiciel applicatif",
           "Support processus & qualité",
-          "Data & IA",
-          "Cloud & Ops",
+          "Expertise Cloud & Ops",
         ],
       },
       "test-certification": {
         title: "Tests & certification",
         summary:
           "BGEMC Lab est un laboratoire d'essais entièrement conforme pour les essais CEM, basse tension (LVD), climatiques et mécaniques. Toutes les mesures sont réalisées conformément aux normes. Notre laboratoire est accrédité (BELAC 082-TEST).",
-        capabilities: ["CEM", "LVD", "Climatique", "Mécanique"],
+        capabilities: ["Essais de conformité complets", "Mesures de pré-conformité", "Debug corner", "Conseil et accompagnement"],
       },
       "pcb-assembly": {
         title: "Assemblage de PCB",
@@ -159,8 +162,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         capabilities: [
           "Fabrication électronique",
           "Conception pour la fabrication (DFM)",
-          "Du prototype à la série",
-          "Commande en ligne de prototypes PCBA",
+          "Commande en ligne de prototypes via Protoweb",
         ],
       },
       "service-maintenance": {
@@ -179,7 +181,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         highlights: ["Boîtier IP54", "Résistance aux chocs IK10", "Produit en interne"],
       },
       "lambda-x": {
-        title: "Des versions livrées plus vite pour le leader du contrôle de lentilles",
+        title: "Automatisation des builds et des tests pour le logiciel CLE MENTOR de Lambda-X",
         sector: "Optique & médical",
         summary:
           "Les Dekimo Experts ont développé et maintenu un serveur de compilation qui automatise le déploiement, les tests et la mesure de la qualité du code, permettant à Lambda-X de finaliser son nouveau logiciel CLE MENTOR plus rapidement et plus efficacement que d'habitude.",
@@ -197,7 +199,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         sector: "Wearables",
         summary:
           "Lopos, une spin-off de l'imec et de l'UGent, a créé un capteur qui émet une alarme et vibre lorsque deux appareils se trouvent à moins d'un mètre et demi l'un de l'autre. Dekimo a donné la priorité à sa production pour répondre à la demande.",
-        highlights: ["Spin-off de l'imec et de l'UGent", "Détection de haute précision", "Montée en cadence rapide"],
+        highlights: ["Spin-off de l'imec et de l'UGent", "Alarme à 1,5 m", "Aucune donnée privée stockée"],
       },
     },
     media: {
@@ -207,7 +209,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "emc-chamber.jpg": "Antenne dans la chambre anéchoïque du laboratoire d'essais CEM",
       "technician-rack.jpg": "Un technicien de Dekimo câble un rack 19 pouces",
       "case-enovates.jpg": "Le chargeur V2G d'eNovates, conçu par Dekimo, avec et sans sa porte",
-      "case-lambda-x.jpg": "Instruments de contrôle de lentilles NIMO de Lambda-X",
+      "case-lambda-x.jpg": "Instruments de contrôle de lentilles NIMOevo de Lambda-X",
       "case-dalemans.jpg": "Centrale de détection de gaz et capteur Dalemans",
     },
     nav: { "/services": "Services", "/cases": "Réalisations", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
@@ -230,7 +232,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       stepCounter: "{n} sur {total}",
       viewCase: "Voir la réalisation",
     },
-    countries: { Belgium: "Belgique", Netherlands: "Pays-Bas", Germany: "Allemagne", France: "France" },
+    countries: { Belgium: "Belgique", Netherlands: "Pays-Bas", Germany: "Allemagne", France: "France", "United Kingdom": "Royaume-Uni" },
     cities: { Gent: "Gand", Leuven: "Louvain", Aachen: "Aix-la-Chapelle" },
   },
 
@@ -264,8 +266,8 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           },
         ],
         closing: {
-          heading: "480+ Fachkräfte.\n16 Standorte.",
-          body: "In unseren eigenen Büros oder vor Ort in Ihrem Team. In Belgien, den Niederlanden, Deutschland und Frankreich.",
+          heading: "480+ Fachkräfte.\n19 Standorte.",
+          body: "In unseren eigenen Büros oder vor Ort in Ihrem Team. In Belgien, den Niederlanden, Deutschland, Frankreich und dem Vereinigten Königreich.",
           cta: "Team in Ihrer Nähe finden",
         },
         sceneDescription:
@@ -277,10 +279,10 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           { text: "Unsere " },
           B("480+ Fachkräfte"),
           { text: " entwickeln, testen, bauen und warten Elektronik und Software an " },
-          B("16 Standorten"),
-          { text: " in Belgien, den Niederlanden, Deutschland und Frankreich, nah an " },
+          B("19 Standorten"),
+          { text: " in Belgien, den Niederlanden, Deutschland, Frankreich und dem Vereinigten Königreich, nah an " },
           B("518+ Kunden"),
-          { text: " aus Automobilbau, Medizintechnik, Pharma, Telekommunikation, Leistungselektronik und Industrie." },
+          { text: " aus Elektronikindustrie, Automobilbau, Telekommunikation, Leistungselektronik, Pharma, Medizintechnik und Internetanwendungen." },
         ],
         caption: "Produktionshalle. Prototypen und Serien von 100 bis 100.000 Stück, lokal gefertigt.",
         footnote:
@@ -298,7 +300,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         title: "Produktdesign",
         summary:
           "Wir arbeiten seit Kurzem mit Pars Pro Toto zusammen, einer multidisziplinären Agentur für industrielles Produktdesign und Innovation.",
-        capabilities: ["Industriedesign", "Innovation", "Produktstrategie"],
+        capabilities: ["Strategische Beratung", "Konzeptentwicklung", "Engineering", "Analyse", "Produktion"],
       },
       development: {
         title: "Entwicklung",
@@ -306,11 +308,12 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           "Wir entwickeln Anwendungen für PC-Plattformen, Embedded Software, Mikrocontroller und PICs, FPGA-Anwendungen in VHDL, Elektronikdesign (digital und analog), anspruchsvolles Leiterplatten-Routing und Mechatronik.",
         capabilities: [
           "Softwareentwicklung",
-          "Embedded Software",
-          "FPGA & CPLD",
-          "Elektronikdesign",
-          "Leiterplattendesign & Prototyping",
+          "Leiterplattendesign und Prototyping",
+          "Embedded-Software-Entwicklung",
+          "FPGA- & CPLD-Codeentwicklung",
           "Maschinenbau",
+          "Elektronikdesign",
+          "PCB-Design vor Ort",
         ],
       },
       consultancy: {
@@ -318,26 +321,28 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         summary:
           "Wir stellen Consultants auf Time-and-Material-Basis bereit, breit spezialisiert auf High-Tech-Engineering und Prozessverbesserung für intelligente (Embedded-)Systeme.",
         capabilities: [
-          "Firmware & Embedded Software",
-          "Anwendungssoftware",
           "Elektronikdesign",
+          "IT-Projektmanagement",
+          "Firmware & Embedded Software",
           "PCB-Layout",
+          "Maschinenbau",
+          "Data- & KI-Expertise",
+          "Anwendungssoftware",
           "Prozess- & Qualitätsunterstützung",
-          "Data & KI",
-          "Cloud & Ops",
+          "Cloud- & Ops-Expertise",
         ],
       },
       "test-certification": {
         title: "Test & Zertifizierung",
         summary:
           "Das BGEMC Lab ist ein vollständig normkonformes Prüflabor für EMV-, Niederspannungs- (LVD), Klima- und mechanische Prüfungen. Alle Messungen werden normgerecht durchgeführt. Unser Labor ist akkreditiert (BELAC 082-TEST).",
-        capabilities: ["EMV", "LVD", "Klima", "Mechanik"],
+        capabilities: ["Vollständige Konformitätsprüfung", "Pre-Compliance-Messungen", "Debug-Corner", "Beratung und Unterstützung"],
       },
       "pcb-assembly": {
         title: "Leiterplattenbestückung",
         summary:
           "Unser Produktionswerk bestückt sowohl Prototypen als auch Serien von 100 bis 100.000 Stück. Dekimo setzt auf lokale Fertigung, um optimale Qualität und Flexibilität zu gewährleisten.",
-        capabilities: ["Elektronikfertigung", "Design for Manufacturing", "Vom Prototyp zur Serie", "Online-Bestellung von PCBA-Prototypen"],
+        capabilities: ["Elektronikfertigung", "Design for Manufacturing", "Online-Prototypenbestellung über Protoweb"],
       },
       "service-maintenance": {
         title: "Service & Wartung",
@@ -355,7 +360,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         highlights: ["IP54-Gehäuse", "Stoßfestigkeit IK10", "Eigene Fertigung"],
       },
       "lambda-x": {
-        title: "Schnellere Releases für den Marktführer in der Linsenprüfung",
+        title: "Automatisierte Builds und Tests für die CLE-MENTOR-Software von Lambda-X",
         sector: "Optik & Medizin",
         summary:
           "Dekimo Experts haben einen Build-Server entwickelt und betreut, der Deployment, Tests und Codequalitätsmessung automatisiert. So konnte Lambda-X seine erneuerte CLE-MENTOR-Software schneller und effizienter als üblich fertigstellen.",
@@ -373,7 +378,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         sector: "Wearables",
         summary:
           "Lopos, ein Spin-off von imec und UGent, hat einen Sensor entwickelt, der Alarm schlägt und vibriert, sobald sich zwei Geräte auf weniger als anderthalb Meter nähern. Dekimo hat die Produktion priorisiert, um die Nachfrage zu decken.",
-        highlights: ["Spin-off von imec & UGent", "Hochpräzise Sensorik", "Schneller Hochlauf"],
+        highlights: ["Spin-off von imec & UGent", "Alarm bei 1,5 m Abstand", "Keine privaten Daten gespeichert"],
       },
     },
     media: {
@@ -383,7 +388,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "emc-chamber.jpg": "Antenne in der Absorberkammer des EMV-Prüflabors",
       "technician-rack.jpg": "Ein Dekimo-Techniker verkabelt ein 19-Zoll-Racksystem",
       "case-enovates.jpg": "Das von Dekimo entwickelte V2G-Ladegerät von eNovates, mit und ohne Tür",
-      "case-lambda-x.jpg": "NIMO-Linsenprüfgeräte von Lambda-X",
+      "case-lambda-x.jpg": "NIMOevo-Linsenprüfgeräte von Lambda-X",
       "case-dalemans.jpg": "Gaswarnzentrale und Sensor von Dalemans",
     },
     nav: { "/services": "Leistungen", "/cases": "Projekte", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
@@ -406,7 +411,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       stepCounter: "{n} von {total}",
       viewCase: "Projekt ansehen",
     },
-    countries: { Belgium: "Belgien", Netherlands: "Niederlande", Germany: "Deutschland", France: "Frankreich" },
+    countries: { Belgium: "Belgien", Netherlands: "Niederlande", Germany: "Deutschland", France: "Frankreich", "United Kingdom": "Vereinigtes Königreich" },
     cities: { Cologne: "Köln" },
   },
 
@@ -440,8 +445,8 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           },
         ],
         closing: {
-          heading: "480+ professionals.\n16 locaties.",
-          body: "In onze eigen kantoren of on-site in uw team. In België, Nederland, Duitsland en Frankrijk.",
+          heading: "480+ professionals.\n19 locaties.",
+          body: "In onze eigen kantoren of on-site in uw team. In België, Nederland, Duitsland, Frankrijk en het Verenigd Koninkrijk.",
           cta: "Vind het team bij u in de buurt",
         },
         sceneDescription:
@@ -453,10 +458,10 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           { text: "Onze " },
           B("480+ professionals"),
           { text: " ontwikkelen, testen, bouwen en onderhouden elektronica en software vanuit " },
-          B("16 locaties"),
-          { text: " in België, Nederland, Duitsland en Frankrijk, dicht bij " },
+          B("19 locaties"),
+          { text: " in België, Nederland, Duitsland, Frankrijk en het Verenigd Koninkrijk, dicht bij " },
           B("518+ klanten"),
-          { text: " in automotive, medische technologie, farma, telecom, vermogenselektronica en industrie." },
+          { text: " in de elektronica-industrie, automotive, telecom, vermogenselektronica, farma, medische technologie en internettoepassingen." },
         ],
         caption: "Productievloer. Prototypes en series van 100 tot 100.000 stuks, lokaal geproduceerd.",
         footnote:
@@ -473,7 +478,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "product-design": {
         title: "Productontwerp",
         summary: "We werken sinds kort samen met Pars Pro Toto, een multidisciplinair bureau voor industrieel productontwerp en innovatie.",
-        capabilities: ["Industrieel ontwerp", "Innovatie", "Productstrategie"],
+        capabilities: ["Strategisch advies", "Conceptontwikkeling", "Engineering", "Analyse", "Productie"],
       },
       development: {
         title: "Ontwikkeling",
@@ -481,11 +486,12 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
           "We ontwikkelen toepassingen voor pc-platformen, embedded software, microcontrollers en PIC's, FPGA-toepassingen in VHDL, elektronisch ontwerp (digitaal en analoog), geavanceerde PCB-routing en mechatronica.",
         capabilities: [
           "Softwareontwikkeling",
-          "Embedded software",
-          "FPGA & CPLD",
-          "Elektronisch ontwerp",
-          "PCB-ontwerp & prototyping",
+          "PCB-ontwerp en prototyping",
+          "Ontwikkeling van embedded software",
+          "FPGA- & CPLD-codeontwikkeling",
           "Werktuigbouwkunde",
+          "Elektronisch ontwerp",
+          "PCB-ontwerp on-site",
         ],
       },
       consultancy: {
@@ -493,26 +499,28 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         summary:
           "We leveren consultants op regiebasis, breed gespecialiseerd in hightech engineering en procesverbetering voor slimme (embedded) systemen.",
         capabilities: [
-          "Firmware & embedded software",
-          "Applicatiesoftware",
           "Elektronica-ontwerp",
+          "IT-projectmanagement",
+          "Firmware & embedded software",
           "PCB-layout",
+          "Werktuigbouwkunde",
+          "Data- & AI-expertise",
+          "Applicatiesoftware",
           "Proces- & kwaliteitsondersteuning",
-          "Data & AI",
-          "Cloud & Ops",
+          "Cloud- & Ops-expertise",
         ],
       },
       "test-certification": {
         title: "Test & certificering",
         summary:
           "BGEMC Lab is een volledig conform testlab voor EMC-, LVD-, klimaat- en mechanische testen. Alle metingen worden uitgevoerd volgens de normen. Ons lab is geaccrediteerd (BELAC 082-TEST).",
-        capabilities: ["EMC", "LVD", "Klimaat", "Mechanisch"],
+        capabilities: ["Volledige conformiteitstesten", "Pre-compliance-metingen", "Debug corner", "Advies en ondersteuning"],
       },
       "pcb-assembly": {
         title: "PCB-assemblage",
         summary:
           "Onze productie-afdeling assembleert zowel prototypes als series van 100 tot 100.000 stuks. Dekimo kiest bewust voor lokale productie om optimale kwaliteit en flexibiliteit te garanderen.",
-        capabilities: ["Elektronicaproductie", "Design for manufacturing", "Van prototype tot serie", "Online PCBA-prototypes bestellen"],
+        capabilities: ["Elektronicaproductie", "Design for manufacturing", "Online prototypes bestellen via Protoweb"],
       },
       "service-maintenance": {
         title: "Service & onderhoud",
@@ -530,7 +538,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         highlights: ["IP54-behuizing", "IK10-slagvast", "In eigen huis geproduceerd"],
       },
       "lambda-x": {
-        title: "Snellere releases voor de marktleider in lensinspectie",
+        title: "Geautomatiseerde builds en tests voor de CLE MENTOR-software van Lambda-X",
         sector: "Optiek & medisch",
         summary:
           "Dekimo Experts ontwikkelden en onderhielden een compilatieserver die deployment, testen en het meten van codekwaliteit automatiseert. Zo kon Lambda-X zijn vernieuwde CLE MENTOR-software sneller en efficiënter dan gewoonlijk afwerken.",
@@ -548,7 +556,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         sector: "Wearables",
         summary:
           "Lopos, een spin-off van imec en UGent, ontwikkelde een sensor die alarm slaat en trilt wanneer twee toestellen binnen anderhalve meter van elkaar komen. Dekimo gaf de productie voorrang om aan de vraag te voldoen.",
-        highlights: ["Spin-off van imec & UGent", "Uiterst nauwkeurige detectie", "Snelle opschaling"],
+        highlights: ["Spin-off van imec & UGent", "Alarm op 1,5 m", "Geen privégegevens opgeslagen"],
       },
     },
     media: {
@@ -558,7 +566,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "emc-chamber.jpg": "Antenne in de echovrije kamer van het EMC-testlab",
       "technician-rack.jpg": "Een technicus van Dekimo bekabelt een 19-inch racksysteem",
       "case-enovates.jpg": "De V2G-lader van eNovates, ontworpen door Dekimo, met en zonder deur",
-      "case-lambda-x.jpg": "NIMO-lensinspectie-instrumenten van Lambda-X",
+      "case-lambda-x.jpg": "NIMOevo-lensinspectie-instrumenten van Lambda-X",
       "case-dalemans.jpg": "Gasdetectiecentrale en sensor van Dalemans",
     },
     nav: { "/services": "Diensten", "/cases": "Cases", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
@@ -581,7 +589,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       stepCounter: "{n} van {total}",
       viewCase: "Bekijk de case",
     },
-    countries: { Belgium: "België", Netherlands: "Nederland", Germany: "Duitsland", France: "Frankrijk" },
+    countries: { Belgium: "België", Netherlands: "Nederland", Germany: "Duitsland", France: "Frankrijk", "United Kingdom": "Verenigd Koninkrijk" },
     cities: { Cologne: "Keulen", Aachen: "Aken" },
   },
 };

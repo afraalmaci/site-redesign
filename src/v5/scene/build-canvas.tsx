@@ -3,14 +3,14 @@
 /**
  * Round 5 scene: the board BUILDS ITSELF as you scroll, following Dekimo's
  * lifecycle, then the camera dives into the chip and the die becomes a
- * pixel map of Dekimo's 16 locations.
+ * pixel map of Dekimo's locations.
  *
  *   design   blueprint lines only
  *   develop  solder mask fades in, copper routes grow out from the chip
  *   assemble components drop into place (pick-and-place)
  *   test     signal pulses + EMC field rings
  *   dive     package dissolves, die revealed
- *   map      die cells re-light as BE / NL / DE / FR with 16 location dots
+ *   map      die cells re-light as BE / NL / DE / FR / UK with one dot per location
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
@@ -540,8 +540,11 @@ function DieMap({ progress, reduced, cities: cityList }: { progress: MotionValue
   const tmp = useMemo(() => new THREE.Matrix4(), []);
   const col = useMemo(() => new THREE.Color(), []);
   const chipCol = useMemo(() => new THREE.Color("#4f5a66"), []);
-  // NL, BE, DE, FR, LU: close tones so borders read without a legend
-  const landCols = useMemo(() => ["#5d7f96", "#7697ad", "#4f7088", "#688aa0", "#465f72"].map((c) => new THREE.Color(c)), []);
+  // NL, BE, DE, FR, LU, GB: close tones so borders read without a legend
+  const landCols = useMemo(
+    () => ["#5d7f96", "#7697ad", "#4f7088", "#688aa0", "#465f72", "#6f90a6"].map((c) => new THREE.Color(c)),
+    [],
+  );
   const seaCol = useMemo(() => new THREE.Color("#0d151d"), []);
 
   useLayoutEffect(() => {
@@ -588,7 +591,7 @@ function DieMap({ progress, reduced, cities: cityList }: { progress: MotionValue
       if (cells.instanceColor) cells.instanceColor.needsUpdate = true;
     }
 
-    // 16 locations glow and breathe
+    // locations glow and breathe
     const city = cityRef.current;
     if (city) {
       data.cities.forEach((c, i) => {
@@ -689,7 +692,7 @@ export default function BuildCanvas({
 }: {
   progress: MotionValue<number>;
   reduced: boolean;
-  /** Locations that light up on the closing map (default: the 16 from dekimo.com). */
+  /** Locations that light up on the closing map (default: the cities listed on dekimo.com). */
   cities?: MapCity[];
 }) {
   const mapCities = useMemo(() => {

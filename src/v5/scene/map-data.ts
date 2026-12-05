@@ -1,10 +1,11 @@
 /**
  * Coarse map data for the closing shot: the chip's die turns into a pixel
- * map of Dekimo's 16 locations. Polygons are hand-simplified outlines
+ * map of Dekimo's locations (19 cities in 5 countries, dekimo.com 2026-12). Polygons are hand-simplified outlines
  * (lon, lat), clipped to the view window. Good enough at ~48×48 cells.
  */
 
-export const MAP_WINDOW = { lonMin: 1.0, lonMax: 9.0, latMin: 48.3, latMax: 53.8 };
+// Wide enough for Cambridge (UK) in the west and Stuttgart in the east; ~equal scale at 51°N.
+export const MAP_WINDOW = { lonMin: -0.6, lonMax: 9.8, latMin: 47.9, latMax: 54.0 };
 
 export type MapCity = { name: string; lon: number; lat: number };
 
@@ -25,6 +26,9 @@ export const CITIES: MapCity[] = [
   { name: "Lille", lon: 3.06, lat: 50.63 },
   { name: "Utrecht", lon: 5.12, lat: 52.09 },
   { name: "Zwolle", lon: 6.09, lat: 52.52 },
+  { name: "Cambridge", lon: 0.12, lat: 52.2 },
+  { name: "Darmstadt", lon: 8.65, lat: 49.87 },
+  { name: "Stuttgart", lon: 9.18, lat: 48.78 },
 ];
 
 type Poly = [number, number][];
@@ -41,19 +45,27 @@ const BE: Poly = [
 ];
 const DE: Poly = [
   [6.03, 50.75], [6.1, 51.15], [5.9, 51.8], [6.8, 51.95], [7.05, 52.25], [6.7, 52.5], [7.2, 53.2],
-  [6.9, 53.45], [7.3, 53.7], [8.6, 53.9], [9.5, 54.0], [9.5, 48.0], [7.6, 48.0], [7.6, 48.6],
+  [6.9, 53.45], [7.3, 53.7], [8.6, 53.9], [9.9, 54.1], [9.9, 47.5], [7.6, 47.5], [7.6, 48.6],
   [8.2, 48.97], [7.0, 49.15], [6.36, 49.47], [6.1, 50.0], [6.4, 50.32],
 ];
 const FR: Poly = [
   [2.55, 51.09], [2.85, 50.7], [3.6, 50.35], [4.15, 49.95], [4.85, 49.8], [5.45, 49.5], [5.75, 49.55],
-  [6.36, 49.47], [7.0, 49.15], [8.2, 48.97], [7.6, 48.6], [7.6, 48.0], [0.5, 48.0], [0.5, 49.9],
-  [1.6, 50.2], [1.6, 50.9],
+  [6.36, 49.47], [7.0, 49.15], [8.2, 48.97], [7.6, 48.6], [7.6, 47.5], [-0.7, 47.5], [-0.7, 49.3],
+  [0.1, 49.45], [0.2, 49.7], [1.1, 49.95], [1.6, 50.2], [1.6, 50.9],
+];
+
+/** South-east England, clipped at the west edge of the window (Cambridge office). */
+const GB: Poly = [
+  [-0.7, 50.78], [-0.14, 50.82], [0.25, 50.73], [0.6, 50.85], [0.97, 50.91], [1.18, 51.08], [1.33, 51.13],
+  [1.44, 51.38], [0.9, 51.36], [0.75, 51.5], [0.95, 51.6], [1.28, 51.85], [1.35, 51.95], [1.55, 52.08],
+  [1.75, 52.48], [1.73, 52.6], [1.3, 52.93], [0.85, 52.97], [0.5, 52.95], [0.3, 52.8], [0.0, 52.88],
+  [0.34, 53.15], [0.26, 53.34], [0.1, 53.55], [-0.7, 53.7],
 ];
 
 /** Luxembourg: not a Dekimo country, filled only so the map has no hole. */
 const LU: Poly = [[5.75, 49.55], [6.1, 50.0], [6.4, 50.32], [6.36, 49.47], [5.9, 49.45]];
 
-export const COUNTRIES = [NL, BE, DE, FR, LU];
+export const COUNTRIES = [NL, BE, DE, FR, LU, GB];
 
 export function inPoly([x, y]: [number, number], poly: Poly) {
   let inside = false;

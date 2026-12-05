@@ -22,7 +22,7 @@ const photos = {
   emc: img("emc-chamber.jpg", "Antenna inside the anechoic chamber of the EMC test lab", 900, 900),
   technician: img("technician-rack.jpg", "A Dekimo technician wiring a 19-inch rack system", 1040, 900),
   enovates: img("case-enovates.jpg", "The eNovates V2G charger, designed by Dekimo, with and without its door", 1600, 720),
-  lambdaX: img("case-lambda-x.jpg", "Lambda-X NIMO lens inspection instruments", 1600, 720),
+  lambdaX: img("case-lambda-x.jpg", "Lambda-X NIMOevo lens inspection instruments", 1600, 720),
   dalemans: img("case-dalemans.jpg", "Dalemans gas detection control unit and sensor", 1600, 720),
 };
 
@@ -80,10 +80,10 @@ export const blocksV2: Block[] = [
       { text: "Our " },
       { text: "480+ professionals", strong: true },
       { text: " develop, test, build and maintain electronics and software from " },
-      { text: "16 locations", strong: true },
-      { text: " in Belgium, the Netherlands, Germany and France, close to " },
+      { text: "19 locations", strong: true },
+      { text: " in Belgium, the Netherlands, Germany, France and the United Kingdom, close to " },
       { text: "518+ customers", strong: true },
-      { text: " in automotive, medical, pharma, telecom, power electronics and industry." },
+      { text: " in the electronics industry, automotive, telecom, power electronics, pharma, medical and internet applications." },
     ],
     media: photos.plant,
     caption: "Production floor. Prototypes and series from 100 up to 100.000 units, produced locally.",

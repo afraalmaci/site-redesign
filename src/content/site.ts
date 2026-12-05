@@ -1,5 +1,6 @@
 /**
- * Shared Dekimo content, sourced from dekimo.com (captured 2026-11-18).
+ * Shared Dekimo content, sourced from dekimo.com (captured 2026-11-18,
+ * re-checked against the live site 2026-12-05). dekimo.com is the reference.
  * Later this becomes Payload collections/globals (Services, Cases,
  * Locations, Site settings). Keep copy factual; do not invent claims.
  */
@@ -29,8 +30,8 @@ export const company = {
 export const stats: Stat[] = [
   { value: 480, suffix: "+", label: "Professionals" },
   { value: 518, suffix: "+", label: "Customers" },
-  { value: 16, label: "Locations" },
-  { value: 4, label: "Countries" },
+  { value: 19, label: "Locations" },
+  { value: 5, label: "Countries" },
 ];
 
 export const certifications: Certification[] = [
@@ -44,7 +45,8 @@ export const services: Service[] = [
     title: "Product design",
     summary:
       "We recently partnered with Pars Pro Toto, a multidisciplinary industrial product design and innovation agency.",
-    capabilities: ["Industrial design", "Innovation", "Product strategy"],
+    // Pars Pro Toto process steps, as listed on dekimo.com/solutions/product-design
+    capabilities: ["Strategic advice", "Concept development", "Engineering", "Analysis", "Production"],
     href: "/services/product-design",
   },
   {
@@ -54,11 +56,12 @@ export const services: Service[] = [
       "We develop applications for PC-platforms, embedded software, micro-controllers and PICs, FPGA apps in VHDL, electronic design (digital and analog), advanced PCB routing and mechatronics.",
     capabilities: [
       "Software development",
-      "Embedded software",
-      "FPGA & CPLD",
-      "Electronic design",
-      "PCB design & prototyping",
+      "PCB board design and prototyping",
+      "Embedded software development",
+      "FPGA & CPLD code development",
       "Mechanical engineering",
+      "Electronic design",
+      "On-site PCB design",
     ],
     href: "/services/development",
   },
@@ -68,13 +71,15 @@ export const services: Service[] = [
     summary:
       "We provide consultants on a time and materials basis, broadly specialized in high-tech engineering and process improvement for smart (embedded) systems.",
     capabilities: [
-      "Firmware & embedded software",
-      "Application software",
       "Electronics design",
+      "IT project management",
+      "Firmware & embedded software",
       "PCB layout",
+      "Mechanical engineering",
+      "Data & AI expertise",
+      "Application software",
       "Process & quality support",
-      "Data & AI",
-      "Cloud & Ops",
+      "Cloud & Ops expertise",
     ],
     href: "/services/consultancy",
   },
@@ -83,7 +88,7 @@ export const services: Service[] = [
     title: "Test & Certification",
     summary:
       "BGEMC Lab is a full compliant test lab for EMC, LVD, Climate and Mechanical tests. All measurements are executed conform the standards. Our lab is accredited (BELAC 082-TEST).",
-    capabilities: ["EMC", "LVD", "Climate", "Mechanical"],
+    capabilities: ["Full compliant testing", "Pre-compliant measurements", "Debug corner", "Advice and support"],
     href: "/services/test-certification",
   },
   {
@@ -91,12 +96,7 @@ export const services: Service[] = [
     title: "PCB Assembly",
     summary:
       "Our production plant can assemble prototypes as well as series from 100 up to 100.000 units. Dekimo values local production in order to ensure optimal quality and flexibility.",
-    capabilities: [
-      "Electronic manufacturing",
-      "Design for manufacturing",
-      "Prototypes to series",
-      "Online PCBA prototype ordering",
-    ],
+    capabilities: ["Electronic manufacturing", "Design for manufacturing", "Protoweb online prototype ordering"],
     href: "/services/pcb-assembly",
   },
   {
@@ -140,7 +140,7 @@ export const cases: CaseStudy[] = [
     client: "Lambda-X",
     sector: "Optics & medical",
     services: ["Consultancy"],
-    title: "Faster releases for the market leader in lens inspection",
+    title: "Automating builds and tests for Lambda-X's CLE MENTOR software",
     summary:
       "Dekimo Experts developed and maintained a compilation server that automates deployment, testing and code-quality measurement, helping Lambda-X finish its renewed CLE MENTOR software faster and more efficiently than usual.",
     highlights: ["Build automation", "Improved methodology", "Higher product quality"],
@@ -173,7 +173,7 @@ export const cases: CaseStudy[] = [
     title: "Prioritised production of a social-distancing wearable",
     summary:
       "Lopos, a spinoff of imec and UGent, created a sensor that alarms and vibrates when two devices come within one and a half metres. Dekimo prioritised production to meet the demand.",
-    highlights: ["imec & UGent spinoff", "High-precision sensing", "Fast ramp-up"],
+    highlights: ["imec & UGent spinoff", "1.5 m distance alarm", "No private data stored"],
     href: "/cases/lopos",
     media: {
       placeholder: "Lopos distance sensor worn on a lanyard",
@@ -196,9 +196,10 @@ export const clients = [
 
 export const locationGroups: LocationGroup[] = [
   {
-    label: "Development & PCB Assembly",
+    label: "Product development & PCB Assembly",
     cities: [
       { name: "Aachen", country: "DE" },
+      { name: "Cambridge", country: "UK" },
       { name: "Erpe-Mere", country: "BE" },
       { name: "Essen", country: "DE" },
       { name: "Gent", country: "BE" },
@@ -213,6 +214,7 @@ export const locationGroups: LocationGroup[] = [
     label: "On-site Consultancy",
     cities: [
       { name: "Cologne", country: "DE" },
+      { name: "Darmstadt", country: "DE" },
       { name: "Delft", country: "NL" },
       { name: "Eindhoven", country: "NL" },
       { name: "Enschede", country: "NL" },
@@ -221,6 +223,7 @@ export const locationGroups: LocationGroup[] = [
       { name: "Lille", country: "FR" },
       { name: "Louvain-la-Neuve", country: "BE" },
       { name: "Paris", country: "FR" },
+      { name: "Stuttgart", country: "DE" },
       { name: "Utrecht", country: "NL" },
       { name: "Zwolle", country: "NL" },
     ],
@@ -262,8 +265,13 @@ export const careerTracks = [
     href: "/careers/consultancy",
   },
   {
-    title: "Production & lab",
-    body: "See how you can reinforce the Dekimo staff in our electronics plant and EMC lab.",
+    title: "Test and Certification",
+    body: "Work in our accredited EMC and LVD test lab, Blue Guide EMC Lab in Erpe-Mere.",
+    href: "/careers/test-and-certification",
+  },
+  {
+    title: "Other",
+    body: "Management, sales and support roles across the Dekimo group.",
     href: "/careers/other",
   },
 ];
