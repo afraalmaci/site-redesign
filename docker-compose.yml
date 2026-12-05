@@ -1,0 +1,21 @@
+# Local Postgres for Payload CMS (development only).
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dekimo
+      POSTGRES_PASSWORD: dekimo
+      POSTGRES_DB: dekimo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dekimo -d dekimo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

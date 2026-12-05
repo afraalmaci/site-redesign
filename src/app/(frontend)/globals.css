@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Token architecture
+ * - Semantic tokens (--background, --foreground, --primary, ...) are what
+ *   components use. shadcn/ui reads the same names.
+ * - Each design direction (.dir-a / .dir-b / .dir-c) re-maps the semantic
+ *   tokens + fonts. After a direction is chosen, its values move to :root.
+ * - All text pairs verified ≥ 4.5:1 (WCAG AA).
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-strong: var(--signal-strong);
+  --color-on-signal: var(--on-signal);
+  --color-brand: var(--brand);
+
+  --font-sans: var(--dir-sans);
+  --font-mono: var(--dir-mono);
+  --font-heading: var(--dir-display);
+  --font-display: var(--dir-display);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Neutral defaults (used by the index page) */
+:root {
+  --dir-sans: var(--font-a-sans), ui-sans-serif, system-ui, sans-serif;
+  --dir-mono: var(--font-a-mono), ui-monospace, monospace;
+  --dir-display: var(--dir-sans);
+
+  --background: #ffffff;
+  --foreground: #14202e;
+  --surface: #f4f5f7;
+  --line: #d9dde3;
+  --brand: #092750;
+  --signal: #0077a8;
+  --signal-strong: #0077a8;
+  --on-signal: #ffffff;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --muted-foreground: #4a5868;
+  --accent: var(--surface);
+  --accent-foreground: var(--foreground);
+  --destructive: #b42318;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--signal);
+  --radius: 0.5rem;
+}
+
+/* ---------- Direction A · Signal — dark ink, cyan as signal ---------- */
+.dir-a {
+  --dir-sans: var(--font-a-sans), ui-sans-serif, system-ui, sans-serif;
+  --dir-mono: var(--font-a-mono), ui-monospace, monospace;
+  --dir-display: var(--dir-sans);
+
+  --background: #071420;
+  --foreground: #eaf2f8;
+  --surface: #0c1e2e;
+  --line: rgb(255 255 255 / 0.1);
+  --brand: #00ccff;
+  --signal: #00ccff;
+  --signal-strong: #00ccff;
+  --on-signal: #04121c;
+
+  --muted-foreground: #9fb3c4;
+  --primary: #00ccff;
+  --primary-foreground: #04121c;
+  --card: var(--surface);
+  --popover: var(--surface);
+  --secondary: #12283b;
+  --secondary-foreground: var(--foreground);
+  --muted: #12283b;
+  --accent: #12283b;
+  --border: var(--line);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #00ccff;
+  --radius: 0.375rem;
+  color-scheme: dark;
+}
+
+/* ---------- Direction B · Datasheet — paper, ink, hairlines ---------- */
+.dir-b {
+  --dir-sans: var(--font-b-sans), ui-sans-serif, system-ui, sans-serif;
+  --dir-mono: var(--font-b-mono), ui-monospace, monospace;
+  --dir-display: var(--dir-sans);
+
+  --background: #f5f4f0;
+  --foreground: #111417;
+  --surface: #ffffff;
+  --line: #d6d3ca;
+  --brand: #111417;
+  --signal: #006a96;
+  --signal-strong: #00ccff; /* graphic marks only, never text */
+  --on-signal: #ffffff;
+
+  --muted-foreground: #4d545c;
+  --primary: #111417;
+  --primary-foreground: #f5f4f0;
+  --card: var(--surface);
+  --popover: var(--surface);
+  --secondary: #ebe9e2;
+  --secondary-foreground: var(--foreground);
+  --muted: #ebe9e2;
+  --accent: #ebe9e2;
+  --border: var(--line);
+  --input: #bfbbb0;
+  --ring: #006a96;
+  --radius: 0px;
+}
+
+/* ---------- Direction C · Together — warm light, navy, people ---------- */
+.dir-c {
+  --dir-sans: var(--font-c-sans), ui-sans-serif, system-ui, sans-serif;
+  --dir-mono: var(--font-a-mono), ui-monospace, monospace;
+  --dir-display: var(--font-c-serif), ui-serif, Georgia, serif;
+
+  --background: #fbfaf7;
+  --foreground: #14202e;
+  --surface: #ffffff;
+  --line: #e3e0d8;
+  --brand: #092750;
+  --signal: #0077a8;
+  --signal-strong: #00ccff; /* decorative only */
+  --on-signal: #ffffff;
+  --tint: #e8f6fc;
+
+  --muted-foreground: #4a5868;
+  --primary: #092750;
+  --primary-foreground: #ffffff;
+  --card: var(--surface);
+  --popover: var(--surface);
+  --secondary: var(--tint);
+  --secondary-foreground: #092750;
+  --muted: #f1efe9;
+  --accent: var(--tint);
+  --border: var(--line);
+  --input: #cfcbc0;
+  --ring: #0077a8;
+  --radius: 1rem;
+}
+
+/* ---------- Round 2 · single direction ----------
+ * Ink + paper, Dekimo's own Barlow family, cyan reserved for the signal
+ * line (logo pulse) and nothing else. Real photography carries colour.
+ */
+.v2 {
+  --dir-sans: var(--font-v2-sans), ui-sans-serif, system-ui, sans-serif;
+  --dir-mono: var(--font-a-mono), ui-monospace, monospace;
+  --dir-display: var(--font-v2-display), var(--dir-sans);
+
+  --ink: #08131d;
+  --ink-2: #0f1f2d;
+  --paper: #f2f0eb;
+  --paper-2: #e8e5de;
+
+  --background: var(--paper);
+  --foreground: #0b1620;
+  --surface: #ffffff;
+  --line: #d4d0c7;
+  --brand: #092750;
+  --signal: #00ccff; /* graphic only on paper; text-safe on ink */
+  --signal-strong: #00ccff;
+  --on-signal: #04121c;
+  --link: #00648f; /* 5.6:1 on paper */
+
+  --muted-foreground: #565f68; /* 5.9:1 on paper */
+  --primary: #0b1620;
+  --primary-foreground: #ffffff;
+  --border: var(--line);
+  --ring: #00648f;
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  .dir-a,
+  .dir-b,
+  .dir-c {
+    @apply bg-background text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  .review-chrome {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--foreground);
+  color: var(--background);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Direction A: signal waveform keyframes */
+@keyframes signal-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+.signal-travel {
+  animation: signal-travel 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

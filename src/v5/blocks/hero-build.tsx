@@ -1,0 +1,225 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  motion,
+  motionValue,
+  useMotionTemplate,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import type { HeroBuildBlock } from "@/types/blocks";
+import { T } from "@/v5/scene/timeline";
+
+const BuildCanvas = dynamic(() => import("@/v5/scene/build-canvas"), { ssr: false });
+
+const STAGE_WINDOWS = [T.design, T.develop, T.assemble, T.test] as const;
+
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+/** Fades in/out over a window of the timeline. */
+function useWindow(p: MotionValue<number>, [a, b]: readonly [number, number], pad = 0.02) {
+  const opacity = useTransform(p, [a, a + pad, b - pad, b], [0, 1, 1, 0]);
+  const y = useTransform(p, [a, a + pad, b - pad, b], [16, 0, 0, -10]);
+  return { opacity, y };
+}
+
+function StageCard({
+  stage,
+  index,
+  total,
+  p,
+  active,
+}: {
+  stage: HeroBuildBlock["stages"][number];
+  index: number;
+  total: number;
+  p: MotionValue<number>;
+  active: boolean;
+}) {
+  const style = useWindow(p, STAGE_WINDOWS[index]);
+  return (
+    <motion.div
+      style={style}
+      aria-hidden={!active}
+      className="absolute bottom-8 left-5 right-5 max-w-md sm:bottom-12 sm:left-10"
+    >
+      <p className="text-sm text-white/60">
+        {index + 1} of {total}
+      </p>
+      <h2 className="mt-1 font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-none text-white">{stage.title}</h2>
+      <p className="mt-3 text-[17px] leading-relaxed text-white/80">{stage.body}</p>
+      <Link
+        href={stage.href}
+        tabIndex={active ? 0 : -1}
+        className="group pointer-events-auto mt-4 inline-flex items-center gap-2 text-[16px] text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+      >
+        More about {stage.title.toLowerCase()}
+        <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+      </Link>
+    </motion.div>
+  );
+}
+
+export function HeroBuild({ heading, intro, primaryCta, secondaryCta, scrollHint, stages, closing, sceneDescription }: HeroBuildBlock) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion() === true;
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+  useEffect(() => setWebgl(hasWebGL()), []);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const spring = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.5 });
+  // Reduced motion: a finished board, still camera, no scroll sequence.
+  const builtBoard = useMemo(() => motionValue(T.assemble[1] + 0.01), []);
+  const p = reduce ? builtBoard : spring;
+
+  const copyOpacity = useTransform(p, [0, T.copy[1]], [1, 0]);
+  const copyY = useTransform(p, [0, T.copy[1]], [0, -48]);
+  const hintOpacity = useTransform(p, [0, 0.025], [1, 0]);
+  const closingStyle = useWindow(p, [T.map[0] + 0.04, 1.02], 0.03);
+  const progressScale = useTransform(p, [T.design[0], T.test[1]], [0, 1]);
+  const progressOpacity = useTransform(p, [T.design[0], T.design[0] + 0.02, T.test[1] - 0.02, T.test[1]], [0, 1, 1, 0]);
+
+  // which overlay is interactive right now (for focus/a11y)
+  const [stageIdx, setStageIdx] = useState(-1);
+  useMotionValueEvent(p, "change", (v) => {
+    const i = STAGE_WINDOWS.findIndex(([a, b]) => v >= a && v < b);
+    setStageIdx((cur) => (cur === i ? cur : i));
+  });
+  const [closingActive, setClosingActive] = useState(false);
+  useMotionValueEvent(p, "change", (v) => setClosingActive(v > T.map[0] + 0.05));
+
+  const k = useTransform(p, [T.close[0], 1], [0, 1]);
+  const clip = useMotionTemplate`inset(${useTransform(k, (v) => v * 8)}vh ${useTransform(k, (v) => v * 5)}vw round ${useTransform(k, (v) => v * 6)}px)`;
+
+  const still = reduce || webgl === false;
+
+  return (
+    <section
+      ref={ref}
+      aria-labelledby="hero-title"
+      className={still ? "relative h-[100svh] min-h-[620px] bg-[var(--ink)]" : "relative h-[680vh] bg-[var(--paper)]"}
+    >
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <motion.div style={{ clipPath: still ? undefined : clip }} className="absolute inset-0 bg-[var(--ink)]">
+          {webgl && <BuildCanvas progress={p} reduced={reduce} />}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,rgb(8_19_29/0.8),transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(8_19_29/0.85),transparent)]" />
+
+          {!still && (
+            <div className="pointer-events-none absolute inset-0">
+              {stages.map((s, i) => (
+                <StageCard key={s.title} stage={s} index={i} total={stages.length} p={p} active={stageIdx === i} />
+              ))}
+
+              {/* lifecycle progress, bottom right */}
+              <motion.div
+                style={{ opacity: progressOpacity }}
+                className="absolute bottom-12 right-10 hidden w-56 sm:block"
+                aria-hidden
+              >
+                <div className="h-px bg-white/20">
+                  <motion.div style={{ scaleX: progressScale }} className="h-px origin-left bg-[var(--signal)]" />
+                </div>
+                <div className="mt-2 flex justify-between text-xs text-white/60">
+                  {stages.map((s, i) => (
+                    <span key={s.title} className={i === stageIdx ? "text-white" : undefined}>
+                      {i + 1}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* closing over the location map */}
+              <motion.div
+                style={closingStyle}
+                aria-hidden={!closingActive}
+                className="absolute bottom-10 left-5 right-5 max-w-lg sm:bottom-14 sm:left-10"
+              >
+                <h2 className="whitespace-pre-line font-display text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[0.95] text-white">
+                  {closing.heading}
+                </h2>
+                <p className="mt-4 text-[17px] leading-relaxed text-white/80">{closing.body}</p>
+                <Link
+                  href={closing.cta.href}
+                  tabIndex={closingActive ? 0 : -1}
+                  className="group pointer-events-auto mt-6 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]"
+                >
+                  {closing.cta.label}
+                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
+            </div>
+          )}
+        </motion.div>
+
+        {/* Opening copy */}
+        <motion.div style={still ? undefined : { opacity: copyOpacity, y: copyY }} className="pointer-events-none absolute inset-0">
+          <div className="mx-auto flex h-full max-w-4xl flex-col items-center px-5 pt-[20vh] text-center text-white sm:px-8">
+            <h1 id="hero-title" className="font-display text-[clamp(2.9rem,7vw,6rem)] font-medium leading-[0.95] tracking-[-0.015em]">
+              {heading}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{intro}</p>
+            <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+              <Link
+                href={primaryCta.href}
+                className="group inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]"
+              >
+                {primaryCta.label}
+                <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              {secondaryCta && (
+                <Link
+                  href={secondaryCta.href}
+                  className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 text-[17px] text-white backdrop-blur-sm transition-colors hover:border-white"
+                >
+                  {secondaryCta.label}
+                </Link>
+              )}
+            </div>
+          </div>
+        </motion.div>
+
+        {!still && (
+          <motion.p
+            aria-hidden
+            style={{ opacity: hintOpacity }}
+            className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-2 text-sm text-white/80"
+          >
+            {scrollHint}
+            <ArrowDown className="size-4 animate-bounce" />
+          </motion.p>
+        )}
+      </div>
+
+      {/* Same content for assistive tech, without the scroll sequence */}
+      <div className="sr-only">
+        <p>{sceneDescription}</p>
+        <ul>
+          {stages.map((s) => (
+            <li key={s.title}>
+              {s.title}: {s.body}
+            </li>
+          ))}
+        </ul>
+        <p>
+          {closing.heading} {closing.body}
+        </p>
+      </div>
+    </section>
+  );
+}
