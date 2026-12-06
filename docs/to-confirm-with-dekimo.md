@@ -130,3 +130,58 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - Experts Lille's page lists Paris vacancies.
   - The Experts pages give different office counts ("eleven offices", "the sixth branch", …).
   - Experts Paris says "Dekimo Paris was launched in 2025", which can be confused with the development office Dekimo Paris (2026).
+
+## Quality page (/quality)
+
+- **Source:** dekimo.com/iso9001-2015-certificate-dekimo, which shows three certificate scans. Our /quality page shows them with their details, and adds the BELAC 082-TEST accreditation of BGEMC Lab (text from the Test & Certification page).
+- **Where it is linked:** the ISO and BELAC lines in the footer.
+- **Erpe-Mere certificate:**
+  - The scan on dekimo.com (SGS, BE12/223574931, valid until 9 January 2028) has a large **"DRAFT"** watermark. Please send the final certificate.
+  - The scope on the certificate is in Dutch; the EN/FR/DE versions are our translations.
+- **Resolution:** the scans are only 724 × 1024 pixels, so the small print is hard to read. Higher-resolution files or PDFs would be better.
+- **Leuven address:** the Bureau Veritas appendix lists Dekimo Leuven at Rijschoolstraat 11, 3000 Leuven. The Leuven location page says Engels Plein 35 bus 0108. Which is current?
+- **Renewal:** the Bureau Veritas certificate (BE013635) expires on **5 January 2027**. The new scans can be uploaded under Quality page → Certificates.
+
+## Consultancy vision
+
+- dekimo.com has the vision as a separate page under Consultancy (/solutions/consultancy/vision). For us it is a section on the About page. The Consultancy page shows its first paragraph with a "Read our vision" link to /about#vision.
+- The old address will redirect there.
+- dekimo.com's FR "vision" page (/fr/solutions/consultancy/experts-vision) is in English.
+
+## Redirects from the old addresses (301)
+
+- **All 338 addresses** of dekimo.com are covered. The list comes from the sitemaps and the WordPress API, captured 2026-12-06. Each address goes to its new page in one 301. All were tested: every one ends on a working page.
+- **Files:**
+  - `src/redirects.json` is the list.
+  - `scripts/redirects/build.py` makes the list from `scripts/redirects/dekimo-urls.txt` and our content. The script stops if an address has no rule.
+- **How addresses are matched:**
+  - Service pages and their sub-pages go to the service page.
+  - News, cases and the 44 current vacancies go to the same item.
+  - Location pages go to the city page, at the unit's section.
+  - The six contact pages go to Contact, with the right topic open.
+  - Location tags go to the city page.
+  - FR/DE addresses keep their language.
+- **Choices to confirm:**
+  - **Expired vacancies** (45 addresses) and the job, testimonial and "why work for Dekimo" pages go to /careers.
+  - **Challenge pages** (challenges, anagrams, student solutions, record holders) go to the news article "Dekimo launches the Dekimo Embedded Challenge". On dekimo.com, /challenge/ is already a 404.
+  - **/resistor-decade/** (a give-away at fairs) goes to Development.
+  - **The Protoweb pages** go to PCB Assembly.
+  - **/home/** (dekimo.com's Dutch homepage, which today sends visitors to the French one) goes to our Dutch homepage.
+  - **/dekimo-experts-aachen/** goes to the Aachen page. dekimo.com itself already sends this address to its homepage.
+  - **Leftover pages** (password reset, FAQ, Elementor drafts) go to the homepage.
+- **New pages on dekimo.com:** pages added after 2026-12-06 are not in the list. Run the script again just before going live.
+
+## Company film
+
+- **Source:** the video section on the dekimo.com homepage. The file is `1389-Dekimo-2024-6-1-web.mp4`: November 2024, 3 min 20 s, 1280 × 720, about 24 MB. The text next to it was taken over; FR/DE/NL are our translations.
+- **Where it is shown:**
+  - On the homepage, between "What we do" and "Recent work".
+  - On the About page, before the vision.
+  - Behind a "Film" button in the header, which opens it full screen.
+  - All three come from one place in the CMS (Content → Company film).
+- **Loading:** the video only loads when someone presses play. Before that, only the cover photo is downloaded. dekimo.com also had a pop-up that started the film by itself; we left that out on purpose.
+- **Questions:**
+  - The film is in English only. Are there FR/DE/NL versions, or subtitles?
+  - Is there a higher-resolution or newer version?
+  - For the live site the file should be served from a CDN (or YouTube/Vimeo). Dekimo has a YouTube channel; is the film on it?
+- **In git:** the video is not kept in git (too large). The seed downloads it from dekimo.com the first time.

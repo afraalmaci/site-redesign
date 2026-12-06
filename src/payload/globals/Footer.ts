@@ -64,6 +64,7 @@ export const Footer: GlobalConfig = {
             { name: "detail", type: "text", localized: true },
           ],
         },
+        { name: "href", label: "Link", type: "text", admin: { description: 'Optional, e.g. "/quality".' } },
       ],
     },
     {

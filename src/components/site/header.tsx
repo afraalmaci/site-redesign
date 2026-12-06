@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { DekimoLogo } from "@/components/brand/dekimo-logo";
 import { LiquidGlass, type GlassTone } from "@/components/glass/liquid-glass";
 import { LanguageMenu, LanguageRow } from "@/components/site/language-switcher";
+import { FilmButton, type Film } from "@/components/film/film-player";
 import type { Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { defaultLabels, type UiLabels } from "@/lib/labels";
@@ -22,11 +23,14 @@ export function SiteHeader({
   cta,
   locale,
   labels = defaultLabels,
+  film,
 }: {
   nav: NavLink[];
   cta?: NavLink;
   locale: Locale;
   labels?: UiLabels;
+  /** Company film: a play button next to the language menu. */
+  film?: Film | null;
 }) {
   const [tone, setTone] = useState<GlassTone>("dark");
   const [open, setOpen] = useState(false);
@@ -85,6 +89,7 @@ export function SiteHeader({
                 {n.label}
               </Link>
             ))}
+            {film && <FilmButton film={film} tone={dark ? "dark" : "light"} />}
             <LanguageMenu locale={locale} tone={dark ? "dark" : "light"} label={labels.language} />
             {cta && (
               <Link
@@ -123,6 +128,11 @@ export function SiteHeader({
                 </Link>
               ))}
             </nav>
+            {film && (
+              <div className="border-t border-white/10 py-3">
+                <FilmButton film={film} tone="dark" className="-ml-3.5 text-xl" />
+              </div>
+            )}
             <div className="border-t border-white/10">
               <LanguageRow locale={locale} label={labels.language} onPick={() => setOpen(false)} />
             </div>

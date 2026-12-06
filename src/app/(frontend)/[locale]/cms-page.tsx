@@ -5,6 +5,7 @@ import { HeroBuild } from "@/v5/blocks/hero-build";
 import { Statement } from "@/v2/blocks/statement";
 import { ServicesShowcase } from "@/v2/blocks/services-showcase";
 import { CaseFeature } from "@/v2/blocks/case-feature";
+import { CompanyFilmSection } from "@/components/film/company-film-section";
 import { getLabels, getMapCities, getPage } from "@/lib/cms/queries";
 import { toBlocks } from "@/lib/cms/to-blocks";
 import { locales, type Locale } from "@/i18n";
@@ -15,6 +16,7 @@ const registry: BlockRegistry = {
   statement: Statement,
   servicesShowcase: ServicesShowcase,
   caseFeature: CaseFeature,
+  companyFilm: CompanyFilmSection,
 };
 
 /** Renders a Payload page; shared by the homepage and /[locale]/[slug]. */

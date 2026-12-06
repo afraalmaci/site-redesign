@@ -20,6 +20,8 @@ export const servicesPageDefaults = {
   email: "Email",
   otherServices: "Other services",
   allServices: "All services",
+  /** Consultancy page: link to the vision on /about. */
+  visionLink: "Read our vision",
 } as const;
 
 export type ServicesPageText = { -readonly [K in keyof typeof servicesPageDefaults]: string };
@@ -50,6 +52,7 @@ export const servicesPageTranslations: Record<"fr" | "de" | "nl", ServicesPageTe
     email: "E-mail",
     otherServices: "Autres services",
     allServices: "Tous les services",
+    visionLink: "Lire notre vision",
   },
   de: {
     metaTitle: "Leistungen",
@@ -67,6 +70,7 @@ export const servicesPageTranslations: Record<"fr" | "de" | "nl", ServicesPageTe
     email: "E-Mail",
     otherServices: "Weitere Leistungen",
     allServices: "Alle Leistungen",
+    visionLink: "Unsere Vision lesen",
   },
   nl: {
     metaTitle: "Diensten",
@@ -84,5 +88,6 @@ export const servicesPageTranslations: Record<"fr" | "de" | "nl", ServicesPageTe
     email: "E-mail",
     otherServices: "Andere diensten",
     allServices: "Alle diensten",
+    visionLink: "Lees onze visie",
   },
 };

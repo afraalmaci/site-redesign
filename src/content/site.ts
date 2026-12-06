@@ -35,8 +35,8 @@ export const stats: Stat[] = [
 ];
 
 export const certifications: Certification[] = [
-  { label: "ISO 9001:2015", detail: "Certified quality management" },
-  { label: "BELAC 082-TEST", detail: "Accredited EMC test lab" },
+  { label: "ISO 9001:2015", detail: "Certified quality management", href: "/quality" },
+  { label: "BELAC 082-TEST", detail: "Accredited EMC test lab", href: "/quality#belac" },
 ];
 
 export const services: Service[] = [

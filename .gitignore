@@ -47,3 +47,6 @@ next-env.d.ts
 
 # applicant CVs (personal data)
 /private
+
+# Company film (about 24 MB): downloaded from dekimo.com by the seed, not kept in git
+/src/payload/seed-data/film/*.mp4

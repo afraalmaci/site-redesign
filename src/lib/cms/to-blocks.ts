@@ -21,7 +21,7 @@ const t = (v: string | null | undefined) => v ?? "";
  * served as relative paths so next/image treats them as local images.
  * (Once media moves to R2/S3, add that host to images.remotePatterns.)
  */
-function mediaSrc(url: string) {
+export function mediaSrc(url: string) {
   const origin = process.env.NEXT_PUBLIC_SERVER_URL;
   return origin && url.startsWith(origin) ? url.slice(origin.length) : url;
 }
@@ -112,6 +112,7 @@ export function toBlocks(layout: Page["layout"], locale: Locale, { labels, mapCi
             media,
             caption: b.caption ?? "",
             footnote: b.footnote ?? "",
+            linkPrefix: `/${locale}`,
             glass: b.glass ?? false,
           },
         ];
@@ -132,6 +133,8 @@ export function toBlocks(layout: Page["layout"], locale: Locale, { labels, mapCi
             labels,
           },
         ];
+      case "companyFilm":
+        return [{ blockType: "companyFilm", locale, tone: b.tone ?? "light" }];
       case "caseFeature": {
         const cases = b.cases.filter(isDoc).filter((c) => c._status !== "draft");
         if (!cases.length) return [];

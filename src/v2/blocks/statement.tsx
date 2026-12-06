@@ -1,12 +1,13 @@
 import Image from "next/image";
 import type { StatementBlock } from "@/types/blocks";
 import { Reveal } from "@/components/shared/motion";
+import { linkCertificates } from "@/lib/certificates";
 
 /**
  * One editorial paragraph instead of counter boxes: the numbers live inside
  * the sentence, set in full ink; the connecting words are quieter.
  */
-export function Statement({ segments, media, caption, footnote, glass = false }: StatementBlock) {
+export function Statement({ segments, media, caption, footnote, linkPrefix, glass = false }: StatementBlock) {
   return (
     <section aria-label="About Dekimo" className="bg-[var(--paper)]">
       <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-40">
@@ -22,7 +23,9 @@ export function Statement({ segments, media, caption, footnote, glass = false }:
               ),
             )}
           </p>
-          <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{footnote}</p>
+          <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+            {linkPrefix ? linkCertificates(footnote, linkPrefix, "underline decoration-current/30 underline-offset-4 hover:text-foreground hover:decoration-current") : footnote}
+          </p>
         </Reveal>
         <Reveal delay={0.15} className="lg:col-span-4 lg:pt-3">
           <figure>

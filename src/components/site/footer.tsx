@@ -26,7 +26,7 @@ export function SiteFooter({
   social: NavLink[];
   officesLabel: string;
   cities: string[];
-  certifications: { label: string; detail?: string }[];
+  certifications: { label: string; detail?: string; href?: string }[];
   copyright: string;
   menuLabel?: string;
 }) {
@@ -79,8 +79,17 @@ export function SiteFooter({
           <ul className="space-y-2.5 text-[15px] text-[#b8c3cc] md:col-span-2">
             {certifications.map((c) => (
               <li key={c.label}>
-                <span className="text-white">{c.label}</span>
-                {c.detail && <span className="block">{c.detail}</span>}
+                {c.href ? (
+                  <Link href={c.href} className="group block hover:text-white">
+                    <span className="text-white underline decoration-white/25 underline-offset-4 group-hover:decoration-white">{c.label}</span>
+                    {c.detail && <span className="block">{c.detail}</span>}
+                  </Link>
+                ) : (
+                  <>
+                    <span className="text-white">{c.label}</span>
+                    {c.detail && <span className="block">{c.detail}</span>}
+                  </>
+                )}
               </li>
             ))}
           </ul>

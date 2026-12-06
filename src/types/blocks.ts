@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n";
 /**
  * Block contracts.
  *
@@ -34,6 +35,7 @@ export type Stat = {
 export type Certification = {
   label: string;
   detail: string;
+  href?: string;
 };
 
 export type Service = {
@@ -155,7 +157,11 @@ export type Block =
   | HeroBuildBlock
   | StatementBlock
   | ServicesShowcaseBlock
-  | CaseFeatureBlock;
+  | CaseFeatureBlock
+  | CompanyFilmBlock;
+
+/** The company film section; its content comes from the Company film global. */
+export type CompanyFilmBlock = { blockType: "companyFilm"; locale: Locale; tone?: "light" | "dark" };
 
 /* ---------- Round 2 blocks ---------- */
 
@@ -235,6 +241,8 @@ export type StatementBlock = {
   media: Media;
   caption: string;
   footnote: string;
+  /** Locale prefix (e.g. "/en"); certificate names in the footnote then link to /quality. */
+  linkPrefix?: string;
   /** Round 6: rounded photo. */
   glass?: boolean;
 };

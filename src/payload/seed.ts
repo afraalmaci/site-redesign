@@ -6,6 +6,7 @@
  * Safe to re-run: documents are matched by slug (media by filename) and updated.
  * English only; other languages fall back to English until translated in /admin.
  */
+import fs from "fs";
 import path from "path";
 import { getPayload, type Payload } from "payload";
 import config from "@payload-config";
@@ -30,6 +31,8 @@ import { aboutDefaults, aboutTranslations } from "@/lib/about-page";
 import { contactPageDefaults, contactPageTranslations } from "@/lib/contact-page";
 import { newsPageDefaults, newsPageTranslations } from "@/lib/news-page";
 import { locationPageDefaults, locationPageTranslations } from "@/lib/location-page";
+import { qualityCertificates, qualityPageDefaults, qualityPageTranslations } from "@/lib/quality-page";
+import { companyFilmDefaults, companyFilmTranslations } from "@/lib/company-film";
 import { createHash } from "crypto";
 import newsData from "./seed-data/news/news.json";
 import { officeUnits } from "./seed-data/office-units";
@@ -199,6 +202,7 @@ async function seed() {
         items: showcase.items.map((i) => ({ service: serviceIds.get(i.service.title)! })),
         glass: true,
       },
+      { blockType: "companyFilm" as const, tone: "light" as const },
       {
         blockType: "caseFeature" as const,
         heading: caseFeature.heading,
@@ -296,6 +300,8 @@ async function seed() {
 
   // 15. News: 43 articles from dekimo.com (English; one also in German) and the page texts.
   await seedNews(payload);
+  await seedQuality(payload);
+  await seedCompanyFilm(payload);
 }
 
 type JobSeed = (typeof jobsData)["jobs"][number];
@@ -851,4 +857,82 @@ async function seedNews(payload: Payload) {
   for (const [locale, text] of Object.entries(locationPageTranslations)) {
     await payload.updateGlobal({ slug: "location-page", locale: locale as TranslatedLocale, context: ctx, data: text });
   }
+}
+
+/** /quality: texts, and the certificates with their scanned pages from dekimo.com. */
+async function seedQuality(payload: Payload) {
+  const dir = path.resolve(process.cwd(), "src/payload/seed-data/quality");
+  const certificates: {
+    title: string;
+    scope: string;
+    standard: string;
+    issuer: string;
+    number: string;
+    sites: string;
+    since: string;
+    validUntil: string;
+    pages: number[];
+  }[] = [];
+  for (const c of qualityCertificates) {
+    const pages: number[] = [];
+    for (const p of c.pages) pages.push((await upsertMedia(payload, p.file, p.alt, dir)).id);
+    certificates.push({
+      title: c.title.en,
+      scope: c.scope.en,
+      standard: c.standard,
+      issuer: c.issuer,
+      number: c.number,
+      sites: c.sites,
+      since: c.since,
+      validUntil: c.validUntil,
+      pages,
+    });
+  }
+  const saved = await payload.updateGlobal({
+    slug: "quality-page",
+    locale: "en",
+    context: ctx,
+    data: { ...qualityPageDefaults, certificates },
+  });
+  for (const [locale, text] of Object.entries(qualityPageTranslations)) {
+    const l = locale as TranslatedLocale;
+    // Same rows (ids kept), with this language's title and scope.
+    const rows = (saved.certificates ?? []).map((row, i) => ({
+      ...certificates[i],
+      id: row.id,
+      title: qualityCertificates[i].title[l],
+      scope: qualityCertificates[i].scope[l],
+    }));
+    await payload.updateGlobal({ slug: "quality-page", locale: l, context: ctx, data: { ...text, certificates: rows } });
+  }
+  payload.logger.info(`[seed] quality: ${certificates.length} certificates`);
+}
+
+/**
+ * The company film from the dekimo.com homepage (November 2024, about 24 MB).
+ * The video is not in git: it is downloaded from dekimo.com the first time.
+ */
+async function seedCompanyFilm(payload: Payload) {
+  const dir = path.resolve(process.cwd(), "src/payload/seed-data/film");
+  const file = "dekimo-film-2024.mp4";
+  const target = path.join(dir, file);
+  if (!fs.existsSync(target)) {
+    const url = "https://www.dekimo.com/wp-content/uploads/2024/11/1389-Dekimo-2024-6-1-web.mp4";
+    payload.logger.info(`[seed] downloading the company film from ${url}`);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Company film download failed: ${res.status}`);
+    fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
+  }
+  const video = await upsertMedia(payload, file, "Dekimo company film (2024)", dir);
+  const poster = await upsertMedia(payload, "film-poster.jpg", "Close-up of heat sinks on a circuit board", dir);
+  await payload.updateGlobal({
+    slug: "company-film",
+    locale: "en",
+    context: ctx,
+    data: { ...companyFilmDefaults, video: video.id, poster: poster.id },
+  });
+  for (const [locale, text] of Object.entries(companyFilmTranslations)) {
+    await payload.updateGlobal({ slug: "company-film", locale: locale as TranslatedLocale, context: ctx, data: text });
+  }
+  payload.logger.info("[seed] company film");
 }

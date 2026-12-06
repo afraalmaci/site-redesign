@@ -35,6 +35,7 @@ export const ServicesPage: GlobalConfig = {
         text("email"),
         text("otherServices"),
         text("allServices"),
+        text("visionLink", { description: "Consultancy page only: link to the vision on the About page." }),
       ],
     },
     { type: "collapsible", label: "SEO", fields: [text("metaTitle"), text("metaDescription", { long: true })] },

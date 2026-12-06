@@ -1,0 +1,1354 @@
+[
+ {
+  "source": "/1264-password-reset",
+  "destination": "/en"
+ },
+ {
+  "source": "/1299-jobs-consultancy",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-jobs-development",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-jobs-other",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-testimonial-development-jeroen",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-testimonial-development-sander",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-testimonial-experts-ahmet",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-testimonial-experts-emna",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-testimonial-experts-kareem",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1299-testimonial-experts-serge",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/1363-001",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/1363-002",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/1363-challenge",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/1379-2",
+  "destination": "/en"
+ },
+ {
+  "source": "/1379-faq",
+  "destination": "/en"
+ },
+ {
+  "source": "/blue-guide-emc-lab",
+  "destination": "/en/services/test-certification"
+ },
+ {
+  "source": "/cases",
+  "destination": "/en/cases"
+ },
+ {
+  "source": "/cases/ampacimon",
+  "destination": "/en/cases/ampacimon"
+ },
+ {
+  "source": "/cases/bubbleflush",
+  "destination": "/en/cases/bubbleflush"
+ },
+ {
+  "source": "/cases/dalemans",
+  "destination": "/en/cases/dalemans"
+ },
+ {
+  "source": "/cases/enovates",
+  "destination": "/en/cases/enovates"
+ },
+ {
+  "source": "/cases/lambda-x",
+  "destination": "/en/cases/lambda-x"
+ },
+ {
+  "source": "/cases/lopos",
+  "destination": "/en/cases/lopos"
+ },
+ {
+  "source": "/cases/mealhero",
+  "destination": "/en/cases/mealhero"
+ },
+ {
+  "source": "/challenge-afgesloten-220603",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenge-ended-220603",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenge-placeholder",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenges",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenges/3d-arduino-battles",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenges/anagrams",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenges/factorials",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenges/number-crunching",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/challenges/race-of-champions",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/contact-consultancy",
+  "destination": "/en/contact?topic=consultancy"
+ },
+ {
+  "source": "/contact-dekimo-product-design",
+  "destination": "/en/contact?topic=product-design"
+ },
+ {
+  "source": "/contact-dekimo-service-and-maintenance",
+  "destination": "/en/contact?topic=service-maintenance"
+ },
+ {
+  "source": "/contact-pcb-assembly",
+  "destination": "/en/contact?topic=pcb-assembly"
+ },
+ {
+  "source": "/contact-projects",
+  "destination": "/en/contact?topic=development"
+ },
+ {
+  "source": "/contact-test-and-certification",
+  "destination": "/en/contact?topic=test-certification"
+ },
+ {
+  "source": "/de/anagrams",
+  "destination": "/de/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/de/business-profile",
+  "destination": "/de/services/pcb-assembly"
+ },
+ {
+  "source": "/de/contact-dekimo-product-design",
+  "destination": "/de/contact?topic=product-design"
+ },
+ {
+  "source": "/de/home",
+  "destination": "/de"
+ },
+ {
+  "source": "/de/location-dekimo-essen",
+  "destination": "/de/locations/essen#dekimo-essen"
+ },
+ {
+  "source": "/de/location-dekimo-experts-cologne",
+  "destination": "/de/locations/cologne#dekimo-experts-cologne"
+ },
+ {
+  "source": "/de/location-dekimo-experts-zwolle",
+  "destination": "/de/locations/zwolle#dekimo-experts-zwolle"
+ },
+ {
+  "source": "/de/location-dekimo-paris",
+  "destination": "/de/locations/paris#dekimo-paris"
+ },
+ {
+  "source": "/de/location-pars-pro-toto",
+  "destination": "/de/locations/gent#pars-pro-toto"
+ },
+ {
+  "source": "/de/solutions",
+  "destination": "/de/services"
+ },
+ {
+  "source": "/de/solutions/consultancy",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/application-software",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/cloud-ops-expertise",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/data-ai-expertise",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/electronics-design",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/firmware-embedded-software",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/it-project-management",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/mechanical-engineering",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/pcb-layout",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/process-quality-support",
+  "destination": "/de/services/consultancy"
+ },
+ {
+  "source": "/de/solutions/consultancy/vision",
+  "destination": "/de/about#vision"
+ },
+ {
+  "source": "/de/solutions/development",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/electronic-design",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/embedded-software-development",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/fpga-cpld-code-development",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/mechanical-engineering",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/on-site-pcb-design",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/pcb-board-design-and-prototyping",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/development/software-development",
+  "destination": "/de/services/development"
+ },
+ {
+  "source": "/de/solutions/pcb-assembly",
+  "destination": "/de/services/pcb-assembly"
+ },
+ {
+  "source": "/de/solutions/pcb-assembly/design-for-manufacturing",
+  "destination": "/de/services/pcb-assembly"
+ },
+ {
+  "source": "/de/solutions/pcb-assembly/electronic-manufacturing",
+  "destination": "/de/services/pcb-assembly"
+ },
+ {
+  "source": "/de/solutions/pcb-assembly/processes",
+  "destination": "/de/services/pcb-assembly"
+ },
+ {
+  "source": "/de/solutions/product-design",
+  "destination": "/de/services/product-design"
+ },
+ {
+  "source": "/de/solutions/service-and-maintenance",
+  "destination": "/de/services/service-maintenance"
+ },
+ {
+  "source": "/de/solutions/service-and-maintenance/electronics-reparation",
+  "destination": "/de/services/service-maintenance"
+ },
+ {
+  "source": "/de/solutions/service-and-maintenance/maintenance-contracts",
+  "destination": "/de/services/service-maintenance"
+ },
+ {
+  "source": "/de/solutions/service-and-maintenance/vessel-tracking",
+  "destination": "/de/services/service-maintenance"
+ },
+ {
+  "source": "/de/solutions/test-and-certification",
+  "destination": "/de/services/test-certification"
+ },
+ {
+  "source": "/de/solutions/test-and-certification/all-services-bgemc",
+  "destination": "/de/services/test-certification"
+ },
+ {
+  "source": "/dekimo-aachen",
+  "destination": "/en/locations/aachen#dekimo-aachen"
+ },
+ {
+  "source": "/dekimo-erpe-mere",
+  "destination": "/en/locations/erpe-mere#dekimo-erpe-mere"
+ },
+ {
+  "source": "/dekimo-experts-aachen",
+  "destination": "/en/locations/aachen"
+ },
+ {
+  "source": "/dekimo-experts-delft",
+  "destination": "/en/locations/delft#dekimo-experts-delft"
+ },
+ {
+  "source": "/dekimo-experts-eindhoven",
+  "destination": "/en/locations/eindhoven#dekimo-experts-eindhoven"
+ },
+ {
+  "source": "/dekimo-experts-enschede",
+  "destination": "/en/locations/enschede#dekimo-experts-enschede"
+ },
+ {
+  "source": "/dekimo-experts-gent",
+  "destination": "/en/locations/gent#dekimo-experts-gent"
+ },
+ {
+  "source": "/dekimo-experts-leuven",
+  "destination": "/en/locations/leuven#dekimo-experts-leuven"
+ },
+ {
+  "source": "/dekimo-experts-louvain-la-neuve-qspin",
+  "destination": "/en/locations/louvain-la-neuve#dekimo-experts-louvain-la-neuve"
+ },
+ {
+  "source": "/dekimo-gent",
+  "destination": "/en/locations/gent#dekimo-gent"
+ },
+ {
+  "source": "/dekimo-goes",
+  "destination": "/en/locations/goes#dekimo-goes"
+ },
+ {
+  "source": "/dekimo-leuven",
+  "destination": "/en/locations/leuven#dekimo-leuven"
+ },
+ {
+  "source": "/dekimo-louvain-la-neuve",
+  "destination": "/en/locations/louvain-la-neuve#dekimo-louvain-la-neuve"
+ },
+ {
+  "source": "/dekimo-turnhout",
+  "destination": "/en/locations/turnhout#dekimo-turnhout"
+ },
+ {
+  "source": "/fr/anagrams",
+  "destination": "/fr/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/fr/contact-dekimo-product-design",
+  "destination": "/fr/contact?topic=product-design"
+ },
+ {
+  "source": "/fr/home",
+  "destination": "/fr"
+ },
+ {
+  "source": "/fr/location-dekimo-experts-cologne",
+  "destination": "/fr/locations/cologne#dekimo-experts-cologne"
+ },
+ {
+  "source": "/fr/location-dekimo-experts-zwolle",
+  "destination": "/fr/locations/zwolle#dekimo-experts-zwolle"
+ },
+ {
+  "source": "/fr/location-dekimo-paris",
+  "destination": "/fr/locations/paris#dekimo-paris"
+ },
+ {
+  "source": "/fr/location-pars-pro-toto",
+  "destination": "/fr/locations/gent#pars-pro-toto"
+ },
+ {
+  "source": "/fr/solutions",
+  "destination": "/fr/services"
+ },
+ {
+  "source": "/fr/solutions/consultancy",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/application-software",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/electronics-design",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/expertise-cloud-ops",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/expertise-data-ia",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/experts-vision",
+  "destination": "/fr/about#vision"
+ },
+ {
+  "source": "/fr/solutions/consultancy/firmware-embedded-software",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/gestion-de-projets-it",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/mechanical-engineering",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/pcb-layout",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/consultancy/process-quality-support",
+  "destination": "/fr/services/consultancy"
+ },
+ {
+  "source": "/fr/solutions/development",
+  "destination": "/fr/services/development"
+ },
+ {
+  "source": "/fr/solutions/pcb-assembly",
+  "destination": "/fr/services/pcb-assembly"
+ },
+ {
+  "source": "/fr/solutions/product-design",
+  "destination": "/fr/services/product-design"
+ },
+ {
+  "source": "/fr/solutions/service-and-maintenance",
+  "destination": "/fr/services/service-maintenance"
+ },
+ {
+  "source": "/fr/solutions/test-and-certification",
+  "destination": "/fr/services/test-certification"
+ },
+ {
+  "source": "/home",
+  "destination": "/nl"
+ },
+ {
+  "source": "/homepage-challenge-2",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/homepage-protoweb141001",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/iso9001-2015-certificate-dekimo",
+  "destination": "/en/quality"
+ },
+ {
+  "source": "/job-testimonial-dekimo-johannes",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/job-testimonial-experts-kareem",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-aachen",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-cologne",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-cologne/electronics-engineer-cologne",
+  "destination": "/en/careers/electronics-engineer-cologne"
+ },
+ {
+  "source": "/jobs/consultancy/experts-cologne/embedded-software-engineer-cologne",
+  "destination": "/en/careers/embedded-software-engineer-cologne"
+ },
+ {
+  "source": "/jobs/consultancy/experts-cologne/test-und-inbetriebnahmetechniker",
+  "destination": "/en/careers/test-und-inbetriebnahmetechniker"
+ },
+ {
+  "source": "/jobs/consultancy/experts-darmstadt",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-darmstadt/standortleiter-mit-grundermentalitat-darmstadt",
+  "destination": "/en/careers/standortleiter-mit-grundermentalitat-darmstadt"
+ },
+ {
+  "source": "/jobs/consultancy/experts-delft",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-delft/net-developer",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-delft/senior-embedded-developper",
+  "destination": "/en/careers/senior-embedded-developper"
+ },
+ {
+  "source": "/jobs/consultancy/experts-delft/smart-sensor-engineer",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-eindhoven",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-eindhoven/electronics-engineer",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-eindhoven/embedded-software-engineer-2",
+  "destination": "/en/careers/embedded-software-engineer-2"
+ },
+ {
+  "source": "/jobs/consultancy/experts-eindhoven/senior-digital-hardware-designer",
+  "destination": "/en/careers/senior-digital-hardware-designer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-enschede",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-enschede/elektrotechnicus-enschede",
+  "destination": "/en/careers/elektrotechnicus-enschede"
+ },
+ {
+  "source": "/jobs/consultancy/experts-enschede/software-engineer-enschede",
+  "destination": "/en/careers/software-engineer-enschede"
+ },
+ {
+  "source": "/jobs/consultancy/experts-gent",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-gent/business-manager-consultancy",
+  "destination": "/en/careers/business-manager-consultancy"
+ },
+ {
+  "source": "/jobs/consultancy/experts-gent/embedded-c-software-developer",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-leuven",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-leuven/embedded-software-engineer-5",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-leuven/medior-senior-software-test-vv-engineer-leuven",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-lille",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-lille/data-engineer",
+  "destination": "/en/careers/data-engineer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-lille/senior-embedded-developer",
+  "destination": "/en/careers/senior-embedded-developer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-louvain-la-neuve",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-louvain-la-neuve/embedded-software-engineer-4",
+  "destination": "/en/careers/embedded-software-engineer-4"
+ },
+ {
+  "source": "/jobs/consultancy/experts-louvain-la-neuve/senior-software-test-engineer",
+  "destination": "/en/careers/senior-software-test-engineer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-paris",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-paris/machine-learning-engineer",
+  "destination": "/en/careers/machine-learning-engineer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-paris/net-core-developer",
+  "destination": "/en/careers/net-core-developer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-paris/senior-full-stack-java-developer",
+  "destination": "/en/careers/senior-full-stack-java-developer"
+ },
+ {
+  "source": "/jobs/consultancy/experts-stuttgart",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-stuttgart/standortleiter-mit-grundermentalitat-stuttgart",
+  "destination": "/en/careers/standortleiter-mit-grundermentalitat-stuttgart"
+ },
+ {
+  "source": "/jobs/consultancy/experts-utrecht",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-utrecht/embedded-software-engineer-utrecht",
+  "destination": "/en/careers/embedded-software-engineer-utrecht"
+ },
+ {
+  "source": "/jobs/consultancy/experts-zwolle",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/consultancy/experts-zwolle/elektrotechnicus-zwolle",
+  "destination": "/en/careers/elektrotechnicus-zwolle"
+ },
+ {
+  "source": "/jobs/consultancy/experts-zwolle/embedded-software-engineer-zwolle",
+  "destination": "/en/careers/embedded-software-engineer-zwolle"
+ },
+ {
+  "source": "/jobs/development",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/aachen",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/aachen/account-manager-aachen",
+  "destination": "/en/careers/account-manager-aachen"
+ },
+ {
+  "source": "/jobs/development/aachen/embedded-software-engineer",
+  "destination": "/en/careers/embedded-software-engineer"
+ },
+ {
+  "source": "/jobs/development/aachen/hardware-entwickler",
+  "destination": "/en/careers/hardware-entwickler"
+ },
+ {
+  "source": "/jobs/development/cambridge",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/cambridge/mangaging-director-cambridge",
+  "destination": "/en/careers/mangaging-director-cambridge"
+ },
+ {
+  "source": "/jobs/development/erpe-mere",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/erpe-mere/bestukker",
+  "destination": "/en/careers/bestukker"
+ },
+ {
+  "source": "/jobs/development/erpe-mere/bestukker-monteerder",
+  "destination": "/en/careers/bestukker-monteerder"
+ },
+ {
+  "source": "/jobs/development/erpe-mere/operator-technieker-erpe-mere",
+  "destination": "/en/careers/operator-technieker-erpe-mere"
+ },
+ {
+  "source": "/jobs/development/essen",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/essen/embedded-software-engineer-essen",
+  "destination": "/en/careers/embedded-software-engineer-essen"
+ },
+ {
+  "source": "/jobs/development/essen/hardware-developer-essen",
+  "destination": "/en/careers/hardware-developer-essen"
+ },
+ {
+  "source": "/jobs/development/gent",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/gent/embedded-software-engineer-gent",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/gent/hardware-engineer-gent",
+  "destination": "/en/careers/hardware-engineer-gent"
+ },
+ {
+  "source": "/jobs/development/gent/prototype-production-engineer-gent",
+  "destination": "/en/careers/prototype-production-engineer-gent"
+ },
+ {
+  "source": "/jobs/development/gent/software-engineer-gent",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/gent/vhdl-developer-gent",
+  "destination": "/en/careers/vhdl-developer-gent"
+ },
+ {
+  "source": "/jobs/development/goes",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/goes/embedded-software-engineer-goes",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/goes/senior-engineer-elektronica-goes",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/jobs-development-paris",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/kortrijk",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/leuven",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/leuven/embedded-software-engineer-3",
+  "destination": "/en/careers/embedded-software-engineer-3"
+ },
+ {
+  "source": "/jobs/development/leuven/fpga-engineer-leuven",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/leuven/hardware-engineer-leuven",
+  "destination": "/en/careers/hardware-engineer-leuven"
+ },
+ {
+  "source": "/jobs/development/leuven/pcb-layout-engineer-nederland",
+  "destination": "/en/careers/pcb-layout-engineer-nederland"
+ },
+ {
+  "source": "/jobs/development/liege",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/louvain-la-neuve",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/louvain-la-neuve/electronics-engineer-2",
+  "destination": "/en/careers/electronics-engineer-2"
+ },
+ {
+  "source": "/jobs/development/louvain-la-neuve/production-technician",
+  "destination": "/en/careers/production-technician"
+ },
+ {
+  "source": "/jobs/development/louvain-la-neuve/senior-hardware-engineer",
+  "destination": "/en/careers/senior-hardware-engineer"
+ },
+ {
+  "source": "/jobs/development/paris",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/turnhout",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/development/turnhout/hardware-engineer-turnhout",
+  "destination": "/en/careers/hardware-engineer-turnhout"
+ },
+ {
+  "source": "/jobs/development/turnhout/software-engineer-windows-linux-turnhout",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/other",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/other/hardware-engineer-ei",
+  "destination": "/en/careers/hardware-engineer-ei"
+ },
+ {
+  "source": "/jobs/other/project-engineer-2",
+  "destination": "/en/careers/project-engineer-2"
+ },
+ {
+  "source": "/jobs/other/technicus-ei",
+  "destination": "/en/careers/technicus-ei"
+ },
+ {
+  "source": "/jobs/other/technische-projectleider-ei",
+  "destination": "/en/careers/technische-projectleider-ei"
+ },
+ {
+  "source": "/jobs/test-and-certification",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobs/test-and-certification/erpe-mere",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/jobslist",
+  "destination": "/en/careers"
+ },
+ {
+  "source": "/location-dekimo-cambridge",
+  "destination": "/en/locations/cambridge#dekimo-cambridge"
+ },
+ {
+  "source": "/location-dekimo-essen",
+  "destination": "/en/locations/essen#dekimo-essen"
+ },
+ {
+  "source": "/location-dekimo-experts-cologne",
+  "destination": "/en/locations/cologne#dekimo-experts-cologne"
+ },
+ {
+  "source": "/location-dekimo-experts-darmstadt",
+  "destination": "/en/locations/darmstadt#dekimo-experts-darmstadt"
+ },
+ {
+  "source": "/location-dekimo-experts-lille",
+  "destination": "/en/locations/lille#dekimo-experts-lille"
+ },
+ {
+  "source": "/location-dekimo-experts-paris",
+  "destination": "/en/locations/paris#dekimo-experts-paris"
+ },
+ {
+  "source": "/location-dekimo-experts-stuttgart",
+  "destination": "/en/locations/stuttgart#dekimo-experts-stuttgart"
+ },
+ {
+  "source": "/location-dekimo-experts-utrecht",
+  "destination": "/en/locations/utrecht#dekimo-experts-utrecht"
+ },
+ {
+  "source": "/location-dekimo-experts-zwolle",
+  "destination": "/en/locations/zwolle#dekimo-experts-zwolle"
+ },
+ {
+  "source": "/location-dekimo-paris",
+  "destination": "/en/locations/paris#dekimo-paris"
+ },
+ {
+  "source": "/location-pars-pro-toto",
+  "destination": "/en/locations/gent#pars-pro-toto"
+ },
+ {
+  "source": "/mission",
+  "destination": "/en/about"
+ },
+ {
+  "source": "/news",
+  "destination": "/en/news"
+ },
+ {
+  "source": "/news/beursgadget-voor-wots-2020",
+  "destination": "/nl/news/beursgadget-voor-wots-2020"
+ },
+ {
+  "source": "/news/bitschips-event-2021",
+  "destination": "/en/news/bitschips-event-2021"
+ },
+ {
+  "source": "/news/cooperation-on-wearable-development",
+  "destination": "/en/news/cooperation-on-wearable-development"
+ },
+ {
+  "source": "/news/dekimo-at-salon-systemes-objets-connectes-2023",
+  "destination": "/en/news/dekimo-at-salon-systemes-objets-connectes-2023"
+ },
+ {
+  "source": "/news/dekimo-at-the-ea-fair-2025",
+  "destination": "/en/news/dekimo-at-the-ea-fair-2025"
+ },
+ {
+  "source": "/news/dekimo-at-the-wots-fair-2022",
+  "destination": "/en/news/dekimo-at-the-wots-fair-2022"
+ },
+ {
+  "source": "/news/dekimo-at-the-wots-fair-2024",
+  "destination": "/en/news/dekimo-at-the-wots-fair-2024"
+ },
+ {
+  "source": "/news/dekimo-becomes-an-official-raspberry-pi-design-partner",
+  "destination": "/en/news/dekimo-becomes-an-official-raspberry-pi-design-partner"
+ },
+ {
+  "source": "/news/dekimo-betritt-nun-auch-den-deutschen-markt-fur-elektronik-und-softwarelosungen",
+  "destination": "/de/news/dekimo-now-also-sets-foot-on-the-german-market-for-electronics-and-software-solutions"
+ },
+ {
+  "source": "/news/dekimo-cambridge",
+  "destination": "/en/news/dekimo-cambridge"
+ },
+ {
+  "source": "/news/dekimo-crosses-belgian-dutch-border",
+  "destination": "/en/news/dekimo-crosses-belgian-dutch-border"
+ },
+ {
+  "source": "/news/dekimo-devient-membre-de-trois-associations",
+  "destination": "/fr/news/dekimo-devient-membre-de-trois-associations"
+ },
+ {
+  "source": "/news/dekimo-essen",
+  "destination": "/en/news/dekimo-essen"
+ },
+ {
+  "source": "/news/dekimo-exhibits-at-advanced-engineering-2026",
+  "destination": "/en/news/dekimo-exhibits-at-advanced-engineering-2026"
+ },
+ {
+  "source": "/news/dekimo-exhibits-embedded-world-26",
+  "destination": "/en/news/dekimo-exhibits-embedded-world-26"
+ },
+ {
+  "source": "/news/dekimo-expands-german-footprint-with-new-hub-in-cologne",
+  "destination": "/en/news/dekimo-expands-german-footprint-with-new-hub-in-cologne"
+ },
+ {
+  "source": "/news/dekimo-experts-darmstadt-and-stuttgart",
+  "destination": "/en/news/dekimo-experts-darmstadt-and-stuttgart"
+ },
+ {
+  "source": "/news/dekimo-experts-france",
+  "destination": "/en/news/dekimo-experts-france"
+ },
+ {
+  "source": "/news/dekimo-experts-lille",
+  "destination": "/en/news/dekimo-experts-lille"
+ },
+ {
+  "source": "/news/dekimo-experts-zwolle",
+  "destination": "/en/news/dekimo-experts-zwolle"
+ },
+ {
+  "source": "/news/dekimo-further-extends-activities-in-the-netherlands",
+  "destination": "/en/news/dekimo-further-extends-activities-in-the-netherlands"
+ },
+ {
+  "source": "/news/dekimo-kortrijk-leaves-the-dekimo-group",
+  "destination": "/en/news/dekimo-kortrijk-leaves-the-dekimo-group"
+ },
+ {
+  "source": "/news/dekimo-launches-the-dekimo-embedded-challenge",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/news/dekimo-louvain-la-neuve-moves-offices",
+  "destination": "/en/news/dekimo-louvain-la-neuve-moves-offices"
+ },
+ {
+  "source": "/news/dekimo-now-also-sets-foot-on-the-german-market-for-electronics-and-software-solutions",
+  "destination": "/en/news/dekimo-now-also-sets-foot-on-the-german-market-for-electronics-and-software-solutions"
+ },
+ {
+  "source": "/news/dekimo-opens-a-new-office-in-liege",
+  "destination": "/en/news/dekimo-opens-a-new-office-in-liege"
+ },
+ {
+  "source": "/news/dekimo-opens-its-fourth-experts-office-in-the-netherlands",
+  "destination": "/en/news/dekimo-opens-its-fourth-experts-office-in-the-netherlands"
+ },
+ {
+  "source": "/news/dekimo-opens-its-third-experts-office",
+  "destination": "/en/news/dekimo-opens-its-third-experts-office"
+ },
+ {
+  "source": "/news/dekimo-participates-in-de-event",
+  "destination": "/en/news/dekimo-participates-in-de-event"
+ },
+ {
+  "source": "/news/dekimo-participates-in-the-ea-fair-2023",
+  "destination": "/en/news/dekimo-participates-in-the-ea-fair-2023"
+ },
+ {
+  "source": "/news/dekimo-partners-with-rws",
+  "destination": "/en/news/dekimo-partners-with-rws"
+ },
+ {
+  "source": "/news/dekimo-sponsors-bec",
+  "destination": "/en/news/dekimo-sponsors-bec"
+ },
+ {
+  "source": "/news/dekimo-sponsors-fri3d-camp-2026",
+  "destination": "/en/news/dekimo-sponsors-fri3d-camp-2026"
+ },
+ {
+  "source": "/news/dekimo-student-challenge",
+  "destination": "/en/news/dekimo-student-challenge"
+ },
+ {
+  "source": "/news/dekimo-will-be-present-on-iot-world",
+  "destination": "/en/news/dekimo-will-be-present-on-iot-world"
+ },
+ {
+  "source": "/news/fourth-dekimo-embedded-challenge",
+  "destination": "/en/news/fourth-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/news/ibs-paris",
+  "destination": "/en/news/ibs-paris"
+ },
+ {
+  "source": "/news/multiflexmeter",
+  "destination": "/en/news/multiflexmeter"
+ },
+ {
+  "source": "/news/new-ei-contract",
+  "destination": "/en/news/new-ei-contract"
+ },
+ {
+  "source": "/news/new-nxt-line",
+  "destination": "/en/news/new-nxt-line"
+ },
+ {
+  "source": "/news/overview-latest-news",
+  "destination": "/en/news"
+ },
+ {
+  "source": "/news/parsprototo-joins-dekimo",
+  "destination": "/en/news/parsprototo-joins-dekimo"
+ },
+ {
+  "source": "/news/quix-quantums-pacu",
+  "destination": "/en/news/quix-quantums-pacu"
+ },
+ {
+  "source": "/news/sander-bisschop-nieuwe-managing-director-dekimo-experts-delft",
+  "destination": "/nl/news/sander-bisschop-nieuwe-managing-director-dekimo-experts-delft"
+ },
+ {
+  "source": "/news/wots-fair-2026",
+  "destination": "/en/news/wots-fair-2026"
+ },
+ {
+  "source": "/page-protoweb141001",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/protoweb",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/protoweb-2",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/references",
+  "destination": "/en/about#references"
+ },
+ {
+  "source": "/resistor-decade",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions",
+  "destination": "/en/services"
+ },
+ {
+  "source": "/solutions/consultancy",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/application-software",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/cloud-ops-expertise",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/data-ai-expertise",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/electronics-design",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/firmware-embedded-software",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/it-project-management",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/mechanical-engineering",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/pcb-layout",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/process-quality-support",
+  "destination": "/en/services/consultancy"
+ },
+ {
+  "source": "/solutions/consultancy/vision",
+  "destination": "/en/about#vision"
+ },
+ {
+  "source": "/solutions/development",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/1285-mechanical-engineering-v1",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/1285-mechanical-engineering-v2",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/1285-mechanical-engineering-v3",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/electronic-design",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/embedded-software-development",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/fpga-cpld-code-development",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/mechanical-engineering",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/on-site-pcb-design",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/pcb-board-design-and-prototyping",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/development/software-development",
+  "destination": "/en/services/development"
+ },
+ {
+  "source": "/solutions/pcb-assembly",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/solutions/pcb-assembly/business-profile",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/solutions/pcb-assembly/design-for-manufacturing",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/solutions/pcb-assembly/electronic-manufacturing",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/solutions/pcb-assembly/processes",
+  "destination": "/en/services/pcb-assembly"
+ },
+ {
+  "source": "/solutions/product-design",
+  "destination": "/en/services/product-design"
+ },
+ {
+  "source": "/solutions/service-and-maintenance",
+  "destination": "/en/services/service-maintenance"
+ },
+ {
+  "source": "/solutions/service-and-maintenance/electronics-reparation",
+  "destination": "/en/services/service-maintenance"
+ },
+ {
+  "source": "/solutions/service-and-maintenance/maintenance-contracts",
+  "destination": "/en/services/service-maintenance"
+ },
+ {
+  "source": "/solutions/service-and-maintenance/vessel-tracking",
+  "destination": "/en/services/service-maintenance"
+ },
+ {
+  "source": "/solutions/test-and-certification",
+  "destination": "/en/services/test-certification"
+ },
+ {
+  "source": "/solutions/test-and-certification/all-services-bgemc",
+  "destination": "/en/services/test-certification"
+ },
+ {
+  "source": "/student-solutions",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/student-solutions-211200",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/tag/dekimo-cambridge",
+  "destination": "/en/locations/cambridge"
+ },
+ {
+  "source": "/tag/dekimo-erpe-mere",
+  "destination": "/en/locations/erpe-mere"
+ },
+ {
+  "source": "/tag/expers_cologne",
+  "destination": "/en/locations/cologne"
+ },
+ {
+  "source": "/tag/experts_aachen",
+  "destination": "/en/locations/aachen"
+ },
+ {
+  "source": "/tag/experts_cologne",
+  "destination": "/en/locations/cologne"
+ },
+ {
+  "source": "/tag/experts_delft",
+  "destination": "/en/locations/delft"
+ },
+ {
+  "source": "/tag/experts_eindhoven",
+  "destination": "/en/locations/eindhoven"
+ },
+ {
+  "source": "/tag/experts_enschede",
+  "destination": "/en/locations/enschede"
+ },
+ {
+  "source": "/tag/experts_gent",
+  "destination": "/en/locations/gent"
+ },
+ {
+  "source": "/tag/experts_leuven",
+  "destination": "/en/locations/leuven"
+ },
+ {
+  "source": "/tag/experts_lille",
+  "destination": "/en/locations/lille"
+ },
+ {
+  "source": "/tag/experts_lln",
+  "destination": "/en/locations/louvain-la-neuve"
+ },
+ {
+  "source": "/tag/experts_paris",
+  "destination": "/en/locations/paris"
+ },
+ {
+  "source": "/tag/experts_utrecht",
+  "destination": "/en/locations/utrecht"
+ },
+ {
+  "source": "/tag/experts_zwolle",
+  "destination": "/en/locations/zwolle"
+ },
+ {
+  "source": "/tag/products_aachen",
+  "destination": "/en/locations/aachen"
+ },
+ {
+  "source": "/tag/products_gent",
+  "destination": "/en/locations/gent"
+ },
+ {
+  "source": "/tag/products_goes",
+  "destination": "/en/locations/goes"
+ },
+ {
+  "source": "/tag/products_leuven",
+  "destination": "/en/locations/leuven"
+ },
+ {
+  "source": "/tag/products_lln",
+  "destination": "/en/locations/louvain-la-neuve"
+ },
+ {
+  "source": "/uncategorized-nl/challenge-recordhouders-nl",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/uncategorized-nl/challenge-titelhouder-nl",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/uncategorized/challenge-recordhouders",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/uncategorized/challenge-titelhouder",
+  "destination": "/en/news/dekimo-launches-the-dekimo-embedded-challenge"
+ },
+ {
+  "source": "/why-work-for-dekimo/see-al-job-opportunities",
+  "destination": "/en/careers"
+ }
+]

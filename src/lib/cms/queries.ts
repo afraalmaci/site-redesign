@@ -10,6 +10,10 @@ import { aboutWithDefaults } from "@/lib/about-page";
 import { contactPageWithDefaults } from "@/lib/contact-page";
 import { newsPageWithDefaults } from "@/lib/news-page";
 import { locationPageWithDefaults } from "@/lib/location-page";
+import { qualityPageWithDefaults } from "@/lib/quality-page";
+import { companyFilmWithDefaults } from "@/lib/company-film";
+import type { Film } from "@/components/film/film-player";
+import { mediaSrc, toMedia } from "@/lib/cms/to-blocks";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -306,4 +310,33 @@ export const getOfficeStoryLocales = cache(async (slug: string, locale: Locale) 
     select: { units: true },
   });
   return new Set((docs[0]?.units ?? []).filter((u) => u.story).map((u) => u.id));
+});
+
+/** /quality: texts (with English defaults) and the certificates with their page scans. */
+export const getQualityPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const doc = await payload.findGlobal({ slug: "quality-page", locale, depth: 1 });
+  return { text: qualityPageWithDefaults(doc), certificates: doc.certificates ?? [] };
+});
+
+/** The company film with its texts; `film` is null when no video is set. */
+export const getCompanyFilm = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const doc = await payload.findGlobal({ slug: "company-film", locale, depth: 1 });
+  const text = companyFilmWithDefaults(doc);
+  const video = typeof doc.video === "object" ? doc.video : null;
+  const poster = typeof doc.poster === "object" ? doc.poster : null;
+  const posterMedia = poster ? toMedia(poster) : null;
+  const film: Film | null = video?.url
+    ? {
+        src: mediaSrc(video.url),
+        type: video.mimeType ?? undefined,
+        poster: posterMedia?.src ? { src: posterMedia.src, alt: posterMedia.alt } : null,
+        title: text.title,
+        play: text.play,
+        close: text.close,
+        label: text.headerLabel,
+      }
+    : null;
+  return { film, text };
 });

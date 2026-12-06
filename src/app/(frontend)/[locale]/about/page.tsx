@@ -6,7 +6,9 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { Reveal, RevealLi } from "@/components/shared/motion";
 import { LogoMarquee } from "@/components/shared/logo-marquee";
 import { LocationMap } from "@/components/about/location-map";
+import { CompanyFilmSection } from "@/components/film/company-film-section";
 import { getAbout, getOffices } from "@/lib/cms/queries";
+import { certificateHref } from "@/lib/certificates";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 
 const path = (l: Locale) => `/${l}/about`;
@@ -100,8 +102,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
+      <CompanyFilmSection locale={locale} />
+
       {/* Vision */}
-      <section data-tone="dark" aria-labelledby="vision-title" className="relative overflow-hidden bg-[var(--ink)] text-white">
+      <section id="vision" data-tone="dark" aria-labelledby="vision-title" className="relative scroll-mt-20 overflow-hidden bg-[var(--ink)] text-white">
         <div aria-hidden className="pointer-events-none absolute -bottom-60 -right-40 size-[48rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.16),transparent)]" />
         <div className="relative mx-auto grid max-w-[90rem] gap-10 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-36">
           <h2 id="vision-title" className={`${H2} lg:col-span-4`}>
@@ -222,7 +226,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       </section>
 
       {/* References + certifications */}
-      <section aria-labelledby="refs-title" className="overflow-hidden bg-[var(--paper)]">
+      <section id="references" aria-labelledby="refs-title" className="scroll-mt-20 overflow-hidden bg-[var(--paper)]">
         <div className="mx-auto max-w-[90rem] px-5 pt-24 sm:px-8 lg:pt-32">
           <div className="grid gap-6 border-t border-foreground pt-6 lg:grid-cols-12 lg:gap-8">
             <h2 id="refs-title" className={`${H2} lg:col-span-6`}>
@@ -238,12 +242,32 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <div className="mx-auto max-w-[90rem] px-5 pb-24 pt-20 sm:px-8 lg:pb-32">
           <h3 className="text-[15px] font-medium text-muted-foreground">{a.certificationsHeading}</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:w-2/3">
-            {a.certifications.map((c) => (
-              <li key={c.label} className="rounded-[24px] bg-white px-6 py-5 ring-1 ring-[#0b1620]/8">
-                <span className="block font-display text-[1.5rem] font-medium">{c.label}</span>
-                <span className="mt-1 block text-[15px] text-[#2a333b]">{c.detail}</span>
-              </li>
-            ))}
+            {a.certifications.map((c) => {
+              const href = certificateHref(c.label);
+              const body = (
+                <>
+                  <span className="flex items-center justify-between gap-4 font-display text-[1.5rem] font-medium">
+                    {c.label}
+                    {href && <ArrowRight aria-hidden className="size-5 shrink-0 text-[var(--link)] transition-transform group-hover:translate-x-1" />}
+                  </span>
+                  <span className="mt-1 block text-[15px] text-[#2a333b]">{c.detail}</span>
+                </>
+              );
+              return (
+                <li key={c.label}>
+                  {href ? (
+                    <Link
+                      href={localizeHref(href, locale)}
+                      className="group block h-full rounded-[24px] bg-white px-6 py-5 ring-1 ring-[#0b1620]/8 transition-shadow hover:shadow-[0_16px_40px_-24px_rgb(11_22_32/0.35)] hover:ring-[#0b1620]/20"
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="h-full rounded-[24px] bg-white px-6 py-5 ring-1 ring-[#0b1620]/8">{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

@@ -7,10 +7,11 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { RevealLi } from "@/components/shared/motion";
 import { ServiceContacts } from "@/components/services/service-contacts";
 import { CaseFeature } from "@/v2/blocks/case-feature";
-import { getCasesForService, getLabels, getService, getServices, getServicesPage } from "@/lib/cms/queries";
+import { getAbout, getCasesForService, getLabels, getService, getServices, getServicesPage } from "@/lib/cms/queries";
 import { toCase, toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
+import { certificateHref } from "@/lib/certificates";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
@@ -54,6 +55,9 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
   const facts = service.facts ?? [];
   const contacts = service.contacts ?? [];
   const others = all.filter((s) => s.id !== service.id);
+  // dekimo.com has the vision under Consultancy; here it lives on /about, so Consultancy links to it.
+  const about = slug === "consultancy" ? await getAbout(locale) : null;
+  const visionLead = about?.visionBody.split(/\n\s*\n/)[0];
 
   return (
     <main id="main">
@@ -109,15 +113,33 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
 
           {facts.length > 0 && (
             <dl className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {facts.map((f) => (
-                <LiquidGlass key={f.id} tone="dark" radius={24} className="px-6 py-5">
-                  <dt className="sr-only">{f.label}</dt>
-                  <dd>
-                    <span className="block font-display text-[clamp(1.75rem,2.6vw,2.5rem)] font-medium leading-none">{f.value}</span>
-                    <span className="mt-2 block text-[15px] leading-snug text-white/70">{f.label}</span>
-                  </dd>
-                </LiquidGlass>
-              ))}
+              {facts.map((f) => {
+                const href = certificateHref(f.value);
+                const value = (
+                  <span className="flex items-start justify-between gap-3 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] font-medium leading-none">
+                    {f.value}
+                    {href && <ArrowRight aria-hidden className="mt-1 size-5 shrink-0 text-[#5fd8ff] transition-transform group-hover:translate-x-1" />}
+                  </span>
+                );
+                return (
+                  <LiquidGlass key={f.id} tone="dark" radius={24} className={href ? "transition-transform duration-300 hover:scale-[1.02]" : "px-6 py-5"}>
+                    <dt className="sr-only">{f.label}</dt>
+                    <dd>
+                      {href ? (
+                        <Link href={localizeHref(href, locale)} className="group block px-6 py-5">
+                          {value}
+                          <span className="mt-2 block text-[15px] leading-snug text-white/70">{f.label}</span>
+                        </Link>
+                      ) : (
+                        <>
+                          {value}
+                          <span className="mt-2 block text-[15px] leading-snug text-white/70">{f.label}</span>
+                        </>
+                      )}
+                    </dd>
+                  </LiquidGlass>
+                );
+              })}
             </dl>
           )}
         </div>
@@ -153,6 +175,30 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
                 </RevealLi>
               ))}
             </ol>
+          </div>
+        </section>
+      )}
+
+      {/* Vision (Consultancy only) */}
+      {about && visionLead && (
+        <section aria-labelledby="vision-teaser" className="bg-[var(--paper)]">
+          <div className="mx-auto max-w-[90rem] px-5 pb-24 sm:px-8 lg:pb-32">
+            <Link
+              href={`${localizeHref("/about", locale)}#vision`}
+              className="group relative block overflow-hidden rounded-[32px] bg-[var(--ink)] px-6 py-12 text-white sm:px-12 lg:grid lg:grid-cols-12 lg:gap-8 lg:px-16 lg:py-16"
+            >
+              <span aria-hidden className="pointer-events-none absolute -right-32 -top-40 size-[32rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.2),transparent)]" />
+              <h2 id="vision-teaser" className="relative font-display text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-[0.95] lg:col-span-4">
+                {about.visionHeading}
+              </h2>
+              <span className="relative mt-6 block lg:col-span-8 lg:mt-0">
+                <span className="block max-w-[60ch] text-[clamp(1.0625rem,1.5vw,1.3125rem)] leading-relaxed text-white/80">{visionLead}</span>
+                <span className="mt-8 inline-flex items-center gap-2 text-[17px] font-medium text-[#5fd8ff] underline decoration-[#5fd8ff]/30 underline-offset-[6px] group-hover:decoration-[#5fd8ff]">
+                  {text.visionLink}
+                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </span>
+            </Link>
           </div>
         </section>
       )}

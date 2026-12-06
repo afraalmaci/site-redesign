@@ -20,6 +20,7 @@ import { toMedia } from "@/lib/cms/to-blocks";
 import { fmt } from "@/lib/labels";
 import { toNewsCard } from "@/lib/news";
 import { cn } from "@/lib/utils";
+import { anchor } from "@/lib/anchor";
 import type { Contact } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 
@@ -113,7 +114,7 @@ export default async function LocationPage({ params }: PageProps<"/[locale]/loca
               {units.map((u) => (
                 <li key={u.id}>
                   <a
-                    href={`#unit-${u.id}`}
+                    href={`#${anchor(u.name)}`}
                     className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-4 py-2 text-[15px] ring-1 ring-white/15 transition-colors hover:bg-white/15"
                   >
                     <span aria-hidden className={cn("size-2 rounded-full", u.type === "consultancy" ? "bg-white" : dot[u.type])} />
@@ -139,7 +140,7 @@ export default async function LocationPage({ params }: PageProps<"/[locale]/loca
             const translated = !own || own.has(u.id ?? "");
             return (
               <Reveal key={u.id}>
-                <section id={`unit-${u.id}`} aria-labelledby={`unit-title-${u.id}`} className={cn("grid scroll-mt-28 gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20", idx > 0 && "border-t border-[#0b1620]/15")}>
+                <section id={anchor(u.name)} aria-labelledby={`unit-title-${u.id}`} className={cn("grid scroll-mt-28 gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20", idx > 0 && "border-t border-[#0b1620]/15")}>
                   <div className="lg:col-span-7">
                     <p className="flex items-center gap-2 text-[14px] text-muted-foreground">
                       <span aria-hidden className={cn("size-2 rounded-full", dot[u.type])} />

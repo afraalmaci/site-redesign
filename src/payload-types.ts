@@ -117,6 +117,8 @@ export interface Config {
     'contact-page': ContactPage;
     'news-page': NewsPage;
     'location-page': LocationPage;
+    'quality-page': QualityPage;
+    'company-film': CompanyFilm;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
@@ -129,6 +131,8 @@ export interface Config {
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
     'location-page': LocationPageSelect<false> | LocationPageSelect<true>;
+    'quality-page': QualityPageSelect<false> | QualityPageSelect<true>;
+    'company-film': CompanyFilmSelect<false> | CompanyFilmSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -169,7 +173,13 @@ export interface Page {
    * Used in the URL. "home" is the homepage.
    */
   slug: string;
-  layout: (HeroBuildBlockFields | StatementBlockFields | ServicesShowcaseBlockFields | CaseFeatureBlockFields)[];
+  layout: (
+    | HeroBuildBlockFields
+    | StatementBlockFields
+    | ServicesShowcaseBlockFields
+    | CompanyFilmBlockFields
+    | CaseFeatureBlockFields
+  )[];
   meta?: {
     /**
      * Defaults to the page title.
@@ -517,6 +527,19 @@ export interface Contact {
   offices?: (number | Office)[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompanyFilmBlockFields".
+ */
+export interface CompanyFilmBlockFields {
+  /**
+   * The film and its texts are edited under Content → Company film.
+   */
+  tone?: ('light' | 'dark') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'companyFilm';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -929,6 +952,7 @@ export interface PagesSelect<T extends boolean = true> {
         heroBuild?: T | HeroBuildBlockFieldsSelect<T>;
         statement?: T | StatementBlockFieldsSelect<T>;
         servicesShowcase?: T | ServicesShowcaseBlockFieldsSelect<T>;
+        companyFilm?: T | CompanyFilmBlockFieldsSelect<T>;
         caseFeature?: T | CaseFeatureBlockFieldsSelect<T>;
       };
   meta?:
@@ -1021,6 +1045,15 @@ export interface ServicesShowcaseBlockFieldsSelect<T extends boolean = true> {
         id?: T;
       };
   glass?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompanyFilmBlockFields_select".
+ */
+export interface CompanyFilmBlockFieldsSelect<T extends boolean = true> {
+  tone?: T;
   id?: T;
   blockName?: T;
 }
@@ -1444,6 +1477,10 @@ export interface Footer {
          */
         label: string;
         detail?: string | null;
+        /**
+         * Optional, e.g. "/quality".
+         */
+        href?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -1531,6 +1568,10 @@ export interface ServicesPage {
   email?: string | null;
   otherServices?: string | null;
   allServices?: string | null;
+  /**
+   * Consultancy page only: link to the vision on the About page.
+   */
+  visionLink?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
   updatedAt?: string | null;
@@ -1924,6 +1965,100 @@ export interface LocationPage {
   createdAt?: string | null;
 }
 /**
+ * The /quality page: certificates (with their scanned pages) and the BELAC accreditation.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quality-page".
+ */
+export interface QualityPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * One row per certificate. Replace the pages when a certificate is renewed.
+   */
+  certificates?:
+    | {
+        title: string;
+        standard: string;
+        number?: string | null;
+        issuer?: string | null;
+        scope?: string | null;
+        /**
+         * Certified sites, as on the certificate.
+         */
+        sites?: string | null;
+        since?: string | null;
+        validUntil?: string | null;
+        /**
+         * Scans of the certificate, in page order.
+         */
+        pages?: (number | Media)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  certificatesHeading?: string | null;
+  issuedBy?: string | null;
+  number?: string | null;
+  scope?: string | null;
+  sites?: string | null;
+  since?: string | null;
+  validUntil?: string | null;
+  /**
+   * {n}, {total}
+   */
+  page?: string | null;
+  /**
+   * {title}; for screen readers on the page thumbnails.
+   */
+  view?: string | null;
+  close?: string | null;
+  previous?: string | null;
+  next?: string | null;
+  openFull?: string | null;
+  belacEyebrow?: string | null;
+  belacHeading?: string | null;
+  belacBody?: string | null;
+  belacLink?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The film shown on the homepage, on the About page and behind the header's Film button. Leave the video empty to hide it everywhere.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "company-film".
+ */
+export interface CompanyFilm {
+  id: number;
+  /**
+   * MP4 or WebM. Loads only when someone presses play.
+   */
+  video?: (number | null) | Media;
+  /**
+   * Shown before the film plays.
+   */
+  poster?: (number | null) | Media;
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  play?: string | null;
+  /**
+   * Short label of the button in the header.
+   */
+  headerLabel?: string | null;
+  close?: string | null;
+  /**
+   * Name of the video for screen readers.
+   */
+  title?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -1978,6 +2113,7 @@ export interface FooterSelect<T extends boolean = true> {
     | {
         label?: T;
         detail?: T;
+        href?: T;
         id?: T;
       };
   copyright?: T;
@@ -2021,6 +2157,7 @@ export interface ServicesPageSelect<T extends boolean = true> {
   email?: T;
   otherServices?: T;
   allServices?: T;
+  visionLink?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;
@@ -2304,6 +2441,69 @@ export interface LocationPageSelect<T extends boolean = true> {
   next?: T;
   metaTitle?: T;
   metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quality-page_select".
+ */
+export interface QualityPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  certificates?:
+    | T
+    | {
+        title?: T;
+        standard?: T;
+        number?: T;
+        issuer?: T;
+        scope?: T;
+        sites?: T;
+        since?: T;
+        validUntil?: T;
+        pages?: T;
+        id?: T;
+      };
+  certificatesHeading?: T;
+  issuedBy?: T;
+  number?: T;
+  scope?: T;
+  sites?: T;
+  since?: T;
+  validUntil?: T;
+  page?: T;
+  view?: T;
+  close?: T;
+  previous?: T;
+  next?: T;
+  openFull?: T;
+  belacEyebrow?: T;
+  belacHeading?: T;
+  belacBody?: T;
+  belacLink?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "company-film_select".
+ */
+export interface CompanyFilmSelect<T extends boolean = true> {
+  video?: T;
+  poster?: T;
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  play?: T;
+  headerLabel?: T;
+  close?: T;
+  title?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

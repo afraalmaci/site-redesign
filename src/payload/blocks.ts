@@ -128,4 +128,23 @@ export const CaseFeatureBlock: Block = {
   ],
 };
 
-export const pageBlocks = [HeroBuildBlock, StatementBlock, ServicesShowcaseBlock, CaseFeatureBlock];
+export const CompanyFilmBlock: Block = {
+  slug: "companyFilm",
+  labels: { singular: "Company film", plural: "Company films" },
+  interfaceName: "CompanyFilmBlockFields",
+  admin: { disableBlockName: true },
+  fields: [
+    {
+      name: "tone",
+      type: "select",
+      defaultValue: "light",
+      options: [
+        { label: "Light", value: "light" },
+        { label: "Dark", value: "dark" },
+      ],
+      admin: { description: "The film and its texts are edited under Content → Company film." },
+    },
+  ],
+};
+
+export const pageBlocks = [HeroBuildBlock, StatementBlock, ServicesShowcaseBlock, CompanyFilmBlock, CaseFeatureBlock];
