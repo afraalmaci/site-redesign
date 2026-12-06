@@ -706,17 +706,19 @@ async function seedContactPage(payload: Payload) {
         if (u.person && !contact) throw new Error(`Unit ${u.name}: unknown person "${u.person}"`);
         return { name: u.name, type: u.type, address: u.address ?? null, phone: u.phone ?? null, contact: contact ?? null, source: u.source };
       });
-    const story = (source: string, locale: "en" | "de") => {
-      const s = (officeStories as Record<string, Partial<Record<"en" | "de", NewsBlock[]>>>)[source]?.[locale];
+    type StoryLocale = "en" | "fr" | "de" | "nl";
+    const story = (source: string, locale: StoryLocale) => {
+      const s = (officeStories as Record<string, Partial<Record<StoryLocale, NewsBlock[]>>>)[source]?.[locale];
       return s ? newsLexical(payload, `unit/${source}`, s, "", "") : Promise.resolve(null);
     };
     // Units are one list for all languages; the story is per language, so write it per locale onto the same rows.
     const withStory = await Promise.all(units.map(async (u) => ({ ...u, story: await story(u.source, "en") })));
     const saved = await payload.update({ collection: "offices", id: office.id, locale: "en", data: { units: withStory }, context: ctx });
-    const de = await Promise.all(units.map((u) => story(u.source, "de")));
-    if (de.some(Boolean)) {
-      const rows = (saved.units ?? []).map((row, i) => ({ ...withStory[i], id: row.id, story: de[i] ?? undefined }));
-      await payload.update({ collection: "offices", id: office.id, locale: "de", data: { units: rows }, context: ctx });
+    for (const locale of ["fr", "de", "nl"] as const) {
+      const translated = await Promise.all(units.map((u) => story(u.source, locale)));
+      if (!translated.some(Boolean)) continue;
+      const rows = (saved.units ?? []).map((row, i) => ({ ...withStory[i], id: row.id, story: translated[i] ?? undefined }));
+      await payload.update({ collection: "offices", id: office.id, locale, data: { units: rows }, context: ctx });
     }
   }
   const unknown = officeUnits.filter((u) => !offices.docs.some((o) => o.slug === u.office));

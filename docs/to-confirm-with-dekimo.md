@@ -122,8 +122,9 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - Blue Guide EMC Lab's test list was turned into a bullet list.
   - Lines like "Dekimo Experts is KIWA certified" are shown as subheadings.
 - **Languages:**
-  - dekimo.com's FR/DE versions of these pages are mostly copies of the English text. Only Essen has a real German text, and it is used on our German page.
-  - Elsewhere the English text is shown with a note ("only available in English"). Translating them is still open.
+  - dekimo.com's FR/DE versions of these pages are mostly copies of the English text. Only Essen has a real German text, and our German page uses it.
+  - All other unit texts in FR, DE and NL were translated by Claude from the English (2026-12-06). Facts, names, years and figures are kept as on dekimo.com, including the office counts that differ between pages (see below).
+  - File: `src/payload/seed-data/office-stories.json`. Please have native speakers review these texts.
 - **Open positions** per city come from our vacancies (by office). **News per city** was linked by us: articles about opening or developing an office. Fairs and events are not linked. Please check the links.
 - **Left out on purpose:** the Google Maps embed (we link "Directions" to Google Maps instead), fax numbers, and the "Programming Microcontrollers" course's "More information" button, which has no target on dekimo.com.
 - **Inconsistencies on dekimo.com:**
