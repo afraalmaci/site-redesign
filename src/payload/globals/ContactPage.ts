@@ -53,6 +53,7 @@ export const ContactPage: GlobalConfig = {
         text("unitLab"),
         text("unitPartner"),
         text("directions"),
+        text("cityPage", { description: "{city}" }),
         text("addressSoon"),
         text("phone"),
         text("email"),

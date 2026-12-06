@@ -128,10 +128,11 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-experts-darmstadt-and-stuttgart/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "darmstadt",
+   "stuttgart"
+  ]
  },
  {
   "slug": "dekimo-cambridge",
@@ -254,10 +255,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-cambridge/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "cambridge"
+  ]
  },
  {
   "slug": "dekimo-sponsors-bec",
@@ -451,10 +452,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-sponsors-bec/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "ibs-paris",
@@ -520,10 +519,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/ibs-paris/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-sponsors-fri3d-camp-2026",
@@ -607,10 +604,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-sponsors-fri3d-camp-2026/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "wots-fair-2026",
@@ -714,10 +709,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/wots-fair-2026/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "quix-quantums-pacu",
@@ -791,10 +784,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/quix-quantums-pacu/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "goes"
+  ]
  },
  {
   "slug": "dekimo-experts-zwolle",
@@ -893,10 +886,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-experts-zwolle/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "zwolle"
+  ]
  },
  {
   "slug": "multiflexmeter",
@@ -975,10 +968,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/multiflexmeter/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "goes"
+  ]
  },
  {
   "slug": "dekimo-exhibits-at-advanced-engineering-2026",
@@ -1044,10 +1037,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-exhibits-at-advanced-engineering-2026/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-exhibits-embedded-world-26",
@@ -1157,10 +1148,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-exhibits-embedded-world-26/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-expands-german-footprint-with-new-hub-in-cologne",
@@ -1252,10 +1241,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-expands-german-footprint-with-new-hub-in-cologne/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "cologne"
+  ]
  },
  {
   "slug": "parsprototo-joins-dekimo",
@@ -1406,10 +1395,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/parsprototo-joins-dekimo/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "gent"
+  ]
  },
  {
   "slug": "dekimo-at-the-ea-fair-2025",
@@ -1488,10 +1477,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-at-the-ea-fair-2025/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-essen",
@@ -1612,10 +1599,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-essen/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "essen"
+  ]
  },
  {
   "slug": "dekimo-participates-in-de-event",
@@ -1684,10 +1671,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-participates-in-de-event/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-experts-france",
@@ -1771,10 +1756,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-experts-france/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "paris"
+  ]
  },
  {
   "slug": "dekimo-opens-its-fourth-experts-office-in-the-netherlands",
@@ -1878,10 +1863,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-opens-its-fourth-experts-office-in-the-netherlands/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "utrecht"
+  ]
  },
  {
   "slug": "new-ei-contract",
@@ -1954,10 +1939,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/new-ei-contract/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "goes"
+  ]
  },
  {
   "slug": "dekimo-at-the-wots-fair-2024",
@@ -2071,10 +2056,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-at-the-wots-fair-2024/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-kortrijk-leaves-the-dekimo-group",
@@ -2111,9 +2094,6 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-kortrijk-leaves-the-dekimo-group/",
-  "categories": [
-   23
-  ],
   "language": "en",
   "translations": {
    "nl": {
@@ -2180,7 +2160,8 @@
     ],
     "source": "https://www.dekimo.com/news/dekimo-kortrijk-leaves-the-dekimo-group/"
    }
-  }
+  },
+  "offices": []
  },
  {
   "slug": "dekimo-partners-with-rws",
@@ -2302,10 +2283,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-partners-with-rws/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "new-nxt-line",
@@ -2408,10 +2387,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/new-nxt-line/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "erpe-mere"
+  ]
  },
  {
   "slug": "dekimo-participates-in-the-ea-fair-2023",
@@ -2499,10 +2478,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-participates-in-the-ea-fair-2023/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-at-salon-systemes-objets-connectes-2023",
@@ -2589,10 +2566,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-at-salon-systemes-objets-connectes-2023/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-louvain-la-neuve-moves-offices",
@@ -2681,10 +2656,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-louvain-la-neuve-moves-offices/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "louvain-la-neuve"
+  ]
  },
  {
   "slug": "fourth-dekimo-embedded-challenge",
@@ -2766,10 +2741,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/fourth-dekimo-embedded-challenge/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-experts-lille",
@@ -2882,10 +2855,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-experts-lille/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "lille"
+  ]
  },
  {
   "slug": "dekimo-becomes-an-official-raspberry-pi-design-partner",
@@ -2953,10 +2926,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-becomes-an-official-raspberry-pi-design-partner/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-at-the-wots-fair-2022",
@@ -3078,10 +3049,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-at-the-wots-fair-2022/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-launches-the-dekimo-embedded-challenge",
@@ -3179,10 +3148,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-launches-the-dekimo-embedded-challenge/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "bitschips-event-2021",
@@ -3247,10 +3214,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/bitschips-event-2021/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-devient-membre-de-trois-associations",
@@ -3412,10 +3377,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-devient-membre-de-trois-associations/",
-  "categories": [
-   23
-  ],
-  "language": "fr"
+  "language": "fr",
+  "offices": [
+   "paris"
+  ]
  },
  {
   "slug": "dekimo-will-be-present-on-iot-world",
@@ -3473,10 +3438,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-will-be-present-on-iot-world/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-student-challenge",
@@ -3535,10 +3498,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-student-challenge/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  },
  {
   "slug": "dekimo-now-also-sets-foot-on-the-german-market-for-electronics-and-software-solutions",
@@ -3688,9 +3649,6 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-now-also-sets-foot-on-the-german-market-for-electronics-and-software-solutions/",
-  "categories": [
-   23
-  ],
   "language": "en",
   "translations": {
    "de": {
@@ -3829,7 +3787,10 @@
     "excerpt": "Dekimo Experts Aachen (wie das neue Unternehmen heißt) wird die erste Dekimo-Tochter sein, die ihre Dienstleistungen auf den deutschen Markt bringt.",
     "source": "https://www.dekimo.com/news/dekimo-betritt-nun-auch-den-deutschen-markt-fur-elektronik-und-softwarelosungen/"
    }
-  }
+  },
+  "offices": [
+   "aachen"
+  ]
  },
  {
   "slug": "dekimo-opens-its-third-experts-office",
@@ -3926,10 +3887,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-opens-its-third-experts-office/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "enschede"
+  ]
  },
  {
   "slug": "beursgadget-voor-wots-2020",
@@ -4029,10 +3990,8 @@
    }
   ],
   "source": "https://www.dekimo.com/news/beursgadget-voor-wots-2020/",
-  "categories": [
-   23
-  ],
-  "language": "nl"
+  "language": "nl",
+  "offices": []
  },
  {
   "slug": "sander-bisschop-nieuwe-managing-director-dekimo-experts-delft",
@@ -4073,10 +4032,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/sander-bisschop-nieuwe-managing-director-dekimo-experts-delft/",
-  "categories": [
-   23
-  ],
-  "language": "nl"
+  "language": "nl",
+  "offices": [
+   "delft"
+  ]
  },
  {
   "slug": "dekimo-opens-a-new-office-in-liege",
@@ -4120,10 +4079,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-opens-a-new-office-in-liege/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "louvain-la-neuve"
+  ]
  },
  {
   "slug": "dekimo-further-extends-activities-in-the-netherlands",
@@ -4182,10 +4141,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-further-extends-activities-in-the-netherlands/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "goes"
+  ]
  },
  {
   "slug": "dekimo-crosses-belgian-dutch-border",
@@ -4283,10 +4242,10 @@
    }
   ],
   "source": "https://www.dekimo.com/news/dekimo-crosses-belgian-dutch-border/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": [
+   "delft"
+  ]
  },
  {
   "slug": "cooperation-on-wearable-development",
@@ -4323,9 +4282,7 @@
    }
   ],
   "source": "https://www.dekimo.com/news/cooperation-on-wearable-development/",
-  "categories": [
-   23
-  ],
-  "language": "en"
+  "language": "en",
+  "offices": []
  }
 ]

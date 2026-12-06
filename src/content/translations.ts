@@ -23,7 +23,7 @@ type HomeTr = {
     secondaryCta: string;
     scrollHint: string;
     /** In order: design, develop, assemble, test. */
-    stages: { title: string; body: string }[];
+    stages: { title: string; body: string; details?: { label: string; body: string }[] }[];
     closing: { heading: string; body: string; cta: string };
     sceneDescription: string;
   };
@@ -68,18 +68,37 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         secondaryCta: "Nos réalisations",
         scrollHint: "Faites défiler pour assembler la carte",
         stages: [
-          { title: "Design produit", body: "Design industriel et innovation produit, avec notre partenaire Pars Pro Toto." },
+          {
+            title: "Design produit",
+            body: "Design industriel et innovation produit, avec notre partenaire Pars Pro Toto.",
+            details: [
+              { label: "Analyse", body: "Une analyse approfondie définit un cahier des charges détaillé qui fait réellement la différence." },
+              { label: "Du concept à la production", body: "Croquis, prototypes précoces et estimation des coûts façonnent le concept ; la CAO, les prototypes 3D ou la VR en font un produit fabricable." },
+            ],
+          },
           {
             title: "Développement",
             body: "Logiciel embarqué, FPGA en VHDL, conception électronique analogique et numérique et routage avancé de circuits imprimés.",
+            details: [
+              { label: "Embarqué & FPGA", body: "Linux embarqué, applications temps réel MCU et DSP, et conception VHDL sur FPGA Xilinx, Intel (Altera) et Lattice." },
+              { label: "Conception de PCB", body: "Plus de 30 ans de conception de PCB, du simple couche au multicouche complexe, aussi sur site chez le client." },
+            ],
           },
           {
             title: "Assemblage de PCB",
             body: "Prototypes et séries de 100 à 100 000 unités, produits localement pour la qualité et la flexibilité.",
+            details: [
+              { label: "Tout en interne", body: "De l'achat des composants et du placement CMS jusqu'aux tests, à l'assemblage, à l'emballage et à la logistique." },
+              { label: "Prototypes en 5 jours", body: "Assemblage de prototypes en 5 jours ouvrables, avec un retour DFM pendant la présérie." },
+            ],
           },
           {
             title: "Tests & certification",
             body: "Essais CEM, basse tension (LVD), climatiques et mécaniques dans notre laboratoire accrédité BGEMC Lab (BELAC 082-TEST).",
+            details: [
+              { label: "Mesures de pré-conformité", body: "Scans rapides ou mesures d'ingénierie pendant le développement, ou pour vérifier l'effet d'une optimisation." },
+              { label: "Debug corner", body: "Si vos produits rencontrent des problèmes, nos spécialistes vous aident à les identifier et à les résoudre." },
+            ],
           },
         ],
         closing: {
@@ -253,18 +272,37 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         secondaryCta: "Unsere Projekte",
         scrollHint: "Scrollen Sie, um die Platine zu bauen",
         stages: [
-          { title: "Produktdesign", body: "Industrielles Produktdesign und Innovation, gemeinsam mit unserem Partner Pars Pro Toto." },
+          {
+            title: "Produktdesign",
+            body: "Industrielles Produktdesign und Innovation, gemeinsam mit unserem Partner Pars Pro Toto.",
+            details: [
+              { label: "Analyse", body: "Eine gründliche Analyse definiert ein detailliertes Anforderungspaket, das einen echten Unterschied macht." },
+              { label: "Vom Konzept zur Produktion", body: "Skizzen, frühe Prototypen und Preisbewertungen formen das Konzept; CAD, 3D-Prototypen oder VR machen daraus ein herstellbares Produkt." },
+            ],
+          },
           {
             title: "Entwicklung",
             body: "Embedded Software, FPGA in VHDL, analoges und digitales Elektronikdesign sowie anspruchsvolles Leiterplatten-Routing.",
+            details: [
+              { label: "Embedded & FPGA", body: "Embedded Linux, Echtzeit-Anwendungen für MCU und DSP sowie VHDL-Design auf FPGAs von Xilinx, Intel (Altera) und Lattice." },
+              { label: "PCB-Design", body: "Über 30 Jahre PCB-Design, von einseitigen Leiterplatten bis zu komplexen Multilayer-Designs, auch vor Ort beim Kunden." },
+            ],
           },
           {
             title: "Leiterplattenbestückung",
             body: "Prototypen und Serien von 100 bis 100.000 Stück, lokal gefertigt für Qualität und Flexibilität.",
+            details: [
+              { label: "Alles im Haus", body: "Von der Bauteilbeschaffung und SMD-Bestückung bis zu Prüfung, Montage, Verpackung und Logistik." },
+              { label: "Prototypen in 5 Tagen", body: "Prototypenbestückung innerhalb von 5 Arbeitstagen, mit DFM-Feedback während der Pilotserie." },
+            ],
           },
           {
             title: "Test & Zertifizierung",
             body: "EMV-, Niederspannungs- (LVD), Klima- und mechanische Prüfungen in unserem akkreditierten BGEMC Lab (BELAC 082-TEST).",
+            details: [
+              { label: "Pre-Compliance-Messungen", body: "Schnelle Scans oder Engineering-Messungen während der Entwicklung oder um die Wirkung von Optimierungen zu prüfen." },
+              { label: "Debug-Corner", body: "Wenn Produkte Probleme haben, helfen Ihnen unsere Spezialisten, sie zu finden und zu lösen." },
+            ],
           },
         ],
         closing: {
@@ -434,18 +472,37 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
         secondaryCta: "Bekijk ons werk",
         scrollHint: "Scroll om de printplaat te bouwen",
         stages: [
-          { title: "Productontwerp", body: "Industrieel productontwerp en innovatie, samen met onze partner Pars Pro Toto." },
+          {
+            title: "Productontwerp",
+            body: "Industrieel productontwerp en innovatie, samen met onze partner Pars Pro Toto.",
+            details: [
+              { label: "Analyse", body: "Een grondige analyse levert een gedetailleerd pakket van eisen op dat echt het verschil maakt." },
+              { label: "Van concept tot productie", body: "Schetsen, vroege prototypes en kostenramingen vormen het concept; CAD, 3D-prototypes of VR maken er een maakbaar product van." },
+            ],
+          },
           {
             title: "Ontwikkeling",
             body: "Embedded software, FPGA in VHDL, analoog en digitaal elektronisch ontwerp en geavanceerde PCB-routing.",
+            details: [
+              { label: "Embedded & FPGA", body: "Embedded Linux, realtime MCU- en DSP-toepassingen en VHDL-ontwerp op FPGA's van Xilinx, Intel (Altera) en Lattice." },
+              { label: "PCB-ontwerp", body: "Meer dan 30 jaar PCB-ontwerp, van enkelzijdige printplaten tot complexe meerlaagse ontwerpen, ook bij de klant ter plaatse." },
+            ],
           },
           {
             title: "PCB-assemblage",
             body: "Prototypes en series van 100 tot 100.000 stuks, lokaal geproduceerd voor kwaliteit en flexibiliteit.",
+            details: [
+              { label: "Alles in huis", body: "Van componentenaankoop en SMD-plaatsing tot testen, assemblage, verpakking en logistiek." },
+              { label: "Prototypes in 5 dagen", body: "Assemblage van prototypes binnen 5 werkdagen, met DFM-feedback tijdens de pilotrun." },
+            ],
           },
           {
             title: "Test & certificering",
             body: "EMC-, LVD-, klimaat- en mechanische testen in ons geaccrediteerde BGEMC Lab (BELAC 082-TEST).",
+            details: [
+              { label: "Pre-compliance metingen", body: "Snelle scans of engineeringmetingen tijdens de ontwikkeling, of om het effect van optimalisaties te controleren." },
+              { label: "Debug corner", body: "Als producten problemen vertonen, helpen onze specialisten ze te vinden en op te lossen." },
+            ],
           },
         ],
         closing: {

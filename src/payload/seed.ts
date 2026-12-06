@@ -29,9 +29,11 @@ import { casesPageDefaults, casesPageTranslations } from "@/lib/cases-page";
 import { aboutDefaults, aboutTranslations } from "@/lib/about-page";
 import { contactPageDefaults, contactPageTranslations } from "@/lib/contact-page";
 import { newsPageDefaults, newsPageTranslations } from "@/lib/news-page";
+import { locationPageDefaults, locationPageTranslations } from "@/lib/location-page";
 import { createHash } from "crypto";
 import newsData from "./seed-data/news/news.json";
 import { officeUnits } from "./seed-data/office-units";
+import officeStories from "./seed-data/office-stories.json";
 import jobsData from "./seed-data/jobs.json" with { type: "json" };
 import contactsData from "./seed-data/contacts.json" with { type: "json" };
 import { serviceContent } from "./seed-data/services-content";
@@ -426,7 +428,12 @@ async function applyTranslations(payload: Payload, locale: TranslatedLocale) {
             primaryCta: { ...b.primaryCta, label: h.hero.primaryCta },
             secondaryCta: { ...b.secondaryCta, label: h.hero.secondaryCta },
             scrollHint: h.hero.scrollHint,
-            stages: (b.stages ?? []).map((s, i) => ({ ...s, ...h.hero.stages[i] })),
+            // Detail rows keep their ids so this language is added to the same rows.
+            stages: (b.stages ?? []).map((s, i) => ({
+              ...s,
+              ...h.hero.stages[i],
+              details: (s.details ?? []).map((d, j) => ({ ...d, ...h.hero.stages[i].details?.[j] })),
+            })),
             closing: { ...b.closing, heading: h.hero.closing.heading, body: h.hero.closing.body, cta: { ...b.closing.cta, label: h.hero.closing.cta } },
             sceneDescription: h.hero.sceneDescription,
           };
@@ -693,7 +700,18 @@ async function seedContactPage(payload: Payload) {
         if (u.person && !contact) throw new Error(`Unit ${u.name}: unknown person "${u.person}"`);
         return { name: u.name, type: u.type, address: u.address ?? null, phone: u.phone ?? null, contact: contact ?? null, source: u.source };
       });
-    await payload.update({ collection: "offices", id: office.id, data: { units }, context: ctx });
+    const story = (source: string, locale: "en" | "de") => {
+      const s = (officeStories as Record<string, Partial<Record<"en" | "de", NewsBlock[]>>>)[source]?.[locale];
+      return s ? newsLexical(payload, `unit/${source}`, s, "", "") : Promise.resolve(null);
+    };
+    // Units are one list for all languages; the story is per language, so write it per locale onto the same rows.
+    const withStory = await Promise.all(units.map(async (u) => ({ ...u, story: await story(u.source, "en") })));
+    const saved = await payload.update({ collection: "offices", id: office.id, locale: "en", data: { units: withStory }, context: ctx });
+    const de = await Promise.all(units.map((u) => story(u.source, "de")));
+    if (de.some(Boolean)) {
+      const rows = (saved.units ?? []).map((row, i) => ({ ...withStory[i], id: row.id, story: de[i] ?? undefined }));
+      await payload.update({ collection: "offices", id: office.id, locale: "de", data: { units: rows }, context: ctx });
+    }
   }
   const unknown = officeUnits.filter((u) => !offices.docs.some((o) => o.slug === u.office));
   if (unknown.length) throw new Error(`Units without office: ${unknown.map((u) => u.name).join(", ")}`);
@@ -718,6 +736,7 @@ type NewsSeed = {
   body: NewsBlock[];
   source: string;
   language: "en" | "fr" | "de" | "nl";
+  offices: string[];
   translations?: Partial<Record<TranslatedLocale, { title: string; excerpt: string; lead: string; body: NewsBlock[] }>>;
 };
 
@@ -784,6 +803,8 @@ async function newsLexical(payload: Payload, slug: string, blocks: NewsBlock[], 
 
 async function seedNews(payload: Payload) {
   const dir = path.resolve(process.cwd(), "src/payload/seed-data/news");
+  const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
+  const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
   for (const n of newsData as NewsSeed[]) {
     const image = n.image ? (await upsertMedia(payload, n.image, n.imageAlt || n.title, dir)).id : null;
     const data = {
@@ -796,6 +817,11 @@ async function seedNews(payload: Payload) {
       slug: n.slug,
       source: n.source,
       language: n.language,
+      offices: n.offices.map((slug) => {
+        const id = officeId.get(slug);
+        if (!id) throw new Error(`News "${n.slug}": unknown office "${slug}"`);
+        return id;
+      }),
       _status: "published" as const,
     };
     const { docs } = await payload.find({ collection: "news", where: { slug: { equals: n.slug } }, limit: 1, depth: 0, draft: true });
@@ -820,4 +846,9 @@ async function seedNews(payload: Payload) {
     await payload.updateGlobal({ slug: "news-page", locale: locale as TranslatedLocale, context: ctx, data: text });
   }
   payload.logger.info(`[seed] news: ${newsData.length} articles`);
+
+  await payload.updateGlobal({ slug: "location-page", locale: "en", context: ctx, data: { ...locationPageDefaults } });
+  for (const [locale, text] of Object.entries(locationPageTranslations)) {
+    await payload.updateGlobal({ slug: "location-page", locale: locale as TranslatedLocale, context: ctx, data: text });
+  }
 }

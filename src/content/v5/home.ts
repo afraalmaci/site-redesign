@@ -40,21 +40,37 @@ export const blocksV5: Block[] = [
         title: "Product design",
         body: "Industrial product design and innovation, together with our partner Pars Pro Toto.",
         href: "/services/product-design",
+        details: [
+          { label: "Analysis", body: "A thorough analysis defines a detailed package of requirements that makes a real difference." },
+          { label: "Concept to production", body: "Sketches, early prototypes and pricing shape the concept; CAD, 3D prototypes or VR turn it into a manufacturable product." },
+        ],
       },
       {
         title: "Development",
         body: "Embedded software, FPGA in VHDL, analog and digital electronic design and advanced PCB routing.",
         href: "/services/development",
+        details: [
+          { label: "Embedded & FPGA", body: "Embedded Linux, real-time MCU and DSP applications, and VHDL design on Xilinx, Intel (Altera) and Lattice FPGAs." },
+          { label: "PCB design", body: "30+ years of PCB design, from single-sided boards to complex multilayer designs, also on site at the customer." },
+        ],
       },
       {
         title: "PCB Assembly",
         body: "Prototypes and series from 100 up to 100.000 units, produced locally for quality and flexibility.",
         href: "/services/pcb-assembly",
+        details: [
+          { label: "In-house, end to end", body: "From component procurement and SMD pick and place to testing, assembly, packaging and logistics." },
+          { label: "Prototypes in 5 days", body: "Prototype assembly within 5 working days, with DFM feedback during the pilot run." },
+        ],
       },
       {
         title: "Test & Certification",
         body: "EMC, LVD, climate and mechanical tests in our accredited BGEMC Lab (BELAC 082-TEST).",
         href: "/services/test-certification",
+        details: [
+          { label: "Pre-compliant measurements", body: "Quick scans or engineering measurements during development, or to check the influence of optimizations." },
+          { label: "Debug corner", body: "If products suffer from problems, our specialists can help you find and solve them." },
+        ],
       },
     ],
     closing: {

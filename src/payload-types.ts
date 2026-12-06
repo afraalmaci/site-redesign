@@ -116,6 +116,7 @@ export interface Config {
     'about-page': AboutPage;
     'contact-page': ContactPage;
     'news-page': NewsPage;
+    'location-page': LocationPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
@@ -127,6 +128,7 @@ export interface Config {
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
+    'location-page': LocationPageSelect<false> | LocationPageSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -209,6 +211,16 @@ export interface HeroBuildBlockFields {
         title?: string | null;
         body?: string | null;
         href: string;
+        /**
+         * Optional. Up to two short boxes shown next to the stage card on large screens.
+         */
+        details?:
+          | {
+              label?: string | null;
+              body?: string | null;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -457,6 +469,24 @@ export interface Office {
         email?: string | null;
         contact?: (number | null) | Contact;
         /**
+         * About this unit, shown on the location page (/locations/[city]).
+         */
+        story?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        /**
          * Page on dekimo.com this came from.
          */
         source?: string | null;
@@ -624,6 +654,10 @@ export interface News {
    * Used in the URL, e.g. "dekimo-cambridge".
    */
   slug: string;
+  /**
+   * Shown under "News from …" on these location pages.
+   */
+  offices?: (number | Office)[] | null;
   /**
    * Language the article is written in. Languages without their own text show it with a note.
    */
@@ -933,6 +967,13 @@ export interface HeroBuildBlockFieldsSelect<T extends boolean = true> {
         title?: T;
         body?: T;
         href?: T;
+        details?:
+          | T
+          | {
+              label?: T;
+              body?: T;
+              id?: T;
+            };
         id?: T;
       };
   closing?:
@@ -1107,6 +1148,7 @@ export interface NewsSelect<T extends boolean = true> {
   body?: T;
   date?: T;
   slug?: T;
+  offices?: T;
   language?: T;
   source?: T;
   updatedAt?: T;
@@ -1260,6 +1302,7 @@ export interface OfficesSelect<T extends boolean = true> {
         phone?: T;
         email?: T;
         contact?: T;
+        story?: T;
         source?: T;
         id?: T;
       };
@@ -1776,6 +1819,10 @@ export interface ContactPage {
   unitLab?: string | null;
   unitPartner?: string | null;
   directions?: string | null;
+  /**
+   * {city}
+   */
+  cityPage?: string | null;
   addressSoon?: string | null;
   phone?: string | null;
   email?: string | null;
@@ -1817,6 +1864,61 @@ export interface NewsPage {
    */
   onlyIn?: string | null;
   metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Texts shared by all location pages. Each location's units and stories are edited under Offices.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "location-page".
+ */
+export interface LocationPage {
+  id: number;
+  eyebrow?: string | null;
+  unitsOne?: string | null;
+  /**
+   * {count} = number of units.
+   */
+  unitsMany?: string | null;
+  allLocations?: string | null;
+  contactHeading?: string | null;
+  yourContact?: string | null;
+  /**
+   * Shown when a story has no text in this language. {language} = the language it is written in.
+   */
+  onlyIn?: string | null;
+  /**
+   * {city}
+   */
+  jobsHeading?: string | null;
+  /**
+   * {city}
+   */
+  jobsEmpty?: string | null;
+  /**
+   * {count}, {city}
+   */
+  jobsCity?: string | null;
+  /**
+   * {city}; used when there is exactly one position.
+   */
+  jobsCityOne?: string | null;
+  jobsAll?: string | null;
+  /**
+   * {city}
+   */
+  newsHeading?: string | null;
+  previous?: string | null;
+  next?: string | null;
+  /**
+   * {city}, {country}
+   */
+  metaTitle?: string | null;
+  /**
+   * {city}, {units}
+   */
   metaDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2141,6 +2243,7 @@ export interface ContactPageSelect<T extends boolean = true> {
   unitLab?: T;
   unitPartner?: T;
   directions?: T;
+  cityPage?: T;
   addressSoon?: T;
   phone?: T;
   email?: T;
@@ -2173,6 +2276,32 @@ export interface NewsPageSelect<T extends boolean = true> {
   copyLink?: T;
   linkCopied?: T;
   onlyIn?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "location-page_select".
+ */
+export interface LocationPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  unitsOne?: T;
+  unitsMany?: T;
+  allLocations?: T;
+  contactHeading?: T;
+  yourContact?: T;
+  onlyIn?: T;
+  jobsHeading?: T;
+  jobsEmpty?: T;
+  jobsCity?: T;
+  jobsCityOne?: T;
+  jobsAll?: T;
+  newsHeading?: T;
+  previous?: T;
+  next?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;

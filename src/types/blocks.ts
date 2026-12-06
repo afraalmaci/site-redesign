@@ -217,7 +217,8 @@ export type HeroBuildBlock = {
   secondaryCta?: Link;
   scrollHint: string;
   /** One stop per lifecycle stage; links to the service page. */
-  stages: { title: string; body: string; href: string }[];
+  /** details: up to two short boxes shown next to the stage card (desktop). */
+  stages: { title: string; body: string; href: string; details?: { label: string; body: string }[] }[];
   closing: { heading: string; body: string; cta: Link };
   sceneDescription: string;
   /** Round 6: overlays sit on liquid-glass panels. */

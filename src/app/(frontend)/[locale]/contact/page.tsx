@@ -160,7 +160,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         </div>
       </section>
 
-      <section aria-labelledby="loc-title" className="bg-[var(--paper)]">
+      <section id="locations" aria-labelledby="loc-title" className="scroll-mt-20 bg-[var(--paper)]">
         <div className="mx-auto max-w-[90rem] px-5 py-24 sm:px-8 lg:py-32">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <h2 id="loc-title" className="font-display text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-[0.95] tracking-[-0.015em]">
@@ -171,7 +171,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </p>
           </div>
           <div className="mt-10">
-            <LocationFinder cities={cities} countries={countries} defaultCity="gent" text={text} />
+            <LocationFinder cities={cities} countries={countries} defaultCity="gent" text={text} cityHref={localizeHref("/locations/", locale)} />
           </div>
         </div>
       </section>

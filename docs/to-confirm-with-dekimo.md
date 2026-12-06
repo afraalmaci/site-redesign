@@ -113,3 +113,20 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 - **Dead links on dekimo.com:** the challenge articles link to dekimo.com/challenge/, which returns "Page not found". The homepage links there too. The links are kept as they are; ask Dekimo whether the challenge still exists.
 - **Content to check:** several articles announce events that are now in the past (fairs 2021–2026). That is fine for an archive. Ask whether old event posts should stay.
 - **Translations of the page texts** (FR, DE, NL) were written by Claude. File: `src/lib/news-page.ts`.
+
+## Location pages
+
+- **Structure:** dekimo.com has one page per unit (25 pages). We have one page per city (19 pages, `/locations/[city]`), and each unit has its own section on it. The old unit addresses will redirect to their section, e.g. `/dekimo-experts-gent/` → `/locations/gent#…`. Reached from the Contact map ("More about …") and from the About page.
+- **Stories:**
+  - The unit texts come from dekimo.com's location pages. Repeated paragraphs and the hero intro were removed.
+  - Blue Guide EMC Lab's test list was turned into a bullet list.
+  - Lines like "Dekimo Experts is KIWA certified" are shown as subheadings.
+- **Languages:**
+  - dekimo.com's FR/DE versions of these pages are mostly copies of the English text. Only Essen has a real German text, and it is used on our German page.
+  - Elsewhere the English text is shown with a note ("only available in English"). Translating them is still open.
+- **Open positions** per city come from our vacancies (by office). **News per city** was linked by us: articles about opening or developing an office. Fairs and events are not linked. Please check the links.
+- **Left out on purpose:** the Google Maps embed (we link "Directions" to Google Maps instead), fax numbers, and the "Programming Microcontrollers" course's "More information" button, which has no target on dekimo.com.
+- **Inconsistencies on dekimo.com:**
+  - Experts Lille's page lists Paris vacancies.
+  - The Experts pages give different office counts ("eleven offices", "the sixth branch", …).
+  - Experts Paris says "Dekimo Paris was launched in 2025", which can be confused with the development office Dekimo Paris (2026).

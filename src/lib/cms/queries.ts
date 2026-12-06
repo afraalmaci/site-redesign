@@ -9,6 +9,7 @@ import { casesPageWithDefaults } from "@/lib/cases-page";
 import { aboutWithDefaults } from "@/lib/about-page";
 import { contactPageWithDefaults } from "@/lib/contact-page";
 import { newsPageWithDefaults } from "@/lib/news-page";
+import { locationPageWithDefaults } from "@/lib/location-page";
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = () => getPayload({ config });
@@ -226,7 +227,7 @@ export const getOffices = cache(async (locale: Locale) => {
   const { docs } = await payload.find({
     collection: "offices",
     locale,
-    select: { city: true, country: true, types: true, lat: true, lon: true },
+    select: { city: true, country: true, types: true, lat: true, lon: true, slug: true },
     pagination: false,
   });
   return docs;
@@ -261,7 +262,7 @@ export const getNewsList = cache(async (locale: Locale) => {
     depth: 1,
     sort: "-date",
     pagination: false,
-    select: { title: true, excerpt: true, image: true, date: true, slug: true },
+    select: { title: true, excerpt: true, image: true, date: true, slug: true, offices: true },
   });
   return docs;
 });
@@ -277,4 +278,32 @@ export const getNewsArticle = cache(async (slug: string, locale: Locale) => {
   if (locale === "en") return { article: docs[0], translated: false };
   const own = await payload.find({ collection: "news", where, locale, fallbackLocale: false, depth: 0, limit: 1, select: { title: true } });
   return { article: docs[0], translated: !!own.docs[0]?.title };
+});
+
+/** Texts of the location pages, with English defaults. */
+export const getLocationPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  return locationPageWithDefaults(await payload.findGlobal({ slug: "location-page", locale, depth: 0 }));
+});
+
+/** One office with its units, unit contacts and their portraits (for /locations/[city]). */
+export const getOffice = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({ collection: "offices", where: { slug: { equals: slug } }, locale, depth: 2, limit: 1 });
+  return docs[0] ?? null;
+});
+
+/** Whether each unit story of an office has its own text in this language (no fallback), by row id. */
+export const getOfficeStoryLocales = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "offices",
+    where: { slug: { equals: slug } },
+    locale,
+    fallbackLocale: false,
+    depth: 0,
+    limit: 1,
+    select: { units: true },
+  });
+  return new Set((docs[0]?.units ?? []).filter((u) => u.story).map((u) => u.id));
 });

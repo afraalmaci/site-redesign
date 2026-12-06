@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { N, land, toX, toY } from "@/components/about/map-grid";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import type { ContactPageText } from "@/lib/contact-page";
+import { fmt } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { useQueryParams } from "@/lib/use-query-param";
 
@@ -49,11 +51,14 @@ export function LocationFinder({
   countries,
   defaultCity,
   text,
+  cityHref,
 }: {
   cities: FinderCity[];
   countries: string[];
   defaultCity: string;
   text: ContactPageText;
+  /** Location page prefix, e.g. "/en/locations/"; the city slug is appended. */
+  cityHref: string;
 }) {
   const query = useQueryParams();
   const reduce = useReducedMotion();
@@ -206,9 +211,18 @@ export function LocationFinder({
             {cities.map((c) => (
               <div key={c.slug} hidden={c.slug !== active}>
                 <p className="font-mono text-[13px] uppercase tracking-wider text-[#5fd8ff] animate-in fade-in duration-500 motion-reduce:animate-none">{c.country}</p>
-                <h3 className="mt-1 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-tight animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
-                  {c.city}
-                </h3>
+                <div className="mt-1 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                  <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-tight animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
+                    {c.city}
+                  </h3>
+                  <Link
+                    href={`${cityHref}${c.slug}`}
+                    className="group mb-1.5 inline-flex items-center gap-1.5 text-[15px] text-[#5fd8ff] underline decoration-[#5fd8ff]/30 underline-offset-4 hover:decoration-[#5fd8ff]"
+                  >
+                    {fmt(text.cityPage, { city: c.city })}
+                    <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
                 <ul className="mt-4 divide-y divide-white/10">
                   {c.units.map((u, i) => (
                     <li

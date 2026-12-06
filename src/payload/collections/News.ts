@@ -46,6 +46,14 @@ export const News: CollectionConfig = {
     },
     slugField('Used in the URL, e.g. "dekimo-cambridge".'),
     {
+      name: "offices",
+      label: "Locations",
+      type: "relationship",
+      relationTo: "offices",
+      hasMany: true,
+      admin: { position: "sidebar", description: "Shown under \"News from …\" on these location pages." },
+    },
+    {
       name: "language",
       type: "select",
       required: true,

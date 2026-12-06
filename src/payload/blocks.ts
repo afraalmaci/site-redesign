@@ -28,6 +28,17 @@ export const HeroBuildBlock: Block = {
         { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
         { name: "body", type: "textarea", localized: true, validate: requiredInDefaultLocale },
         { name: "href", type: "text", required: true },
+        {
+          name: "details",
+          label: "Detail boxes",
+          type: "array",
+          maxRows: 2,
+          admin: { description: "Optional. Up to two short boxes shown next to the stage card on large screens." },
+          fields: [
+            { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "body", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+          ],
+        },
       ],
     },
     {

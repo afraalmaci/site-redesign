@@ -21,6 +21,7 @@ import { CasesPage } from "./payload/globals/CasesPage";
 import { AboutPage } from "./payload/globals/AboutPage";
 import { ContactPage } from "./payload/globals/ContactPage";
 import { NewsPage } from "./payload/globals/NewsPage";
+import { LocationPage } from "./payload/globals/LocationPage";
 import { Header } from "./payload/globals/Header";
 import { Footer } from "./payload/globals/Footer";
 import { Labels } from "./payload/globals/Labels";
@@ -39,7 +40,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Pages, Services, Cases, News, Jobs, Contacts, Applications, CvFiles, Media, Offices, Users],
-  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage],
+  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage, LocationPage],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

@@ -77,6 +77,18 @@ function StageCard({
     </>
   );
   return (
+    <>
+    {!!stage.details?.length && (
+      <div aria-hidden className="absolute right-8 top-1/2 hidden w-80 -translate-y-1/2 space-y-3 xl:right-10 lg:block">
+        {stage.details.map((d, k) => (
+          <DetailBox key={d.label} p={p} window={STAGE_WINDOWS[index]} order={k} glass={glass}>
+            <p className="font-mono text-[12px] tabular-nums text-[var(--signal)]">{String(k + 1).padStart(2, "0")}</p>
+            <h3 className="mt-1.5 font-display text-[1.375rem] font-medium leading-tight text-white">{d.label}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/75">{d.body}</p>
+          </DetailBox>
+        ))}
+      </div>
+    )}
     <motion.div
       style={style}
       aria-hidden={!active}
@@ -91,6 +103,43 @@ function StageCard({
         </LiquidGlass>
       ) : (
         content
+      )}
+    </motion.div>
+    </>
+  );
+}
+
+/**
+ * A detail box that scrolls in while you read its stage: the first box at about a
+ * quarter of the stage, the second at about half; both leave with the stage card.
+ */
+function DetailBox({
+  p,
+  window: [a, b],
+  order,
+  glass,
+  children,
+}: {
+  p: MotionValue<number>;
+  window: readonly [number, number];
+  order: number;
+  glass?: boolean;
+  children: React.ReactNode;
+}) {
+  const span = b - a;
+  const start = a + span * (0.2 + order * 0.22);
+  const end = start + span * 0.16;
+  const opacity = useTransform(p, [start, end, b - 0.02, b], [0, 1, 1, 0]);
+  const y = useTransform(p, [start, end, b - 0.02, b], [56, 0, 0, -10]);
+  const scale = useTransform(p, [start, end], [0.96, 1]);
+  return (
+    <motion.div style={{ opacity, y, scale }}>
+      {glass ? (
+        <LiquidGlass tone="dark" radius={24} bevelDepth={14} className="p-5">
+          {children}
+        </LiquidGlass>
+      ) : (
+        <div className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/15 backdrop-blur-md">{children}</div>
       )}
     </motion.div>
   );
@@ -261,6 +310,7 @@ export function HeroBuild({
           {stages.map((s) => (
             <li key={s.title}>
               {s.title}: {s.body}
+              {s.details?.map((d) => ` ${d.label}: ${d.body}`).join("")}
             </li>
           ))}
         </ul>

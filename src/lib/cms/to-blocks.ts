@@ -90,7 +90,12 @@ export function toBlocks(layout: Page["layout"], locale: Locale, { labels, mapCi
             primaryCta: toLink(b.primaryCta, locale)!,
             secondaryCta: toLink(b.secondaryCta, locale),
             scrollHint: t(b.scrollHint),
-            stages: (b.stages ?? []).map((s) => ({ title: t(s.title), body: t(s.body), href: localizeHref(s.href, locale) })),
+            stages: (b.stages ?? []).map((s) => ({
+              title: t(s.title),
+              body: t(s.body),
+              href: localizeHref(s.href, locale),
+              details: (s.details ?? []).map((d) => ({ label: t(d.label), body: t(d.body) })),
+            })),
             closing: { heading: t(b.closing.heading), body: t(b.closing.body), cta: toLink(b.closing.cta, locale)! },
             sceneDescription: t(b.sceneDescription),
             glass: b.glass ?? false,

@@ -89,6 +89,12 @@ export const Offices: CollectionConfig = {
           ],
         },
         { name: "contact", label: "Contact person", type: "relationship", relationTo: "contacts" },
+        {
+          name: "story",
+          type: "richText",
+          localized: true,
+          admin: { description: "About this unit, shown on the location page (/locations/[city])." },
+        },
         { name: "source", type: "text", admin: { description: "Page on dekimo.com this came from." } },
       ],
     },

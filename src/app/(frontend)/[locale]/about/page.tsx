@@ -204,7 +204,13 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                   <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[17px] text-white/80">
                     {u.offices.map((o) => (
                       <li key={o.id}>
-                        {o.city} <span className="text-[13px] text-white/45">{o.country}</span>
+                        <Link
+                          href={localizeHref(`/locations/${o.slug}`, locale)}
+                          className="underline decoration-white/0 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60"
+                        >
+                          {o.city}
+                        </Link>{" "}
+                        <span className="text-[13px] text-white/45">{o.country}</span>
                       </li>
                     ))}
                   </ul>
