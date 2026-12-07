@@ -14,6 +14,12 @@ const help: Partial<Record<keyof typeof defaultLabels, string>> = {
   moreAbout: "Link under each service. {title} = service name, {title_lower} = service name in lowercase.",
   stepCounter: "Counter in the hero animation, e.g. \"2 of 4\". {n} = step, {total} = number of steps.",
   viewCase: "Button that appears over a case photo on hover.",
+  notFoundTitle: "Browser tab title of the 404 page.",
+  backHome: "Main button on the 404 and error pages.",
+  orGoTo: "Above the menu links on the 404 page.",
+  errorTitle: "Browser tab title of the error page.",
+  errorBody: "{email} = the footer email.",
+  tryAgain: "Button on the error page; loads the page again.",
 };
 
 const label = (name: keyof typeof defaultLabels): Field => ({
@@ -41,6 +47,24 @@ export const Labels: GlobalConfig = {
       type: "collapsible",
       label: "Blocks",
       fields: [label("moreAbout"), label("stepCounter"), label("viewCase")],
+    },
+    {
+      type: "collapsible",
+      label: "Error pages",
+      admin: { description: "\"Page not found\" (404) and \"Something went wrong\" pages." },
+      fields: [
+        label("notFoundTitle"),
+        label("notFoundEyebrow"),
+        label("notFoundHeading"),
+        label("notFoundBody"),
+        label("orGoTo"),
+        label("errorTitle"),
+        label("errorEyebrow"),
+        label("errorHeading"),
+        label("errorBody"),
+        label("tryAgain"),
+        label("backHome"),
+      ],
     },
   ],
 };

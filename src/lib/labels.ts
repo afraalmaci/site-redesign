@@ -16,6 +16,19 @@ export const defaultLabels = {
   /** {n} = current step, {total} = number of steps. */
   stepCounter: "{n} of {total}",
   viewCase: "View case",
+  /* Error pages */
+  notFoundTitle: "Page not found",
+  notFoundEyebrow: "Error 404",
+  notFoundHeading: "We can't find this page.",
+  notFoundBody: "The page may have moved, or the address may be mistyped.",
+  backHome: "Back to the homepage",
+  orGoTo: "Or go straight to",
+  errorTitle: "Something went wrong",
+  errorEyebrow: "Error",
+  errorHeading: "Something went wrong on our side.",
+  /** {email} = the footer email. */
+  errorBody: "Please try again in a moment. If it keeps happening, email us at {email}.",
+  tryAgain: "Try again",
 } as const;
 
 export type UiLabels = { -readonly [K in keyof typeof defaultLabels]: string };

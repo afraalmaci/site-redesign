@@ -1551,6 +1551,35 @@ export interface Label {
    * Button that appears over a case photo on hover.
    */
   viewCase?: string | null;
+  /**
+   * Browser tab title of the 404 page.
+   */
+  notFoundTitle?: string | null;
+  notFoundEyebrow?: string | null;
+  notFoundHeading?: string | null;
+  notFoundBody?: string | null;
+  /**
+   * Above the menu links on the 404 page.
+   */
+  orGoTo?: string | null;
+  /**
+   * Browser tab title of the error page.
+   */
+  errorTitle?: string | null;
+  errorEyebrow?: string | null;
+  errorHeading?: string | null;
+  /**
+   * {email} = the footer email.
+   */
+  errorBody?: string | null;
+  /**
+   * Button on the error page; loads the page again.
+   */
+  tryAgain?: string | null;
+  /**
+   * Main button on the 404 and error pages.
+   */
+  backHome?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2197,6 +2226,17 @@ export interface LabelsSelect<T extends boolean = true> {
   moreAbout?: T;
   stepCounter?: T;
   viewCase?: T;
+  notFoundTitle?: T;
+  notFoundEyebrow?: T;
+  notFoundHeading?: T;
+  notFoundBody?: T;
+  orGoTo?: T;
+  errorTitle?: T;
+  errorEyebrow?: T;
+  errorHeading?: T;
+  errorBody?: T;
+  tryAgain?: T;
+  backHome?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
