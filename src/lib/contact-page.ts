@@ -3,9 +3,9 @@
  * these English defaults fill anything left empty.
  */
 export const contactPageDefaults = {
-  metaTitle: "Contact",
+  metaTitle: "{name}",
   metaDescription: "Get in touch with Dekimo: the right contact person per service, and all 25 Dekimo locations with address and phone.",
-  eyebrow: "Contact",
+  eyebrow: "{name}",
   heading: "Let's talk.",
   intro: "Tell us what you are working on. Pick a topic below to find the right person, or write to us and we'll pass it on.",
   generalLabel: "General enquiries",
@@ -52,9 +52,9 @@ export function contactPageWithDefaults(doc: Partial<Record<keyof ContactPageTex
 
 export const contactPageTranslations: Record<"fr" | "de" | "nl", Omit<ContactPageText, "generalEmail">> = {
   fr: {
-    metaTitle: "Contact",
+    metaTitle: "{name}",
     metaDescription: "Contactez Dekimo : la bonne personne pour chaque service, et nos 25 sites avec adresse et téléphone.",
-    eyebrow: "Contact",
+    eyebrow: "{name}",
     heading: "Parlons-en.",
     intro: "Dites-nous sur quoi vous travaillez. Choisissez un sujet ci-dessous pour trouver la bonne personne, ou écrivez-nous et nous transmettrons.",
     generalLabel: "Demandes générales",
@@ -84,9 +84,9 @@ export const contactPageTranslations: Record<"fr" | "de" | "nl", Omit<ContactPag
     email: "E-mail",
   },
   de: {
-    metaTitle: "Kontakt",
+    metaTitle: "{name}",
     metaDescription: "Kontaktieren Sie Dekimo: der richtige Ansprechpartner für jede Leistung und alle 25 Standorte mit Adresse und Telefon.",
-    eyebrow: "Kontakt",
+    eyebrow: "{name}",
     heading: "Sprechen wir.",
     intro: "Erzählen Sie uns, woran Sie arbeiten. Wählen Sie unten ein Thema, um den richtigen Ansprechpartner zu finden, oder schreiben Sie uns, und wir leiten es weiter.",
     generalLabel: "Allgemeine Anfragen",
@@ -116,9 +116,9 @@ export const contactPageTranslations: Record<"fr" | "de" | "nl", Omit<ContactPag
     email: "E-Mail",
   },
   nl: {
-    metaTitle: "Contact",
+    metaTitle: "{name}",
     metaDescription: "Neem contact op met Dekimo: de juiste contactpersoon per dienst, en alle 25 locaties met adres en telefoon.",
-    eyebrow: "Contact",
+    eyebrow: "{name}",
     heading: "Laten we praten.",
     intro: "Vertel ons waaraan u werkt. Kies hieronder een onderwerp om de juiste persoon te vinden, of schrijf ons en wij geven het door.",
     generalLabel: "Algemene vragen",

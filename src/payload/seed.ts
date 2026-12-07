@@ -43,6 +43,8 @@ import contactsData from "./seed-data/contacts.json" with { type: "json" };
 import { serviceContent } from "./seed-data/services-content";
 import { serviceDetails } from "./seed-data/service-details";
 import referencesData from "./seed-data/references.json";
+import { locales } from "@/i18n";
+import { SECTION_KEYS, sectionNameDefaults, sectionUrlDefaults } from "@/lib/sections";
 import { caseContent } from "./seed-data/cases-content";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
@@ -255,7 +257,7 @@ async function seed() {
   const cta = mainNav.find((n) => n.href === "/contact")!;
   await payload.updateGlobal({
     slug: "header",
-    data: { nav: mainNav.filter((n) => n !== cta), cta },
+    data: { nav: mainNav.filter((n) => n.href !== cta.href), cta },
     context: ctx,
   });
   await payload.updateGlobal({
@@ -274,6 +276,7 @@ async function seed() {
     },
     context: ctx,
   });
+  await seedSections(payload);
   log("header & footer");
 
   // 7. Interface texts (English; other languages fall back until translated).
@@ -538,6 +541,17 @@ process.exit(0);
 /** The dekimo.com sub-page text for a service's capability, by position. */
 function detailAt(slug: string, index: number) {
   return serviceDetails[slug]?.find((d) => d.index === index);
+}
+
+/** Site → Sections: the default name and address of each section in every language. */
+async function seedSections(payload: Payload) {
+  payload.logger.info("[seed] sections");
+  for (const locale of locales) {
+    const data = Object.fromEntries(
+      SECTION_KEYS.map((k) => [k, { name: sectionNameDefaults[k][locale], url: sectionUrlDefaults[k][locale] }]),
+    );
+    await payload.updateGlobal({ slug: "sections", locale, context: { ...ctx, skipSectionSync: true, resetOldUrls: true }, data });
+  }
 }
 
 async function seedServiceDetails(payload: Payload) {

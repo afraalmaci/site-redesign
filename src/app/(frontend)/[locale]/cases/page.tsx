@@ -4,8 +4,9 @@ import { CaseBoard, type BoardCase } from "@/components/cases/case-board";
 import { getCases, getCasesPage, getServices } from "@/lib/cms/queries";
 import { toCase } from "@/lib/cms/to-blocks";
 import { isLocale, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/cases`;
+const path = (l: Locale) => sectionHref(`/${l}/cases`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/cases">): Promise<Metadata> {
   const { locale } = await params;

@@ -23,8 +23,9 @@ import { cn } from "@/lib/utils";
 import { anchor } from "@/lib/anchor";
 import type { Contact } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale, slug: string) => `/${l}/locations/${slug}`;
+const path = (l: Locale, slug: string) => sectionHref(`/${l}/locations/${slug}`);
 const unitOrder = { development: 0, partner: 1, consultancy: 2, lab: 3 } as const;
 const dot = { development: "bg-[#00a3cc]", consultancy: "bg-[#0b1620]", lab: "bg-[#7a8a96]", partner: "bg-[#c9a227]" } as const;
 const tel = (p: string) => `tel:${p.replace(/\(0\)/g, "").replace(/[^\d+]/g, "")}`;

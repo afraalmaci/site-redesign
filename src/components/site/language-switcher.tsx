@@ -8,9 +8,11 @@ import { Check, ChevronDown } from "lucide-react";
 import { LiquidGlass, type GlassTone } from "@/components/glass/liquid-glass";
 import { isLocale, localeLabels, locales, type Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { switchSectionPath, type AllSectionUrls } from "@/lib/sections";
 
-/** Same page in another language: swap the first path segment. */
-export function switchLocalePath(pathname: string, to: Locale) {
+/** Same page in another language: swap the language, and the section's address (Site → Sections). */
+export function switchLocalePath(pathname: string, to: Locale, sectionUrls?: AllSectionUrls) {
+  if (sectionUrls) return switchSectionPath(pathname, to, sectionUrls);
   const parts = pathname.split("/");
   if (isLocale(parts[1] ?? "")) parts[1] = to;
   else parts.splice(1, 0, to);
@@ -21,7 +23,17 @@ export function switchLocalePath(pathname: string, to: Locale) {
  * Compact glass dropdown for the desktop header. The list is portalled to <body>:
  * nested inside the header's glass it could only refract the header itself.
  */
-export function LanguageMenu({ locale, tone, label }: { locale: Locale; tone: GlassTone; label: string }) {
+export function LanguageMenu({
+  locale,
+  tone,
+  label,
+  sectionUrls,
+}: {
+  locale: Locale;
+  tone: GlassTone;
+  label: string;
+  sectionUrls?: AllSectionUrls;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -92,7 +104,7 @@ export function LanguageMenu({ locale, tone, label }: { locale: Locale; tone: Gl
                 {locales.map((l) => (
                   <li key={l}>
                     <Link
-                      href={switchLocalePath(pathname, l)}
+                      href={switchLocalePath(pathname, l, sectionUrls)}
                       hrefLang={l}
                       lang={l}
                       aria-current={l === locale ? "true" : undefined}
@@ -117,14 +129,24 @@ export function LanguageMenu({ locale, tone, label }: { locale: Locale; tone: Gl
 }
 
 /** Row of language pills for the mobile menu. */
-export function LanguageRow({ locale, label, onPick }: { locale: Locale; label: string; onPick?: () => void }) {
+export function LanguageRow({
+  locale,
+  label,
+  onPick,
+  sectionUrls,
+}: {
+  locale: Locale;
+  label: string;
+  onPick?: () => void;
+  sectionUrls?: AllSectionUrls;
+}) {
   const pathname = usePathname();
   return (
     <nav aria-label={label} className="flex gap-2 pt-4">
       {locales.map((l) => (
         <Link
           key={l}
-          href={switchLocalePath(pathname, l)}
+          href={switchLocalePath(pathname, l, sectionUrls)}
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}

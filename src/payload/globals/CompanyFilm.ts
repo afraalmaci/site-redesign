@@ -14,7 +14,7 @@ export const CompanyFilm: GlobalConfig = {
   slug: "company-film",
   label: "Company film",
   admin: {
-    group: "Content",
+    group: "Company",
     description: "The film shown on the homepage, on the About page and behind the header's Film button. Leave the video empty to hide it everywhere.",
   },
   access: { read: anyone, update: isLoggedIn },

@@ -1,7 +1,7 @@
 import type { Field, GlobalConfig } from "payload";
 import { anyone, isLoggedIn } from "../access";
 import { aboutDefaults, type AboutText } from "../../lib/about-page";
-import { requiredInDefaultLocale } from "../fields";
+import { hrefField, requiredInDefaultLocale } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 const text = (name: keyof AboutText, opts: { long?: boolean; description?: string } = {}): Field => {
@@ -20,7 +20,7 @@ const list = (name: string, fields: Field[], description?: string): Field => ({
 export const AboutPage: GlobalConfig = {
   slug: "about-page",
   label: "About page",
-  admin: { group: "Content" },
+  admin: { group: "Company" },
   access: { read: anyone, update: isLoggedIn },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
@@ -52,7 +52,7 @@ export const AboutPage: GlobalConfig = {
             list("group", [
               { type: "row", fields: [t("name"), t("role")] },
               { name: "body", type: "textarea", localized: true },
-              { name: "href", type: "text", admin: { description: "Link, e.g. /services/consultancy" } },
+              hrefField({ description: "Link, e.g. /services/consultancy" }),
             ]),
             text("valuesHeading"),
             text("valuesLink", { description: "Link to the careers page under the values." }),
@@ -74,7 +74,7 @@ export const AboutPage: GlobalConfig = {
             {
               type: "collapsible",
               label: "References page",
-              admin: { description: "The logos themselves are in Content → References." },
+              admin: { description: "The logos themselves are in Company → References." },
               fields: [
                 text("referencesPageHeading"),
                 text("referencesPageIntro", { long: true }),

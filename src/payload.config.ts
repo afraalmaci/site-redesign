@@ -18,6 +18,7 @@ import { CvFiles } from "./payload/collections/CvFiles";
 import { Contacts } from "./payload/collections/Contacts";
 import { Careers } from "./payload/globals/Careers";
 import { ServicesPage } from "./payload/globals/ServicesPage";
+import { Sections } from "./payload/globals/Sections";
 import { CasesPage } from "./payload/globals/CasesPage";
 import { AboutPage } from "./payload/globals/AboutPage";
 import { ContactPage } from "./payload/globals/ContactPage";
@@ -43,8 +44,9 @@ export default buildConfig({
     meta: { titleSuffix: " — Dekimo CMS" },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Pages, Services, Cases, News, Jobs, Contacts, Applications, CvFiles, Media, References, Offices, Users],
-  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage, LocationPage, QualityPage, PrivacyPage, CompanyFilm],
+  // Order = order in the admin sidebar (groups: Pages, Services, Cases, News, Careers, Company, Media, Site, Settings).
+  collections: [Pages, Services, Cases, News, Jobs, Applications, CvFiles, References, Offices, Contacts, Media, Users],
+  globals: [PrivacyPage, ServicesPage, CasesPage, NewsPage, Careers, AboutPage, LocationPage, QualityPage, CompanyFilm, ContactPage, Sections, Header, Footer, Labels],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

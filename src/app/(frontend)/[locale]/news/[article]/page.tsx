@@ -12,13 +12,14 @@ import { formatNewsDate, toNewsCard } from "@/lib/news";
 import { fmt } from "@/lib/labels";
 import type { Media as MediaDoc } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
   return (await getNewsList(params.locale)).map((n) => ({ article: n.slug }));
 }
 
-const path = (l: Locale, slug: string) => `/${l}/news/${slug}`;
+const path = (l: Locale, slug: string) => sectionHref(`/${l}/news/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/news/[article]">): Promise<Metadata> {
   const { locale, article: slug } = await params;

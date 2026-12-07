@@ -15,9 +15,48 @@ import { privacyPageWithDefaults } from "@/lib/privacy-page";
 import { companyFilmWithDefaults } from "@/lib/company-film";
 import type { Film } from "@/components/film/film-player";
 import { mediaSrc, toMedia } from "@/lib/cms/to-blocks";
+import { SECTION_KEYS, loadSectionUrls, sectionNameDefaults, type SectionKey } from "@/lib/sections";
+
+/** Section addresses (Site → Sections), read once per request. See src/lib/sections.ts. */
+const loadSections = cache(async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  await loadSectionUrls(payload as never, undefined, 0);
+});
 
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
-export const getPayloadClient = () => getPayload({ config });
+export const getPayloadClient = async () => {
+  const payload = await getPayload({ config });
+  await loadSections(payload);
+  return payload;
+};
+
+/** Section names in one language (Site → Sections), defaults filling the gaps. */
+export const getSectionNames = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const doc = (await payload.findGlobal({ slug: "sections", locale, depth: 0 })) as unknown as Record<string, { name?: string | null } | undefined>;
+  return Object.fromEntries(
+    SECTION_KEYS.map((k) => [k, doc[k]?.name?.trim() || sectionNameDefaults[k][locale]]),
+  ) as Record<SectionKey, string>;
+});
+
+/**
+ * Fills section names into a page's texts: {name} / {name_lower} for its own
+ * section (`own`), {news} / {news_lower} etc. for any section.
+ */
+async function withSectionNames<T extends object>(text: T, locale: Locale, own?: SectionKey): Promise<T> {
+  const names = await getSectionNames(locale);
+  const vars: Record<string, string> = {};
+  for (const k of SECTION_KEYS) {
+    vars[k] = names[k];
+    vars[`${k}_lower`] = names[k].toLowerCase();
+  }
+  if (own) {
+    vars.name = names[own];
+    vars.name_lower = names[own].toLowerCase();
+  }
+  const out = { ...text } as Record<string, unknown>;
+  for (const [key, value] of Object.entries(out)) if (typeof value === "string") out[key] = fmt(value, vars);
+  return out as T;
+}
 
 /** Published page by slug, in the given language (missing translations fall back to English). */
 export const getPage = cache(async (slug: string, locale: Locale) => {
@@ -156,7 +195,7 @@ export const getOfficeOptions = cache(async (locale: Locale) => {
 /** Texts around the service pages, with English defaults. */
 export const getServicesPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return servicesPageWithDefaults(await payload.findGlobal({ slug: "services-page", locale, depth: 0 }));
+  return withSectionNames(servicesPageWithDefaults(await payload.findGlobal({ slug: "services-page", locale, depth: 0 })), locale, "services");
 });
 
 /** All services in display order (card fields + image). */
@@ -190,7 +229,7 @@ export const getCasesForService = cache(async (serviceId: number, locale: Locale
 /** Texts around the case pages, with English defaults. */
 export const getCasesPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return casesPageWithDefaults(await payload.findGlobal({ slug: "cases-page", locale, depth: 0 }));
+  return withSectionNames(casesPageWithDefaults(await payload.findGlobal({ slug: "cases-page", locale, depth: 0 })), locale, "cases");
 });
 
 /** Published cases in display order, with services, photo and logo. */
@@ -223,7 +262,7 @@ export const getCase = cache(async (slug: string, locale: Locale) => {
 /** /about content, with English defaults. */
 export const getAbout = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return aboutWithDefaults((await payload.findGlobal({ slug: "about-page", locale, depth: 0 })) as unknown as Record<string, unknown>);
+  return withSectionNames(aboutWithDefaults((await payload.findGlobal({ slug: "about-page", locale, depth: 0 })) as unknown as Record<string, unknown>), locale, "about");
 });
 
 /** Offices for the locations section: city, country, units and coordinates. */
@@ -241,7 +280,7 @@ export const getOffices = cache(async (locale: Locale) => {
 /** Texts of /contact, with English defaults. */
 export const getContactPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return contactPageWithDefaults(await payload.findGlobal({ slug: "contact-page", locale, depth: 0 }));
+  return withSectionNames(contactPageWithDefaults(await payload.findGlobal({ slug: "contact-page", locale, depth: 0 })), locale, "contact");
 });
 
 /** Offices with their units and unit contact persons (for /contact). */
@@ -254,7 +293,7 @@ export const getOfficeUnits = cache(async (locale: Locale) => {
 /** Texts of /news and the article pages, with English defaults. */
 export const getNewsPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return newsPageWithDefaults(await payload.findGlobal({ slug: "news-page", locale, depth: 0 }));
+  return withSectionNames(newsPageWithDefaults(await payload.findGlobal({ slug: "news-page", locale, depth: 0 })), locale, "news");
 });
 
 /** Published articles, newest first, without their bodies (for lists). */
@@ -288,7 +327,7 @@ export const getNewsArticle = cache(async (slug: string, locale: Locale) => {
 /** Texts of the location pages, with English defaults. */
 export const getLocationPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return locationPageWithDefaults(await payload.findGlobal({ slug: "location-page", locale, depth: 0 }));
+  return withSectionNames(locationPageWithDefaults(await payload.findGlobal({ slug: "location-page", locale, depth: 0 })), locale, "locations");
 });
 
 /** One office with its units, unit contacts and their portraits (for /locations/[city]). */
@@ -317,7 +356,7 @@ export const getOfficeStoryLocales = cache(async (slug: string, locale: Locale) 
 export const getQualityPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
   const doc = await payload.findGlobal({ slug: "quality-page", locale, depth: 1 });
-  return { text: qualityPageWithDefaults(doc), certificates: doc.certificates ?? [] };
+  return { text: await withSectionNames(qualityPageWithDefaults(doc), locale, "quality"), certificates: doc.certificates ?? [] };
 });
 
 /** /privacy: texts (with English defaults), the sections and the "last updated" date. */
@@ -325,7 +364,7 @@ export const getPrivacyPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
   const doc = await payload.findGlobal({ slug: "privacy-page", locale, depth: 0 });
   return {
-    text: privacyPageWithDefaults(doc),
+    text: await withSectionNames(privacyPageWithDefaults(doc), locale, "privacy"),
     sections: (doc.sections ?? []).map((s) => ({ id: s.id ?? s.heading, heading: s.heading, body: s.body })),
     updated: doc.updated ?? null,
   };

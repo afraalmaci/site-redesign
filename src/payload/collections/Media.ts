@@ -8,7 +8,7 @@ import { anyone, isLoggedIn } from "../access";
  */
 export const Media: CollectionConfig = {
   slug: "media",
-  admin: { group: "Content" },
+  admin: { group: "Media" },
   access: {
     read: anyone,
     create: isLoggedIn,

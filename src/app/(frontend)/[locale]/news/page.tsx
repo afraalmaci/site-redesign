@@ -7,8 +7,9 @@ import { NewsVisual } from "@/components/news/news-visual";
 import { getNewsList, getNewsPage } from "@/lib/cms/queries";
 import { newsGroups, toNewsCard } from "@/lib/news";
 import { isLocale, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/news`;
+const path = (l: Locale) => sectionHref(`/${l}/news`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/news">): Promise<Metadata> {
   const { locale } = await params;

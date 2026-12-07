@@ -11,10 +11,16 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
-      // Every old dekimo.com address → its new page, in one 301 (built by scripts/redirects/build.py).
-      ...oldDekimoUrls.map((r) => ({ source: `${r.source}{/}?`, destination: r.destination, statusCode: 301 as const })),
+      // Old dekimo.com addresses without a language prefix → their new page, in one 301
+      // (built by scripts/redirects/build.py). Those with a prefix (/fr/…) are handled in
+      // src/proxy.ts, which knows the sections' current addresses (Site → Sections). If a section
+      // has been renamed, these lead to its original address and the proxy forwards them.
+      ...oldDekimoUrls
+        .filter((r) => !/^\/(en|fr|de|nl)\//.test(r.source))
+        .map((r) => ({ source: `${r.source}{/}?`, destination: r.destination, statusCode: 301 as const })),
       // Any other address with a trailing slash → the same without it (Next's default behaviour).
-      { source: "/:path+/", destination: "/:path+", permanent: true },
+      // Language-prefixed pages are done in src/proxy.ts, in the same hop as a section redirect.
+      { source: "/:path((?!(?:en|fr|de|nl)/.).+)/", destination: "/:path", permanent: true },
     ];
   },
 };

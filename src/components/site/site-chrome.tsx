@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { SiteContextProvider } from "@/components/site/site-context";
 import { getCompanyFilm, getFooter, getHeader, getLabels, getOfficeCities } from "@/lib/cms/queries";
 import { localizeHref, type Locale } from "@/i18n";
+import { getSectionUrls } from "@/lib/sections";
 
 type Linkish = { label?: string | null; href?: string | null } | null | undefined;
 const link = (l: Linkish, locale: Locale) =>
@@ -30,7 +31,7 @@ export async function SiteChrome({ locale, children }: { locale: Locale; childre
       <a href="#main" className="skip-link">
         {labels.skipToContent}
       </a>
-      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} labels={labels} film={film} />
+      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} labels={labels} film={film} sectionUrls={getSectionUrls()} />
       <SiteContextProvider value={{ locale, labels, nav, email: footer.email }}>{children}</SiteContextProvider>
       <SiteFooter
         tagline={footer.tagline ?? ""}

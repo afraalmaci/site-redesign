@@ -72,12 +72,12 @@ export interface Config {
     cases: Case;
     news: News;
     jobs: Job;
-    contacts: Contact;
     applications: Application;
     'cv-files': CvFile;
-    media: Media;
     references: Reference;
     offices: Office;
+    contacts: Contact;
+    media: Media;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -91,12 +91,12 @@ export interface Config {
     cases: CasesSelect<false> | CasesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
-    contacts: ContactsSelect<false> | ContactsSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
     'cv-files': CvFilesSelect<false> | CvFilesSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     references: ReferencesSelect<false> | ReferencesSelect<true>;
     offices: OfficesSelect<false> | OfficesSelect<true>;
+    contacts: ContactsSelect<false> | ContactsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -109,34 +109,36 @@ export interface Config {
   fallbackLocale:
     ('false' | 'none' | 'null') | false | null | ('en' | 'fr' | 'de' | 'nl') | ('en' | 'fr' | 'de' | 'nl')[];
   globals: {
+    'privacy-page': PrivacyPage;
+    'services-page': ServicesPage;
+    'cases-page': CasesPage;
+    'news-page': NewsPage;
+    careers: Career;
+    'about-page': AboutPage;
+    'location-page': LocationPage;
+    'quality-page': QualityPage;
+    'company-film': CompanyFilm;
+    'contact-page': ContactPage;
+    sections: Section;
     header: Header;
     footer: Footer;
     labels: Label;
-    'services-page': ServicesPage;
-    'cases-page': CasesPage;
-    careers: Career;
-    'about-page': AboutPage;
-    'contact-page': ContactPage;
-    'news-page': NewsPage;
-    'location-page': LocationPage;
-    'quality-page': QualityPage;
-    'privacy-page': PrivacyPage;
-    'company-film': CompanyFilm;
   };
   globalsSelect: {
+    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
+    'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
+    'cases-page': CasesPageSelect<false> | CasesPageSelect<true>;
+    'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
+    careers: CareersSelect<false> | CareersSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'location-page': LocationPageSelect<false> | LocationPageSelect<true>;
+    'quality-page': QualityPageSelect<false> | QualityPageSelect<true>;
+    'company-film': CompanyFilmSelect<false> | CompanyFilmSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    sections: SectionsSelect<false> | SectionsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     labels: LabelsSelect<false> | LabelsSelect<true>;
-    'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
-    'cases-page': CasesPageSelect<false> | CasesPageSelect<true>;
-    careers: CareersSelect<false> | CareersSelect<true>;
-    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
-    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
-    'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
-    'location-page': LocationPageSelect<false> | LocationPageSelect<true>;
-    'quality-page': QualityPageSelect<false> | QualityPageSelect<true>;
-    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
-    'company-film': CompanyFilmSelect<false> | CompanyFilmSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
   widgets: {
@@ -546,7 +548,7 @@ export interface Contact {
  */
 export interface CompanyFilmBlockFields {
   /**
-   * The film and its texts are edited under Content → Company film.
+   * The film and its texts are edited under Company → Company film.
    */
   tone?: ('light' | 'dark') | null;
   id?: string | null;
@@ -910,10 +912,6 @@ export interface PayloadLockedDocument {
         value: number | Job;
       } | null)
     | ({
-        relationTo: 'contacts';
-        value: number | Contact;
-      } | null)
-    | ({
         relationTo: 'applications';
         value: number | Application;
       } | null)
@@ -922,16 +920,20 @@ export interface PayloadLockedDocument {
         value: number | CvFile;
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
         relationTo: 'references';
         value: number | Reference;
       } | null)
     | ({
         relationTo: 'offices';
         value: number | Office;
+      } | null)
+    | ({
+        relationTo: 'contacts';
+        value: number | Contact;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
       } | null)
     | ({
         relationTo: 'users';
@@ -1252,21 +1254,6 @@ export interface JobsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contacts_select".
- */
-export interface ContactsSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  email?: T;
-  phone?: T;
-  linkedin?: T;
-  photo?: T;
-  offices?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "applications_select".
  */
 export interface ApplicationsSelect<T extends boolean = true> {
@@ -1302,6 +1289,67 @@ export interface CvFilesSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "references_select".
+ */
+export interface ReferencesSelect<T extends boolean = true> {
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "offices_select".
+ */
+export interface OfficesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  city?: T;
+  country?: T;
+  types?: T;
+  lat?: T;
+  lon?: T;
+  units?:
+    | T
+    | {
+        name?: T;
+        type?: T;
+        address?: T;
+        phone?: T;
+        email?: T;
+        contact?: T;
+        story?: T;
+        source?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts_select".
+ */
+export interface ContactsSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  email?: T;
+  phone?: T;
+  linkedin?: T;
+  photo?: T;
+  offices?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1355,52 +1403,6 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "references_select".
- */
-export interface ReferencesSelect<T extends boolean = true> {
-  name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "offices_select".
- */
-export interface OfficesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  city?: T;
-  country?: T;
-  types?: T;
-  lat?: T;
-  lon?: T;
-  units?:
-    | T
-    | {
-        name?: T;
-        type?: T;
-        address?: T;
-        phone?: T;
-        email?: T;
-        contact?: T;
-        story?: T;
-        source?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1469,186 +1471,54 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header".
- */
-export interface Header {
-  id: number;
-  nav?:
-    | {
-        label?: string | null;
-        /**
-         * e.g. "/services"
-         */
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  cta: {
-    label?: string | null;
-    /**
-     * Site path like "/contact" (language is added automatically) or a full URL.
-     */
-    href: string;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
- */
-export interface Footer {
-  id: number;
-  /**
-   * Large closing line at the top of the footer.
-   */
-  tagline?: string | null;
-  cta: {
-    label?: string | null;
-    /**
-     * Site path like "/contact" (language is added automatically) or a full URL.
-     */
-    href: string;
-  };
-  email: string;
-  /**
-   * Footer menu.
-   */
-  links?:
-    | {
-        label?: string | null;
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  social?:
-    | {
-        label: string;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  officesLabel?: string | null;
-  certifications?:
-    | {
-        /**
-         * e.g. "ISO 9001:2015"
-         */
-        label: string;
-        detail?: string | null;
-        /**
-         * Optional, e.g. "/quality".
-         */
-        href?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Small links next to the copyright line, e.g. the privacy statement.
-   */
-  legal?:
-    | {
-        label?: string | null;
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * {year} is replaced with the current year.
-   */
-  copyright?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Short texts in buttons and menus. Leave empty to use the English default.
+ * The /privacy page, linked in the footer and on the application form. Have changes checked by Dekimo's legal contact.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "labels".
+ * via the `definition` "privacy-page".
  */
-export interface Label {
+export interface PrivacyPage {
   id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
   /**
-   * First link for keyboard users; jumps past the menu.
+   * Change this date whenever the statement changes.
    */
-  skipToContent?: string | null;
+  updated?: string | null;
   /**
-   * Screen-reader name of the logo link.
+   * Blank line = new paragraph. Lines starting with "- " become a bullet list. {months} = how long applications are kept, {email} = the footer email.
    */
-  home?: string | null;
+  sections?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedLabel?: string | null;
+  tocLabel?: string | null;
+  questionsHeading?: string | null;
+  questionsBody?: string | null;
   /**
-   * Screen-reader name of the main menu.
+   * Close button of the pop-up on the application form.
    */
-  mainMenu?: string | null;
-  /**
-   * Screen-reader name of the footer menu.
-   */
-  footerMenu?: string | null;
-  /**
-   * Screen-reader name of the mobile menu button.
-   */
-  openMenu?: string | null;
-  /**
-   * Screen-reader name of the mobile menu button when open.
-   */
-  closeMenu?: string | null;
-  /**
-   * Name of the language menu.
-   */
-  language?: string | null;
-  /**
-   * Link under each service. {title} = service name, {title_lower} = service name in lowercase.
-   */
-  moreAbout?: string | null;
-  /**
-   * Counter in the hero animation, e.g. "2 of 4". {n} = step, {total} = number of steps.
-   */
-  stepCounter?: string | null;
-  /**
-   * Button that appears over a case photo on hover.
-   */
-  viewCase?: string | null;
-  /**
-   * Browser tab title of the 404 page.
-   */
-  notFoundTitle?: string | null;
-  notFoundEyebrow?: string | null;
-  notFoundHeading?: string | null;
-  notFoundBody?: string | null;
-  /**
-   * Above the menu links on the 404 page.
-   */
-  orGoTo?: string | null;
-  /**
-   * Browser tab title of the error page.
-   */
-  errorTitle?: string | null;
-  errorEyebrow?: string | null;
-  errorHeading?: string | null;
-  /**
-   * {email} = the footer email.
-   */
-  errorBody?: string | null;
-  /**
-   * Button on the error page; loads the page again.
-   */
-  tryAgain?: string | null;
-  /**
-   * Main button on the 404 and error pages.
-   */
-  backHome?: string | null;
+  close?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Texts around the services. The services themselves are under Content → Services.
+ * Texts around the service pages. The services themselves are under Services → Services. The section's name and URL are set in Site → Sections.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services-page".
  */
 export interface ServicesPage {
   id: number;
+  /**
+   * {name} = the section's name (Site → Sections), {name_lower} = in lowercase.
+   */
   heading?: string | null;
   intro?: string | null;
   /**
@@ -1670,19 +1540,28 @@ export interface ServicesPage {
   contactsIntro?: string | null;
   phone?: string | null;
   email?: string | null;
+  /**
+   * {name} = the section's name (Site → Sections), {name_lower} = in lowercase.
+   */
   otherServices?: string | null;
+  /**
+   * {name} = the section's name (Site → Sections), {name_lower} = in lowercase.
+   */
   allServices?: string | null;
   /**
    * Consultancy page only: link to the vision on the About page.
    */
   visionLink?: string | null;
+  /**
+   * Browser tab title. {name} = the section's name (Site → Sections).
+   */
   metaTitle?: string | null;
   metaDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Texts around the cases. The cases themselves are under Content → Cases.
+ * Texts around the cases. The cases themselves are under Cases → Cases.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cases-page".
@@ -1701,11 +1580,51 @@ export interface CasesPage {
   allCases?: string | null;
   client?: string | null;
   sector?: string | null;
+  /**
+   * Label before a case's services. {services} = that section's name (Site → Sections).
+   */
   services?: string | null;
   nextCase?: string | null;
   ctaHeading?: string | null;
   ctaBody?: string | null;
   ctaLabel?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Texts around the news. Articles are edited under News → News.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-page".
+ */
+export interface NewsPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  latest?: string | null;
+  filterAll?: string | null;
+  filterOlder?: string | null;
+  /**
+   * {count} = number of articles.
+   */
+  count?: string | null;
+  readMore?: string | null;
+  back?: string | null;
+  moreHeading?: string | null;
+  previous?: string | null;
+  next?: string | null;
+  shareHeading?: string | null;
+  shareLinkedIn?: string | null;
+  shareEmail?: string | null;
+  copyLink?: string | null;
+  linkCopied?: string | null;
+  /**
+   * Shown on articles without their own text in this language. {language} = the language it is written in.
+   */
+  onlyIn?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
   updatedAt?: string | null;
@@ -1952,94 +1871,6 @@ export interface AboutPage {
   createdAt?: string | null;
 }
 /**
- * Contact persons per topic are edited on each service (Contacts tab). Addresses are edited under Offices → Units.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact-page".
- */
-export interface ContactPage {
-  id: number;
-  eyebrow?: string | null;
-  heading?: string | null;
-  intro?: string | null;
-  generalLabel?: string | null;
-  copy?: string | null;
-  copied?: string | null;
-  generalEmail?: string | null;
-  routerHeading?: string | null;
-  /**
-   * {title} = service.
-   */
-  routerIntro?: string | null;
-  serviceLink?: string | null;
-  /**
-   * {count} = number of contacts.
-   */
-  showAll?: string | null;
-  showLess?: string | null;
-  jobsTab?: string | null;
-  jobsHeading?: string | null;
-  jobsBody?: string | null;
-  jobsCta?: string | null;
-  locationsHeading?: string | null;
-  locationsIntro?: string | null;
-  locationsHint?: string | null;
-  filterAll?: string | null;
-  unitDevelopment?: string | null;
-  unitConsultancy?: string | null;
-  unitLab?: string | null;
-  unitPartner?: string | null;
-  directions?: string | null;
-  /**
-   * {city}
-   */
-  cityPage?: string | null;
-  addressSoon?: string | null;
-  phone?: string | null;
-  email?: string | null;
-  metaTitle?: string | null;
-  metaDescription?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Texts around the news. Articles are edited under Content → News.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "news-page".
- */
-export interface NewsPage {
-  id: number;
-  eyebrow?: string | null;
-  heading?: string | null;
-  intro?: string | null;
-  latest?: string | null;
-  filterAll?: string | null;
-  filterOlder?: string | null;
-  /**
-   * {count} = number of articles.
-   */
-  count?: string | null;
-  readMore?: string | null;
-  back?: string | null;
-  moreHeading?: string | null;
-  previous?: string | null;
-  next?: string | null;
-  shareHeading?: string | null;
-  shareLinkedIn?: string | null;
-  shareEmail?: string | null;
-  copyLink?: string | null;
-  linkCopied?: string | null;
-  /**
-   * Shown on articles without their own text in this language. {language} = the language it is written in.
-   */
-  onlyIn?: string | null;
-  metaTitle?: string | null;
-  metaDescription?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * Texts shared by all location pages. Each location's units and stories are edited under Offices.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2157,44 +1988,6 @@ export interface QualityPage {
   createdAt?: string | null;
 }
 /**
- * The /privacy page, linked in the footer and on the application form. Have changes checked by Dekimo's legal contact.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "privacy-page".
- */
-export interface PrivacyPage {
-  id: number;
-  eyebrow?: string | null;
-  heading?: string | null;
-  intro?: string | null;
-  /**
-   * Change this date whenever the statement changes.
-   */
-  updated?: string | null;
-  /**
-   * Blank line = new paragraph. Lines starting with "- " become a bullet list. {months} = how long applications are kept, {email} = the footer email.
-   */
-  sections?:
-    | {
-        heading: string;
-        body: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedLabel?: string | null;
-  tocLabel?: string | null;
-  questionsHeading?: string | null;
-  questionsBody?: string | null;
-  /**
-   * Close button of the pop-up on the application form.
-   */
-  close?: string | null;
-  metaTitle?: string | null;
-  metaDescription?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * The film shown on the homepage, on the About page and behind the header's Film button. Leave the video empty to hide it everywhere.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2227,101 +2020,343 @@ export interface CompanyFilm {
   createdAt?: string | null;
 }
 /**
+ * Contact persons per topic are edited on each service (Contacts tab). Addresses are edited under Offices → Units.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header_select".
+ * via the `definition` "contact-page".
  */
-export interface HeaderSelect<T extends boolean = true> {
+export interface ContactPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  generalLabel?: string | null;
+  copy?: string | null;
+  copied?: string | null;
+  generalEmail?: string | null;
+  routerHeading?: string | null;
+  /**
+   * {title} = service.
+   */
+  routerIntro?: string | null;
+  serviceLink?: string | null;
+  /**
+   * {count} = number of contacts.
+   */
+  showAll?: string | null;
+  showLess?: string | null;
+  jobsTab?: string | null;
+  jobsHeading?: string | null;
+  jobsBody?: string | null;
+  jobsCta?: string | null;
+  locationsHeading?: string | null;
+  locationsIntro?: string | null;
+  locationsHint?: string | null;
+  filterAll?: string | null;
+  unitDevelopment?: string | null;
+  unitConsultancy?: string | null;
+  unitLab?: string | null;
+  unitPartner?: string | null;
+  directions?: string | null;
+  /**
+   * {city}
+   */
+  cityPage?: string | null;
+  addressSoon?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * To rename a section, e.g. News → Blog or About → About us: change its name and URL, then save. Both are per language (switch the language at the top), e.g. News is at /fr/actualites in French. The menu, the footer, page titles, texts such as "All news" and every link follow; old addresses redirect to the new ones. In French, check texts that change with gender (Tous les / Toutes les) on the section's page settings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections".
+ */
+export interface Section {
+  id: number;
+  services?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  cases?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  news?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  careers?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  about?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  references?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  contact?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  privacy?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  quality?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  locations?: {
+    name?: string | null;
+    url?: string | null;
+    /**
+     * Addresses this section had before. They redirect to the current one.
+     */
+    oldUrls?: string[] | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  /**
+   * Addresses without the language, e.g. /cases. To rename a section (name and address), use Site → Sections.
+   */
   nav?:
-    | T
     | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
-  cta?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        label?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer_select".
+ * via the `definition` "footer".
  */
-export interface FooterSelect<T extends boolean = true> {
-  tagline?: T;
-  cta?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  email?: T;
+export interface Footer {
+  id: number;
+  /**
+   * Large closing line at the top of the footer.
+   */
+  tagline?: string | null;
+  cta: {
+    label?: string | null;
+    /**
+     * Site path like "/contact" (language is added automatically) or a full URL.
+     */
+    href: string;
+  };
+  email: string;
+  /**
+   * Footer menu.
+   */
   links?:
-    | T
     | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
+        label?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
   social?:
-    | T
     | {
-        label?: T;
-        url?: T;
-        id?: T;
-      };
-  officesLabel?: T;
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  officesLabel?: string | null;
   certifications?:
-    | T
     | {
-        label?: T;
-        detail?: T;
-        href?: T;
-        id?: T;
-      };
+        /**
+         * e.g. "ISO 9001:2015"
+         */
+        label: string;
+        detail?: string | null;
+        /**
+         * Optional, e.g. "/quality".
+         */
+        href?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Small links next to the copyright line, e.g. the privacy statement.
+   */
   legal?:
-    | T
     | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
-  copyright?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        label?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * {year} is replaced with the current year.
+   */
+  copyright?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Short texts in buttons and menus. Leave empty to use the English default.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labels".
+ */
+export interface Label {
+  id: number;
+  /**
+   * First link for keyboard users; jumps past the menu.
+   */
+  skipToContent?: string | null;
+  /**
+   * Screen-reader name of the logo link.
+   */
+  home?: string | null;
+  /**
+   * Screen-reader name of the main menu.
+   */
+  mainMenu?: string | null;
+  /**
+   * Screen-reader name of the footer menu.
+   */
+  footerMenu?: string | null;
+  /**
+   * Screen-reader name of the mobile menu button.
+   */
+  openMenu?: string | null;
+  /**
+   * Screen-reader name of the mobile menu button when open.
+   */
+  closeMenu?: string | null;
+  /**
+   * Name of the language menu.
+   */
+  language?: string | null;
+  /**
+   * Link under each service. {title} = service name, {title_lower} = service name in lowercase.
+   */
+  moreAbout?: string | null;
+  /**
+   * Counter in the hero animation, e.g. "2 of 4". {n} = step, {total} = number of steps.
+   */
+  stepCounter?: string | null;
+  /**
+   * Button that appears over a case photo on hover.
+   */
+  viewCase?: string | null;
+  /**
+   * Browser tab title of the 404 page.
+   */
+  notFoundTitle?: string | null;
+  notFoundEyebrow?: string | null;
+  notFoundHeading?: string | null;
+  notFoundBody?: string | null;
+  /**
+   * Above the menu links on the 404 page.
+   */
+  orGoTo?: string | null;
+  /**
+   * Browser tab title of the error page.
+   */
+  errorTitle?: string | null;
+  errorEyebrow?: string | null;
+  errorHeading?: string | null;
+  /**
+   * {email} = the footer email.
+   */
+  errorBody?: string | null;
+  /**
+   * Button on the error page; loads the page again.
+   */
+  tryAgain?: string | null;
+  /**
+   * Main button on the 404 and error pages.
+   */
+  backHome?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "labels_select".
+ * via the `definition` "privacy-page_select".
  */
-export interface LabelsSelect<T extends boolean = true> {
-  skipToContent?: T;
-  home?: T;
-  mainMenu?: T;
-  footerMenu?: T;
-  openMenu?: T;
-  closeMenu?: T;
-  language?: T;
-  moreAbout?: T;
-  stepCounter?: T;
-  viewCase?: T;
-  notFoundTitle?: T;
-  notFoundEyebrow?: T;
-  notFoundHeading?: T;
-  notFoundBody?: T;
-  orGoTo?: T;
-  errorTitle?: T;
-  errorEyebrow?: T;
-  errorHeading?: T;
-  errorBody?: T;
-  tryAgain?: T;
-  backHome?: T;
+export interface PrivacyPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  updated?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
+  updatedLabel?: T;
+  tocLabel?: T;
+  questionsHeading?: T;
+  questionsBody?: T;
+  close?: T;
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2371,6 +2406,35 @@ export interface CasesPageSelect<T extends boolean = true> {
   ctaHeading?: T;
   ctaBody?: T;
   ctaLabel?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-page_select".
+ */
+export interface NewsPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  latest?: T;
+  filterAll?: T;
+  filterOlder?: T;
+  count?: T;
+  readMore?: T;
+  back?: T;
+  moreHeading?: T;
+  previous?: T;
+  next?: T;
+  shareHeading?: T;
+  shareLinkedIn?: T;
+  shareEmail?: T;
+  copyLink?: T;
+  linkCopied?: T;
+  onlyIn?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;
@@ -2548,75 +2612,6 @@ export interface AboutPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact-page_select".
- */
-export interface ContactPageSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
-  intro?: T;
-  generalLabel?: T;
-  copy?: T;
-  copied?: T;
-  generalEmail?: T;
-  routerHeading?: T;
-  routerIntro?: T;
-  serviceLink?: T;
-  showAll?: T;
-  showLess?: T;
-  jobsTab?: T;
-  jobsHeading?: T;
-  jobsBody?: T;
-  jobsCta?: T;
-  locationsHeading?: T;
-  locationsIntro?: T;
-  locationsHint?: T;
-  filterAll?: T;
-  unitDevelopment?: T;
-  unitConsultancy?: T;
-  unitLab?: T;
-  unitPartner?: T;
-  directions?: T;
-  cityPage?: T;
-  addressSoon?: T;
-  phone?: T;
-  email?: T;
-  metaTitle?: T;
-  metaDescription?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "news-page_select".
- */
-export interface NewsPageSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
-  intro?: T;
-  latest?: T;
-  filterAll?: T;
-  filterOlder?: T;
-  count?: T;
-  readMore?: T;
-  back?: T;
-  moreHeading?: T;
-  previous?: T;
-  next?: T;
-  shareHeading?: T;
-  shareLinkedIn?: T;
-  shareEmail?: T;
-  copyLink?: T;
-  linkCopied?: T;
-  onlyIn?: T;
-  metaTitle?: T;
-  metaDescription?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "location-page_select".
  */
 export interface LocationPageSelect<T extends boolean = true> {
@@ -2688,33 +2683,6 @@ export interface QualityPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "privacy-page_select".
- */
-export interface PrivacyPageSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
-  intro?: T;
-  updated?: T;
-  sections?:
-    | T
-    | {
-        heading?: T;
-        body?: T;
-        id?: T;
-      };
-  updatedLabel?: T;
-  tocLabel?: T;
-  questionsHeading?: T;
-  questionsBody?: T;
-  close?: T;
-  metaTitle?: T;
-  metaDescription?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "company-film_select".
  */
 export interface CompanyFilmSelect<T extends boolean = true> {
@@ -2727,6 +2695,225 @@ export interface CompanyFilmSelect<T extends boolean = true> {
   headerLabel?: T;
   close?: T;
   title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  generalLabel?: T;
+  copy?: T;
+  copied?: T;
+  generalEmail?: T;
+  routerHeading?: T;
+  routerIntro?: T;
+  serviceLink?: T;
+  showAll?: T;
+  showLess?: T;
+  jobsTab?: T;
+  jobsHeading?: T;
+  jobsBody?: T;
+  jobsCta?: T;
+  locationsHeading?: T;
+  locationsIntro?: T;
+  locationsHint?: T;
+  filterAll?: T;
+  unitDevelopment?: T;
+  unitConsultancy?: T;
+  unitLab?: T;
+  unitPartner?: T;
+  directions?: T;
+  cityPage?: T;
+  addressSoon?: T;
+  phone?: T;
+  email?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections_select".
+ */
+export interface SectionsSelect<T extends boolean = true> {
+  services?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  cases?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  news?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  careers?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  about?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  references?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  contact?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  privacy?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  quality?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  locations?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        oldUrls?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  nav?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  tagline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  email?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  social?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  officesLabel?: T;
+  certifications?:
+    | T
+    | {
+        label?: T;
+        detail?: T;
+        href?: T;
+        id?: T;
+      };
+  legal?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  copyright?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labels_select".
+ */
+export interface LabelsSelect<T extends boolean = true> {
+  skipToContent?: T;
+  home?: T;
+  mainMenu?: T;
+  footerMenu?: T;
+  openMenu?: T;
+  closeMenu?: T;
+  language?: T;
+  moreAbout?: T;
+  stepCounter?: T;
+  viewCase?: T;
+  notFoundTitle?: T;
+  notFoundEyebrow?: T;
+  notFoundHeading?: T;
+  notFoundBody?: T;
+  orGoTo?: T;
+  errorTitle?: T;
+  errorEyebrow?: T;
+  errorHeading?: T;
+  errorBody?: T;
+  tryAgain?: T;
+  backHome?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

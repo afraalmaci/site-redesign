@@ -7,7 +7,7 @@ export const qualityPageDefaults = {
   metaTitle: "Quality and certificates",
   metaDescription:
     "Dekimo is ISO 9001:2015 certified, and its EMC test lab BGEMC Lab is accredited under BELAC 082-TEST. View the certificates.",
-  eyebrow: "Quality",
+  eyebrow: "{name}",
   heading: "Certified quality, accredited testing.",
   intro:
     "Customer satisfaction is our most important achievement. Our management system is ISO 9001:2015 certified, and our EMC test lab is accredited under BELAC 082-TEST.",
@@ -49,7 +49,7 @@ export const qualityPageTranslations: Record<"fr" | "de" | "nl", QualityPageText
     metaTitle: "Qualité et certificats",
     metaDescription:
       "Dekimo est certifié ISO 9001:2015, et son laboratoire d'essais CEM BGEMC Lab est accrédité BELAC 082-TEST. Consultez les certificats.",
-    eyebrow: "Qualité",
+    eyebrow: "{name}",
     heading: "Une qualité certifiée, des essais accrédités.",
     intro:
       "La satisfaction des clients est notre objectif principal. Notre système de management est certifié ISO 9001:2015, et notre laboratoire d'essais CEM est accrédité BELAC 082-TEST.",
@@ -76,7 +76,7 @@ export const qualityPageTranslations: Record<"fr" | "de" | "nl", QualityPageText
     metaTitle: "Qualität und Zertifikate",
     metaDescription:
       "Dekimo ist nach ISO 9001:2015 zertifiziert, und das EMV-Prüflabor BGEMC Lab ist nach BELAC 082-TEST akkreditiert. Sehen Sie sich die Zertifikate an.",
-    eyebrow: "Qualität",
+    eyebrow: "{name}",
     heading: "Zertifizierte Qualität, akkreditierte Prüfungen.",
     intro:
       "Die Zufriedenheit unserer Kunden ist unser wichtigstes Ziel. Unser Managementsystem ist nach ISO 9001:2015 zertifiziert, und unser EMV-Prüflabor ist nach BELAC 082-TEST akkreditiert.",
@@ -103,7 +103,7 @@ export const qualityPageTranslations: Record<"fr" | "de" | "nl", QualityPageText
     metaTitle: "Kwaliteit en certificaten",
     metaDescription:
       "Dekimo is ISO 9001:2015-gecertificeerd, en het EMC-testlab BGEMC Lab is geaccrediteerd onder BELAC 082-TEST. Bekijk de certificaten.",
-    eyebrow: "Kwaliteit",
+    eyebrow: "{name}",
     heading: "Gecertificeerde kwaliteit, geaccrediteerd testen.",
     intro:
       "Klanttevredenheid is onze belangrijkste verwezenlijking. Ons managementsysteem is ISO 9001:2015-gecertificeerd, en ons EMC-testlab is geaccrediteerd onder BELAC 082-TEST.",

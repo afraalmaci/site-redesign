@@ -7,11 +7,12 @@ import { RevealLi } from "@/components/shared/motion";
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobBoard } from "@/components/careers/job-board";
 import { getCareers, getJobs, getOfficeOptions, getPrivacyDialog } from "@/lib/cms/queries";
-import { isLocale, locales, type Locale } from "@/i18n";
+import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/careers`;
+const path = (l: Locale) => sectionHref(`/${l}/careers`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/careers">): Promise<Metadata> {
   const { locale } = await params;
@@ -108,7 +109,7 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
           <h2 id="jobs-title" className="mb-10 border-t border-foreground pt-6 font-display text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-[0.95] tracking-[-0.015em]">
             {text.jobsHeading}
           </h2>
-          <JobBoard jobs={jobs} tracks={tracks} text={text} locale={locale} />
+          <JobBoard jobs={jobs} tracks={tracks} text={text} locale={locale} jobHref={localizeHref("/careers/", locale)} />
         </div>
       </section>
 
@@ -147,6 +148,7 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
               locale={locale}
               months={RETENTION_MONTHS}
               privacy={privacy}
+              privacyHref={localizeHref("/privacy", locale)}
               tracks={tracks.map((t) => ({ value: t.track, label: t.title }))}
               offices={offices.map((o) => ({ value: String(o.id), label: o.city }))}
             />

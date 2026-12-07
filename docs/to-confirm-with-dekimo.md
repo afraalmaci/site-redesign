@@ -162,7 +162,7 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - The logos were uploaded in 2021. Is the list still current? Should any client be removed (e.g. companies that no longer exist, such as Alcatel-Lucent, EADS, Eandis, KLA-Tencor under that name) or added?
   - Are all clients happy to be shown? Some may have asked not to be named.
   - The heading on /about says "550+ customers"; the page shows 519 logos. Is 550+ still right?
-- **Editing:** Content → References in the CMS: one row per client (logo + name). The moving band on /about is a separate, shorter list of well-known names (About page → Locations & references).
+- **Editing:** Company → References in the CMS: one row per client (logo + name). The moving band on /about is a separate, shorter list of well-known names (About page → Locations & references).
 
 ## Consultancy vision
 
@@ -200,7 +200,7 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - On the homepage, between "What we do" and "Recent work".
   - On the About page, before the vision.
   - Behind a "Film" button in the header, which opens it full screen.
-  - All three come from one place in the CMS (Content → Company film).
+  - All three come from one place in the CMS (Company → Company film).
 - **Loading:** the video only loads when someone presses play. Before that, only the cover photo is downloaded. dekimo.com also had a pop-up that started the film by itself; we left that out on purpose.
 - **Questions:**
   - The film is in English only. Are there FR/DE/NL versions, or subtitles?
@@ -223,4 +223,13 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - The processors once hosting is chosen (hosting provider, email service) and how long server logs are kept.
 - **If analytics or embedded videos/maps are added later**, the "no cookies" text must change, and a cookie banner will be needed.
 - **Where it is linked:** in the footer next to the copyright line, and under the consent checkbox on every application form, where it opens as a pop-up so the applicant stays on the form.
-- **Translations:** FR, DE and NL were written by Claude. File: `src/lib/privacy-page.ts`. Only admins can edit the page in the CMS (Content → Privacy statement).
+- **Translations:** FR, DE and NL were written by Claude. File: `src/lib/privacy-page.ts`. Only admins can edit the page in the CMS (Pages → Privacy statement).
+
+## Section names and addresses per language (Site → Sections)
+
+- **What:** every section has a name and an address per language. Editors change both in the CMS (Site → Sections); the menu, footer, page titles and links follow, and old addresses redirect.
+- **Proposed addresses** (FR/DE/NL written by Claude, to be checked by native speakers):
+  - FR: /services, /realisations, /actualites, /carrieres, /a-propos, /references, /contact, /confidentialite, /qualite, /sites
+  - DE: /leistungen, /projekte, /news, /karriere, /ueber-uns, /referenzen, /kontakt, /datenschutz, /qualitaet, /standorte
+  - NL: /diensten, /cases, /nieuws, /werken-bij, /over-ons, /referenties, /contact, /privacy, /kwaliteit, /locaties
+- **To confirm:** are translated addresses wanted at all? dekimo.com used the same English words in every language (/fr/solutions/…). Pages inside a section (a service, a case, an article) keep one address in all languages.

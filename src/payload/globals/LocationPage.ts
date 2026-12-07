@@ -13,7 +13,7 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const LocationPage: GlobalConfig = {
   slug: "location-page",
   label: "Location pages",
-  admin: { group: "Content", description: "Texts shared by all location pages. Each location's units and stories are edited under Offices." },
+  admin: { group: "Company", description: "Texts shared by all location pages. Each location's units and stories are edited under Offices." },
   access: { read: anyone, update: isLoggedIn },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [

@@ -1,7 +1,7 @@
 import { requiredInDefaultLocale } from "./fields";
 import type { Block } from "payload";
 import { BoldFeature, ParagraphFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
-import { glassField, linkGroup } from "./fields";
+import { glassField, hrefField, linkGroup } from "./fields";
 
 /**
  * Page-builder blocks. Slugs and fields mirror the block contracts in
@@ -27,7 +27,7 @@ export const HeroBuildBlock: Block = {
       fields: [
         { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
         { name: "body", type: "textarea", localized: true, validate: requiredInDefaultLocale },
-        { name: "href", type: "text", required: true },
+        hrefField({ required: true }),
         {
           name: "details",
           label: "Detail boxes",
@@ -142,7 +142,7 @@ export const CompanyFilmBlock: Block = {
         { label: "Light", value: "light" },
         { label: "Dark", value: "dark" },
       ],
-      admin: { description: "The film and its texts are edited under Content → Company film." },
+      admin: { description: "The film and its texts are edited under Company → Company film." },
     },
   ],
 };

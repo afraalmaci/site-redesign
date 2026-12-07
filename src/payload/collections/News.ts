@@ -10,7 +10,7 @@ export const News: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "date", "_status"],
-    group: "Content",
+    group: "News",
   },
   defaultSort: "-date",
   access: {

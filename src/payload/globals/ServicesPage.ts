@@ -13,14 +13,17 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const ServicesPage: GlobalConfig = {
   slug: "services-page",
   label: "Services page",
-  admin: { group: "Content", description: "Texts around the services. The services themselves are under Content → Services." },
+  admin: {
+    group: "Services",
+    description: "Texts around the service pages. The services themselves are under Services → Services. The section's name and URL are set in Site → Sections.",
+  },
   access: { read: anyone, update: isLoggedIn },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {
       type: "collapsible",
       label: "Overview page",
-      fields: [text("heading"), text("intro", { long: true }), text("discover", { description: "{title} = service, {title_lower} = in lowercase." })],
+      fields: [text("heading", { description: "{name} = the section's name (Site → Sections), {name_lower} = in lowercase." }), text("intro", { long: true }), text("discover", { description: "{title} = service, {title_lower} = in lowercase." })],
     },
     {
       type: "collapsible",
@@ -35,11 +38,11 @@ export const ServicesPage: GlobalConfig = {
         text("contactsIntro", { description: "{title} = service." }),
         text("phone"),
         text("email"),
-        text("otherServices"),
-        text("allServices"),
+        text("otherServices", { description: "{name} = the section's name (Site → Sections), {name_lower} = in lowercase." }),
+        text("allServices", { description: "{name} = the section's name (Site → Sections), {name_lower} = in lowercase." }),
         text("visionLink", { description: "Consultancy page only: link to the vision on the About page." }),
       ],
     },
-    { type: "collapsible", label: "SEO", fields: [text("metaTitle"), text("metaDescription", { long: true })] },
+    { type: "collapsible", label: "SEO", fields: [text("metaTitle", { description: "Browser tab title. {name} = the section's name (Site → Sections)." }), text("metaDescription", { long: true })] },
   ],
 };

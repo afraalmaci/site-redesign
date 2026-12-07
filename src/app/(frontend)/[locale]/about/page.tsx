@@ -10,8 +10,9 @@ import { CompanyFilmSection } from "@/components/film/company-film-section";
 import { getAbout, getOffices } from "@/lib/cms/queries";
 import { certificateHref } from "@/lib/certificates";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/about`;
+const path = (l: Locale) => sectionHref(`/${l}/about`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;

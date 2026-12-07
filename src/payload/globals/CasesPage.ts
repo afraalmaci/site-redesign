@@ -13,7 +13,7 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const CasesPage: GlobalConfig = {
   slug: "cases-page",
   label: "Cases page",
-  admin: { group: "Content", description: "Texts around the cases. The cases themselves are under Content → Cases." },
+  admin: { group: "Cases", description: "Texts around the cases. The cases themselves are under Cases → Cases." },
   access: { read: anyone, update: isLoggedIn },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
@@ -29,7 +29,7 @@ export const CasesPage: GlobalConfig = {
         text("allCases"),
         text("client"),
         text("sector"),
-        text("services"),
+        text("services", { description: "Label before a case's services. {services} = that section's name (Site → Sections)." }),
         text("nextCase"),
         text("ctaHeading"),
         text("ctaBody", { long: true }),

@@ -1,6 +1,6 @@
 import type { GlobalConfig } from "payload";
 import { anyone, isAdmin } from "../access";
-import { linkGroup, requiredInDefaultLocale } from "../fields";
+import { linkGroup, requiredInDefaultLocale, hrefField } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 /** Footer on every page. Office cities come from the Offices collection. */
@@ -28,7 +28,7 @@ export const Footer: GlobalConfig = {
           type: "row",
           fields: [
             { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
-            { name: "href", type: "text", required: true },
+            hrefField({ required: true }),
           ],
         },
       ],
@@ -64,7 +64,7 @@ export const Footer: GlobalConfig = {
             { name: "detail", type: "text", localized: true },
           ],
         },
-        { name: "href", label: "Link", type: "text", admin: { description: 'Optional, e.g. "/quality".' } },
+        hrefField({ label: "Link", description: 'Optional, e.g. "/quality".' }),
       ],
     },
     {
@@ -77,7 +77,7 @@ export const Footer: GlobalConfig = {
           type: "row",
           fields: [
             { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
-            { name: "href", type: "text", required: true },
+            hrefField({ required: true }),
           ],
         },
       ],

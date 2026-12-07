@@ -12,7 +12,7 @@ export const Contacts: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "email", "offices"],
-    group: "Careers",
+    group: "Company",
   },
   defaultSort: "name",
   access: { read: anyone, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },

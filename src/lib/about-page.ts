@@ -72,7 +72,7 @@ export const referenceNames = [
 ];
 
 export const aboutDefaults: AboutContent = {
-  metaTitle: "About us",
+  metaTitle: "{name}",
   metaDescription:
     "Dekimo is a leading independent electronic services supplier: 480+ professionals in 25 locations across Belgium, the Netherlands, Germany, France and the UK.",
   eyebrow: "About Dekimo",
@@ -95,8 +95,8 @@ export const aboutDefaults: AboutContent = {
   unitLab: "Test & Certification Lab",
   referencesHeading: "550+ customers",
   referencesIntro: "From start-ups to global brands. Among them:",
-  referencesAll: "See all references",
-  referencesPageHeading: "References",
+  referencesAll: "See all {references_lower}",
+  referencesPageHeading: "{references}",
   referencesPageIntro: "From start-ups to global brands: a selection of the companies that work or have worked with Dekimo.",
   referencesSearch: "Search a client",
   referencesCount: "{count} clients",
@@ -180,7 +180,7 @@ export const aboutDefaults: AboutContent = {
 /** FR / DE / NL. Lists line up by position with the English ones. */
 export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutLists> = {
   fr: {
-    metaTitle: "À propos",
+    metaTitle: "{name}",
     metaDescription:
       "Dekimo est un fournisseur indépendant de premier plan de services en électronique : plus de 480 professionnels sur 25 sites en Belgique, aux Pays-Bas, en Allemagne, en France et au Royaume-Uni.",
     eyebrow: "À propos de Dekimo",
@@ -203,8 +203,8 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     unitLab: "Laboratoire de test & certification",
     referencesHeading: "Plus de 550 clients",
     referencesIntro: "Des start-up aux marques mondiales. Parmi eux :",
-    referencesAll: "Voir toutes les références",
-    referencesPageHeading: "Références",
+    referencesAll: "Voir toutes les {references_lower}",
+    referencesPageHeading: "{references}",
     referencesPageIntro: "Des start-up aux marques mondiales : une sélection des entreprises qui travaillent ou ont travaillé avec Dekimo.",
     referencesSearch: "Rechercher un client",
     referencesCount: "{count} clients",
@@ -264,7 +264,7 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     ],
   },
   de: {
-    metaTitle: "Über uns",
+    metaTitle: "{name}",
     metaDescription:
       "Dekimo ist ein führender unabhängiger Anbieter elektronischer Dienstleistungen: mehr als 480 Fachleute an 25 Standorten in Belgien, den Niederlanden, Deutschland, Frankreich und Großbritannien.",
     eyebrow: "Über Dekimo",
@@ -287,8 +287,8 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     unitLab: "Test- & Zertifizierungslabor",
     referencesHeading: "Über 550 Kunden",
     referencesIntro: "Von Start-ups bis zu globalen Marken. Darunter:",
-    referencesAll: "Alle Referenzen ansehen",
-    referencesPageHeading: "Referenzen",
+    referencesAll: "Alle {references} ansehen",
+    referencesPageHeading: "{references}",
     referencesPageIntro: "Von Start-ups bis zu globalen Marken: eine Auswahl der Unternehmen, die mit Dekimo zusammenarbeiten oder zusammengearbeitet haben.",
     referencesSearch: "Kunden suchen",
     referencesCount: "{count} Kunden",
@@ -348,7 +348,7 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     ],
   },
   nl: {
-    metaTitle: "Over ons",
+    metaTitle: "{name}",
     metaDescription:
       "Dekimo is een toonaangevende onafhankelijke leverancier van elektronicadiensten: meer dan 480 professionals op 25 locaties in België, Nederland, Duitsland, Frankrijk en het Verenigd Koninkrijk.",
     eyebrow: "Over Dekimo",
@@ -371,8 +371,8 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     unitLab: "Test- & certificeringslab",
     referencesHeading: "Meer dan 550 klanten",
     referencesIntro: "Van start-ups tot wereldmerken. Onder hen:",
-    referencesAll: "Alle referenties bekijken",
-    referencesPageHeading: "Referenties",
+    referencesAll: "Alle {references_lower} bekijken",
+    referencesPageHeading: "{references}",
     referencesPageIntro: "Van start-ups tot wereldmerken: een selectie van de bedrijven die met Dekimo samenwerken of samenwerkten.",
     referencesSearch: "Zoek een klant",
     referencesCount: "{count} klanten",

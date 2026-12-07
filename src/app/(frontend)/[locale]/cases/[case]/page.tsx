@@ -10,13 +10,14 @@ import { getCase, getCases, getCasesPage } from "@/lib/cms/queries";
 import { toCase } from "@/lib/cms/to-blocks";
 import type { Case } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
   return (await getCases(params.locale)).map((c) => ({ case: c.slug }));
 }
 
-const path = (l: Locale, slug: string) => `/${l}/cases/${slug}`;
+const path = (l: Locale, slug: string) => sectionHref(`/${l}/cases/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[case]">): Promise<Metadata> {
   const { locale, case: slug } = await params;

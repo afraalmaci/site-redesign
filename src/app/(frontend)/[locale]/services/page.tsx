@@ -6,10 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { RevealLi } from "@/components/shared/motion";
 import { getServices, getServicesPage } from "@/lib/cms/queries";
 import { toMedia } from "@/lib/cms/to-blocks";
-import { isLocale, locales, type Locale } from "@/i18n";
+import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 import { fmt } from "@/lib/labels";
 
-const path = (l: Locale) => `/${l}/services`;
+const path = (l: Locale) => sectionHref(`/${l}/services`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services">): Promise<Metadata> {
   const { locale } = await params;
@@ -55,7 +56,7 @@ export default async function ServicesOverview({ params }: PageProps<"/[locale]/
         <ol className="mx-auto max-w-[90rem] px-5 pb-28 pt-8 sm:px-8 lg:pb-36">
           {services.map((s, i) => {
             const media = toMedia(s.pageImage ?? s.image, s.title ?? "");
-            const href = `/${locale}/services/${s.slug}`;
+            const href = localizeHref(`/services/${s.slug}`, locale);
             return (
               <RevealLi key={s.id} id={s.slug} className="scroll-mt-24 border-t border-[#0b1620]/15 py-14 first:border-t-0 lg:py-20">
                 <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">

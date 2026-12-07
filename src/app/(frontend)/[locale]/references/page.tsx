@@ -5,8 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import { ReferenceGrid } from "@/components/references/reference-grid";
 import { getAbout, getReferences } from "@/lib/cms/queries";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/references`;
+const path = (l: Locale) => sectionHref(`/${l}/references`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/references">): Promise<Metadata> {
   const { locale } = await params;

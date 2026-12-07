@@ -13,7 +13,7 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const QualityPage: GlobalConfig = {
   slug: "quality-page",
   label: "Quality page",
-  admin: { group: "Content", description: "The /quality page: certificates (with their scanned pages) and the BELAC accreditation." },
+  admin: { group: "Company", description: "The /quality page: certificates (with their scanned pages) and the BELAC accreditation." },
   access: { read: anyone, update: isLoggedIn },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [

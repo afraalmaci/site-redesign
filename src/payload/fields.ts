@@ -1,5 +1,6 @@
-import type { Field, Validate } from "payload";
-import { defaultLocale } from "../i18n";
+import type { Field, TextField, Validate } from "payload";
+import { defaultLocale, locales } from "../i18n";
+import { SECTION_KEYS, loadSectionUrls, sectionHref, sectionOf, storedHref } from "../lib/sections";
 
 /**
  * "Required" for localized fields, enforced in the default language (English) only.
@@ -17,6 +18,62 @@ export const requiredInDefaultLocale: Validate = (value, { req }) => {
   return empty ? "This field is required in English." : true;
 };
 
+/**
+ * A link typed by an editor must lead somewhere: a section of this site, a CMS
+ * page, or a full URL. Stops a menu item from quietly pointing at a page that
+ * does not exist (e.g. "/solutions").
+ */
+export const validateHref: Validate = async (value, { req }) => {
+  if (value === undefined || value === null || value === "") return true;
+  const v = String(value).trim();
+  if (/^(https?:\/\/|mailto:|tel:|#)/.test(v)) return true;
+  if (!v.startsWith("/")) return 'Start with "/" for a page on this site (e.g. "/contact"), or give a full address (https://…).';
+  const path = v.split(/[?#]/)[0].replace(/\/+$/, "");
+  if (path === "") return true;
+  const parts = path.slice(1).split("/");
+  if ((locales as readonly string[]).includes(parts[0])) {
+    return `Leave out the language: "/${parts.slice(1).join("/")}", not "${v}". The language is added automatically.`;
+  }
+  // A section, by its current address (Site → Sections) or its original one.
+  const urls = await loadSectionUrls(req.payload as never, undefined);
+  if (sectionOf(parts[0], req.locale, urls)) return true;
+  if (parts.length === 1) {
+    const page = await req.payload.find({ collection: "pages", where: { slug: { equals: parts[0] } }, limit: 1, depth: 0, req });
+    if (page.docs.length) return true;
+  }
+  return `There is no page at "${v}". Use an existing address, e.g. /${SECTION_KEYS.slice(0, 6).map((k) => urls[(req.locale as "en") in urls ? (req.locale as "en") : "en"][k]).join(", /")}, or a full URL.`;
+};
+
+/**
+ * Links are stored with a section's original key ("/news/…") so they survive
+ * renames; editors see and type the current address ("/blog/…").
+ */
+export const hrefHooks: TextField["hooks"] = {
+  afterRead: [
+    async ({ value, req }) => {
+      if (typeof value !== "string" || !value.startsWith("/")) return value;
+      return sectionHref(value, req.locale, await loadSectionUrls(req.payload as never, undefined));
+    },
+  ],
+  beforeChange: [
+    async ({ value, req }) => {
+      if (typeof value !== "string" || !value.startsWith("/")) return value;
+      return storedHref(value.trim(), req.locale, await loadSectionUrls(req.payload as never, undefined));
+    },
+  ],
+};
+
+/** A site link field: validated, and kept working when a section is renamed. */
+export const hrefField = (opts: { name?: string; label?: string; required?: boolean; description?: string } = {}): Field => ({
+  name: opts.name ?? "href",
+  label: opts.label,
+  type: "text",
+  required: opts.required,
+  validate: validateHref,
+  hooks: hrefHooks,
+  admin: opts.description ? { description: opts.description } : undefined,
+});
+
 /** A call-to-action link. `href` is site-relative ("/contact"); the locale prefix is added on render. */
 export const linkGroup = (name: string, opts: { required?: boolean; label?: string } = {}): Field => ({
   name,
@@ -32,12 +89,7 @@ export const linkGroup = (name: string, opts: { required?: boolean; label?: stri
           localized: true,
           validate: opts.required ? requiredInDefaultLocale : undefined,
         },
-        {
-          name: "href",
-          type: "text",
-          required: opts.required,
-          admin: { description: 'Site path like "/contact" (language is added automatically) or a full URL.' },
-        },
+        hrefField({ required: opts.required, description: 'Site path like "/contact" (language is added automatically) or a full URL.' }),
       ],
     },
   ],

@@ -8,17 +8,18 @@ import { ApplyForm } from "@/components/careers/apply-form";
 import { JobContact } from "@/components/careers/job-contact";
 import { ShareButtons } from "@/components/careers/share-buttons";
 import { getCareers, getJob, getJobs, getPrivacyDialog } from "@/lib/cms/queries";
-import { isLocale, locales, type Locale } from "@/i18n";
+import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
 import type { Contact, Office } from "@/payload-types";
+import { sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
   return (await getJobs(params.locale)).map((j) => ({ job: j.slug }));
 }
 
-const path = (l: Locale, slug: string) => `/${l}/careers/${slug}`;
+const path = (l: Locale, slug: string) => sectionHref(`/${l}/careers/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/careers/[job]">): Promise<Metadata> {
   const { locale, job: slug } = await params;
@@ -72,7 +73,7 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-[90rem] px-5 pb-28 pt-32 sm:px-8 lg:pb-36 lg:pt-40">
         <Link
-          href={`/${locale}/careers#jobs`}
+          href={localizeHref("/careers#jobs", locale)}
           className="group inline-flex items-center gap-2 text-[15px] text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-[6px] hover:decoration-[var(--link)]"
         >
           <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-1" />
@@ -110,7 +111,7 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
                 {text.applyHeading}
               </h2>
               <div className="mt-6">
-                <ApplyForm text={text} locale={locale} months={RETENTION_MONTHS} jobId={job.id} privacy={privacy} />
+                <ApplyForm text={text} locale={locale} months={RETENTION_MONTHS} jobId={job.id} privacy={privacy} privacyHref={localizeHref("/privacy", locale)} />
               </div>
               {contact && (
                 <div className="mt-8 border-t border-[#0b1620]/10 pt-6">

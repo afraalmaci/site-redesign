@@ -7,8 +7,9 @@ import { anchor } from "@/lib/anchor";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
 import { isLocale, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/privacy`;
+const path = (l: Locale) => sectionHref(`/${l}/privacy`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
   const { locale } = await params;

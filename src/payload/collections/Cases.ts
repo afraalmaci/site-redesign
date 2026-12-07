@@ -11,7 +11,7 @@ export const Cases: CollectionConfig = {
   admin: {
     useAsTitle: "client",
     defaultColumns: ["client", "title", "sector", "order", "_status"],
-    group: "Content",
+    group: "Cases",
   },
   defaultSort: "order",
   access: {

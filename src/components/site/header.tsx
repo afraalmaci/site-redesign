@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { DekimoLogo } from "@/components/brand/dekimo-logo";
 import { LiquidGlass, type GlassTone } from "@/components/glass/liquid-glass";
 import { LanguageMenu, LanguageRow } from "@/components/site/language-switcher";
+import type { AllSectionUrls } from "@/lib/sections";
 import { FilmButton, type Film } from "@/components/film/film-player";
 import type { Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ export function SiteHeader({
   locale,
   labels = defaultLabels,
   film,
+  sectionUrls,
 }: {
   nav: NavLink[];
   cta?: NavLink;
@@ -31,6 +33,8 @@ export function SiteHeader({
   labels?: UiLabels;
   /** Company film: a play button next to the language menu. */
   film?: Film | null;
+  /** Section addresses per language, so the language switcher keeps you on the same page. */
+  sectionUrls?: AllSectionUrls;
 }) {
   const [tone, setTone] = useState<GlassTone>("dark");
   const [open, setOpen] = useState(false);
@@ -90,7 +94,7 @@ export function SiteHeader({
               </Link>
             ))}
             {film && <FilmButton film={film} tone={dark ? "dark" : "light"} />}
-            <LanguageMenu locale={locale} tone={dark ? "dark" : "light"} label={labels.language} />
+            <LanguageMenu locale={locale} tone={dark ? "dark" : "light"} label={labels.language} sectionUrls={sectionUrls} />
             {cta && (
               <Link
                 href={cta.href}
@@ -134,7 +138,7 @@ export function SiteHeader({
               </div>
             )}
             <div className="border-t border-white/10">
-              <LanguageRow locale={locale} label={labels.language} onPick={() => setOpen(false)} />
+              <LanguageRow locale={locale} label={labels.language} onPick={() => setOpen(false)} sectionUrls={sectionUrls} />
             </div>
           </div>
         )}

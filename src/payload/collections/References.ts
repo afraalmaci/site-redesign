@@ -10,7 +10,7 @@ export const References: CollectionConfig = {
   slug: "references",
   labels: { singular: "Reference", plural: "References" },
   admin: {
-    group: "Content",
+    group: "Company",
     useAsTitle: "name",
     defaultColumns: ["name", "filename", "updatedAt"],
     listSearchableFields: ["name"],

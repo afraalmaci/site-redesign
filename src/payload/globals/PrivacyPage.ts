@@ -14,7 +14,7 @@ export const PrivacyPage: GlobalConfig = {
   slug: "privacy-page",
   label: "Privacy statement",
   admin: {
-    group: "Content",
+    group: "Pages",
     description: "The /privacy page, linked in the footer and on the application form. Have changes checked by Dekimo's legal contact.",
   },
   access: { read: anyone, update: isAdmin },

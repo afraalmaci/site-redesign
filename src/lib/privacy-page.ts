@@ -10,10 +10,10 @@
  * {months} = how long job applications are kept, {email} = the footer email.
  */
 export const privacyPageDefaults = {
-  metaTitle: "Privacy statement",
+  metaTitle: "{name}",
   metaDescription: "How the Dekimo website handles your personal data: no tracking cookies, and job applications deleted after a fixed period.",
   eyebrow: "Privacy",
-  heading: "Privacy statement",
+  heading: "{name}",
   intro: "How this website handles your personal data, and what you can ask us.",
   updatedLabel: "Last updated",
   tocLabel: "On this page",
@@ -82,11 +82,11 @@ export const privacyLinkLabel: Record<"en" | Translated, string> = {
 export const privacyPageTranslations: Record<Translated, { text: PrivacyPageText; sections: PrivacySection[] }> = {
   fr: {
     text: {
-      metaTitle: "Déclaration de confidentialité",
+      metaTitle: "{name}",
       metaDescription:
         "Comment le site de Dekimo traite vos données personnelles : aucun cookie de suivi, et des candidatures supprimées après une durée fixe.",
       eyebrow: "Confidentialité",
-      heading: "Déclaration de confidentialité",
+      heading: "{name}",
       intro: "Comment ce site traite vos données personnelles, et ce que vous pouvez nous demander.",
       updatedLabel: "Dernière mise à jour",
       tocLabel: "Sur cette page",
@@ -127,11 +127,11 @@ export const privacyPageTranslations: Record<Translated, { text: PrivacyPageText
   },
   de: {
     text: {
-      metaTitle: "Datenschutzerklärung",
+      metaTitle: "{name}",
       metaDescription:
         "Wie die Website von Dekimo mit Ihren personenbezogenen Daten umgeht: keine Tracking-Cookies, und Bewerbungen werden nach einer festen Frist gelöscht.",
       eyebrow: "Datenschutz",
-      heading: "Datenschutzerklärung",
+      heading: "{name}",
       intro: "Wie diese Website mit Ihren personenbezogenen Daten umgeht und was Sie von uns verlangen können.",
       updatedLabel: "Zuletzt aktualisiert",
       tocLabel: "Auf dieser Seite",
@@ -172,11 +172,11 @@ export const privacyPageTranslations: Record<Translated, { text: PrivacyPageText
   },
   nl: {
     text: {
-      metaTitle: "Privacyverklaring",
+      metaTitle: "{name}",
       metaDescription:
         "Hoe de website van Dekimo met je persoonsgegevens omgaat: geen trackingcookies, en sollicitaties worden na een vaste termijn verwijderd.",
       eyebrow: "Privacy",
-      heading: "Privacyverklaring",
+      heading: "{name}",
       intro: "Hoe deze website met je persoonsgegevens omgaat, en wat je ons kunt vragen.",
       updatedLabel: "Laatst bijgewerkt",
       tocLabel: "Op deze pagina",

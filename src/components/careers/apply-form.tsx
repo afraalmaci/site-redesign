@@ -20,12 +20,15 @@ export function ApplyForm({
   months,
   jobId,
   privacy,
+  privacyHref,
   tracks,
   offices,
   tone = "light",
 }: {
   text: CareersText;
   locale: string;
+  /** Address of the privacy statement page, in this language. */
+  privacyHref: string;
   months: number;
   jobId?: number;
   /** The privacy statement, shown in a pop-up; without it the link goes to /privacy. */
@@ -201,7 +204,7 @@ export function ApplyForm({
         {privacy ? (
           <PrivacyDialog label={text.formPrivacyLink} data={privacy} className={privacyLinkClass} />
         ) : (
-          <a href={`/${locale}/privacy`} className={privacyLinkClass}>
+          <a href={privacyHref} className={privacyLinkClass}>
             {text.formPrivacyLink}
           </a>
         )}

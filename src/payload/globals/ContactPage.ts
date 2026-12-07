@@ -14,7 +14,7 @@ export const ContactPage: GlobalConfig = {
   slug: "contact-page",
   label: "Contact page",
   admin: {
-    group: "Content",
+    group: "Company",
     description: "Contact persons per topic are edited on each service (Contacts tab). Addresses are edited under Offices → Units.",
   },
   access: { read: anyone, update: isLoggedIn },

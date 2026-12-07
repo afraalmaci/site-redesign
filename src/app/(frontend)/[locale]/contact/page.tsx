@@ -11,8 +11,9 @@ import { getContactPage, getOfficeUnits, getService, getServices } from "@/lib/c
 import { fmt } from "@/lib/labels";
 import { toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/contact`;
+const path = (l: Locale) => sectionHref(`/${l}/contact`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;

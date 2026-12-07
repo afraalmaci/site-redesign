@@ -13,7 +13,7 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const NewsPage: GlobalConfig = {
   slug: "news-page",
   label: "News page",
-  admin: { group: "Content", description: "Texts around the news. Articles are edited under Content → News." },
+  admin: { group: "News", description: "Texts around the news. Articles are edited under News → News." },
   access: { read: anyone, update: isLoggedIn },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [

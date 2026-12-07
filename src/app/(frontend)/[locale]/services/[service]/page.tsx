@@ -14,13 +14,14 @@ import { toCase, toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { certificateHref } from "@/lib/certificates";
+import { sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
   return (await getServices(params.locale)).map((s) => ({ service: s.slug }));
 }
 
-const path = (l: Locale, slug: string) => `/${l}/services/${slug}`;
+const path = (l: Locale, slug: string) => sectionHref(`/${l}/services/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services/[service]">): Promise<Metadata> {
   const { locale, service: slug } = await params;
@@ -67,7 +68,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       <section data-tone="dark" className="relative overflow-hidden bg-[var(--ink)] text-white">
         <div aria-hidden className="pointer-events-none absolute -right-48 -top-48 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.18),transparent)]" />
         <div className="relative mx-auto max-w-[90rem] px-5 pb-20 pt-32 sm:px-8 lg:pb-28 lg:pt-40">
-          <Link href={`/${locale}/services`} className="group inline-flex items-center gap-2 text-[15px] text-white/70 hover:text-white">
+          <Link href={localizeHref("/services", locale)} className="group inline-flex items-center gap-2 text-[15px] text-white/70 hover:text-white">
             <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-1" />
             {text.allServices}
           </Link>
@@ -256,7 +257,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((s) => (
               <li key={s.id} className="border-t border-[#0b1620]/15">
-                <Link href={`/${locale}/services/${s.slug}`} className="group flex items-center justify-between py-5 font-display text-[1.5rem] font-medium">
+                <Link href={localizeHref(`/services/${s.slug}`, locale)} className="group flex items-center justify-between py-5 font-display text-[1.5rem] font-medium">
                   {s.title}
                   <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-1" />
                 </Link>

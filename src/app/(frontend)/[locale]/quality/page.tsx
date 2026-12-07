@@ -8,8 +8,9 @@ import { Reveal } from "@/components/shared/motion";
 import { getQualityPage } from "@/lib/cms/queries";
 import { toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
+import { sectionHref } from "@/lib/sections";
 
-const path = (l: Locale) => `/${l}/quality`;
+const path = (l: Locale) => sectionHref(`/${l}/quality`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/quality">): Promise<Metadata> {
   const { locale } = await params;

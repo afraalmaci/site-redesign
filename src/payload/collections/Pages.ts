@@ -1,8 +1,9 @@
 import { requiredInDefaultLocale } from "../fields";
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, Field } from "payload";
 import { isLoggedIn, publishedOrLoggedIn } from "../access";
 import { pageBlocks } from "../blocks";
 import { slugField } from "../fields";
+import { isSectionKey, loadSectionUrls } from "../../lib/sections";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** Pages built from blocks. The page with slug "home" is the homepage. */
@@ -11,7 +12,7 @@ export const Pages: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "_status", "updatedAt"],
-    group: "Content",
+    group: "Pages",
   },
   access: {
     read: publishedOrLoggedIn,
@@ -23,7 +24,16 @@ export const Pages: CollectionConfig = {
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
-    slugField('Used in the URL. "home" is the homepage.'),
+    {
+      ...slugField('Used in the URL. "home" is the homepage.'),
+      // A page cannot take the address of a section (Site → Sections).
+      validate: (async (value: unknown, { req }: { req: { payload: unknown } }) => {
+        if (typeof value !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) return "Lowercase letters, numbers and dashes only.";
+        const urls = await loadSectionUrls(req.payload as never, undefined, 0);
+        if (isSectionKey(value) || Object.values(urls).some((byKey) => Object.values(byKey).includes(value))) return `"${value}" is the address of a section of the site (Site → Sections).`;
+        return true;
+      }) as never,
+    } as Field,
     {
       type: "tabs",
       tabs: [
