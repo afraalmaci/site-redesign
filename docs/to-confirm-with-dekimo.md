@@ -232,7 +232,7 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - FR: /services, /realisations, /actualites, /carrieres, /a-propos, /references, /contact, /confidentialite, /qualite, /sites
   - DE: /leistungen, /projekte, /news, /karriere, /ueber-uns, /referenzen, /kontakt, /datenschutz, /qualitaet, /standorte
   - NL: /diensten, /cases, /nieuws, /werken-bij, /over-ons, /referenties, /contact, /privacy, /kwaliteit, /locaties
-- **Pages inside a section** also have an address per language, made from their translated title (e.g. /de/leistungen/entwicklung, /fr/sites/aix-la-chapelle, /nl/locaties/aken). Cases keep the customer's name in every language; news articles and vacancies, written in one language, keep one address. Editors change an address in the page's sidebar (URL), per language; the old one redirects.
+- **Pages inside a section** also have an address per language, made from their translated title (e.g. /de/leistungen/entwicklung, /fr/sites/aix-la-chapelle, /nl/locaties/aken). Cases keep dekimo.com's English address (the customer's name) and get a short address from their translated title in FR/DE/NL (e.g. /de/projekte/kompaktes-bidirektionales-v2g-ladegeraet). Vacancies, written in one language, keep one address. Editors change an address in the page's sidebar (URL), per language; the old one redirects.
 - **To confirm:** are translated addresses wanted at all? dekimo.com used the same English words in every language (/fr/solutions/…).
 
 ## News translations

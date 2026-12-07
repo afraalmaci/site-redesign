@@ -545,7 +545,7 @@ function detailAt(slug: string, index: number) {
 }
 
 /** "Réalisations & Über uns" → "realisations-uber-uns": an address from a title. */
-function slugify(text: string) {
+function slugify(text: string, max = 80) {
   const s = text
     .replace(/ß/g, "ss")
     .replace(/[äÄ]/g, "ae")
@@ -556,11 +556,16 @@ function slugify(text: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  if (s.length <= 80) return s;
-  const cut = s.slice(0, 80);
+  // No leading article ("un-chargeur-…" → "chargeur-…").
+  const articles = new Set(["a", "an", "the", "le", "la", "les", "l", "un", "une", "der", "die", "das", "de", "het", "een", "ein", "eine"]);
+  const all = s.split("-");
+  while (all.length > 2 && articles.has(all[0])) all.shift();
+  const t = all.join("-");
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
   // Cut at a word, and not after a small word ("…-in-darmstadt-und").
-  const words = cut.slice(0, cut.lastIndexOf("-") > 40 ? cut.lastIndexOf("-") : 80).split("-");
-  const small = new Set(["and", "und", "en", "et", "of", "de", "du", "des", "van", "der", "die", "das", "het", "the", "a", "a", "la", "le", "les", "in", "im", "à", "voor", "fuer", "pour", "for", "with", "mit", "met", "avec", "au", "aux", "op", "on", "zu", "zum", "zur"]);
+  const words = cut.slice(0, cut.lastIndexOf("-") > max / 2 ? cut.lastIndexOf("-") : max).split("-");
+  const small = new Set(["and", "und", "en", "et", "of", "de", "du", "des", "van", "der", "die", "das", "het", "the", "a", "la", "le", "les", "in", "im", "voor", "fuer", "pour", "for", "with", "mit", "met", "avec", "au", "aux", "op", "on", "zu", "zum", "zur", "sans", "ohne", "zonder", "without", "d", "qui", "que", "dat", "eines", "einen", "einer", "eine", "een", "un", "une", "wird", "is", "est"]);
   while (words.length > 3 && small.has(words[words.length - 1])) words.pop();
   return words.join("-");
 }
@@ -568,14 +573,14 @@ function slugify(text: string) {
 /**
  * Address of every service, case, article, vacancy and location per language:
  * its own language = its key; other languages from the translated title (empty when
- * there is no translation, so the English address is used). Cases keep the
- * customer's name everywhere.
+ * there is no translation, so the English address is used). Case titles are
+ * long sentences, so their addresses are cut shorter.
  */
 async function seedItemUrls(payload: Payload) {
   const sources = [
     ["services", "title"],
-    // A case's key is the customer's name: the same in every language.
-    ["cases", null],
+    // English keeps dekimo.com's address (the customer's name); others a short one from the title.
+    ["cases", "title"],
     ["news", "title"],
     ["jobs", "title"],
     ["offices", "city"],
@@ -594,7 +599,7 @@ async function seedItemUrls(payload: Payload) {
         let url: string | null = String(d.slug);
         if (locale !== original) {
           const t = titleField ? titles[locale] : null;
-          url = t && t !== titles[original] ? slugify(t) : null;
+          url = t && t !== titles[original] ? slugify(t, collection === "cases" ? 50 : 80) : null;
         }
         if (url) {
           let candidate = url;
