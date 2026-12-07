@@ -57,7 +57,7 @@ TAG_CITY = {
 # Single pages with no direct counterpart.
 FIXED = {
     "/mission/": "/about",
-    "/references/": "/about#references",
+    "/references/": "/references",
     "/blue-guide-emc-lab/": "/services/test-certification",
     "/iso9001-2015-certificate-dekimo/": "/quality",
     "/protoweb/": "/services/pcb-assembly#protoweb",

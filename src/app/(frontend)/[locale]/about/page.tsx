@@ -239,6 +239,15 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <LogoMarquee items={names.slice(0, half)} label={a.referencesHeading} speed={32} itemClassName="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-medium text-[#0b1620]/80" />
           <LogoMarquee items={names.slice(half)} label={a.referencesHeading} speed={24} itemClassName="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-medium text-[#0b1620]/45" />
         </div>
+        <div className="mx-auto max-w-[90rem] px-5 pt-10 sm:px-8">
+          <Link
+            href={localizeHref("/references", locale)}
+            className="group inline-flex items-center gap-2 text-[17px] font-medium text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-[6px] hover:decoration-[var(--link)]"
+          >
+            {a.referencesAll}
+            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
         <div className="mx-auto max-w-[90rem] px-5 pb-24 pt-20 sm:px-8 lg:pb-32">
           <h3 className="text-[15px] font-medium text-muted-foreground">{a.certificationsHeading}</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:w-2/3">

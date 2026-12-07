@@ -1,0 +1,2609 @@
+{
+ "_note": "Client logos from dekimo.com/references (captured 2026-12-07). Names read from the logos; names marked unsure in docs/to-confirm-with-dekimo.md.",
+ "unsure": [
+  "Automation",
+  "Made for your table",
+  "MT",
+  "Ave",
+  "EZ",
+  "TEC",
+  "DP"
+ ],
+ "references": [
+  {
+   "name": "21net",
+   "file": "logo-21net.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-03-21Net.jpg"
+  },
+  {
+   "name": "2Observe",
+   "file": "logo-2observe.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-04-2Observe.jpg"
+  },
+  {
+   "name": "A Group",
+   "file": "logo-a-group.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-04-Agroup.jpg"
+  },
+  {
+   "name": "Aanderaa",
+   "file": "logo-aanderaa.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-02-Aanderaa.jpg"
+  },
+  {
+   "name": "ABB",
+   "file": "logo-abb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-05-ABB.jpg"
+  },
+  {
+   "name": "Abbott",
+   "file": "logo-abbott.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-04-Abott.jpg"
+  },
+  {
+   "name": "ABC-Haarden",
+   "file": "logo-abc-haarden.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-03-ABC-haarden.jpg"
+  },
+  {
+   "name": "ABN",
+   "file": "logo-abn.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-00-ABN.jpg"
+  },
+  {
+   "name": "ACP",
+   "file": "logo-acp.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-05-ACP.jpg"
+  },
+  {
+   "name": "AcQ Inducom",
+   "file": "logo-acq-inducom.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-00-Acq-Inducom.jpg"
+  },
+  {
+   "name": "ADB",
+   "file": "logo-adb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-01-ADB.jpg"
+  },
+  {
+   "name": "Adimec",
+   "file": "logo-adimec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-00-Adimec.jpg"
+  },
+  {
+   "name": "Advionics",
+   "file": "logo-advionics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-04-Advionics.jpg"
+  },
+  {
+   "name": "AEG TranzCom",
+   "file": "logo-aeg-tranzcom.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-02-AEG.jpg"
+  },
+  {
+   "name": "AGC Glass",
+   "file": "logo-agc-glass.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-01-ACG.jpg"
+  },
+  {
+   "name": "Agfa HealthCare",
+   "file": "logo-agfa-healthcare.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-03-Agfa.jpg"
+  },
+  {
+   "name": "AgileXS",
+   "file": "logo-agilexs.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-02-AgileXS.jpg"
+  },
+  {
+   "name": "Airwatec",
+   "file": "logo-airwatec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-05-Airwatec.jpg"
+  },
+  {
+   "name": "Alam Medical",
+   "file": "logo-alam-medical.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-03-Alam.jpg"
+  },
+  {
+   "name": "Alcatel-Lucent",
+   "file": "logo-alcatel-lucent.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-03-Alcatel-Lucent.jpg"
+  },
+  {
+   "name": "Alcon",
+   "file": "logo-alcon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-00-Alcon.jpg"
+  },
+  {
+   "name": "All4Light",
+   "file": "logo-all4light.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-05-All4Light.jpg"
+  },
+  {
+   "name": "Allergan",
+   "file": "logo-allergan.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-03-Allergan.jpg"
+  },
+  {
+   "name": "Alpha Innovations",
+   "file": "logo-alpha-innovations.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-04-Alpha-Innovations.jpg"
+  },
+  {
+   "name": "Alpha Wellness Sensations",
+   "file": "logo-alpha-wellness-sensations.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-01-Alpha.jpg"
+  },
+  {
+   "name": "Altachem",
+   "file": "logo-altachem.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-02-altachem.jpg"
+  },
+  {
+   "name": "Amazon Liquavista",
+   "file": "logo-amazon-liquavista.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-03-Amazon.jpg"
+  },
+  {
+   "name": "Amcor",
+   "file": "logo-amcor.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-02-Amcor.jpg"
+  },
+  {
+   "name": "Ampacimon",
+   "file": "logo-ampacimon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-05-Ampacimon.jpg"
+  },
+  {
+   "name": "Ampyx Power",
+   "file": "logo-ampyx-power.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-03-Ampyx-power.jpg"
+  },
+  {
+   "name": "ams",
+   "file": "logo-ams.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-01-AM.jpg"
+  },
+  {
+   "name": "Anerma Electronics",
+   "file": "logo-anerma-electronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-05-Anerma.jpg"
+  },
+  {
+   "name": "ANPI",
+   "file": "logo-anpi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-03-ANPI.jpg"
+  },
+  {
+   "name": "AnSem",
+   "file": "logo-ansem.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-01-Ansem.jpg"
+  },
+  {
+   "name": "Anteryon",
+   "file": "logo-anteryon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-04-Anteryon.jpg"
+  },
+  {
+   "name": "Antwerp Space",
+   "file": "logo-antwerp-space.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-01-AntwerpSapce.jpg"
+  },
+  {
+   "name": "AnyThing Connected",
+   "file": "logo-anything-connected.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-02-Anything.jpg"
+  },
+  {
+   "name": "Aperi",
+   "file": "logo-aperi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-00-Aperi.jpg"
+  },
+  {
+   "name": "Aphesa",
+   "file": "logo-aphesa.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-04-Aphesa.jpg"
+  },
+  {
+   "name": "Apic",
+   "file": "logo-apic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-02-Apic.jpg"
+  },
+  {
+   "name": "Applitek",
+   "file": "logo-applitek.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-00-Applitek.jpg"
+  },
+  {
+   "name": "Aquantis",
+   "file": "logo-aquantis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-03-Aquantis.jpg"
+  },
+  {
+   "name": "AQwaTech",
+   "file": "logo-aqwatech.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-04-AQwaTech.jpg"
+  },
+  {
+   "name": "Ario",
+   "file": "logo-ario.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-00-Ario.jpg"
+  },
+  {
+   "name": "Arkite",
+   "file": "logo-arkite.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-00-Arkite.jpg"
+  },
+  {
+   "name": "Asco Numatics",
+   "file": "logo-asco-numatics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-02-Asco.jpg"
+  },
+  {
+   "name": "Assa Abloy",
+   "file": "logo-assa-abloy.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-03-AssaAbloy.jpg"
+  },
+  {
+   "name": "AstraZeneca",
+   "file": "logo-astrazeneca.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-01-AstraZeneca.jpg"
+  },
+  {
+   "name": "Astron",
+   "file": "logo-astron.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-04-Astron.jpg"
+  },
+  {
+   "name": "Atlas Copco",
+   "file": "logo-atlas-copco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-02-Atlas-Copco.jpg"
+  },
+  {
+   "name": "Atos Engineering",
+   "file": "logo-atos-engineering.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-05-Atos.jpg"
+  },
+  {
+   "name": "Audioprof",
+   "file": "logo-audioprof.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-05-Audioprof.jpg"
+  },
+  {
+   "name": "Auro Technologies",
+   "file": "logo-auro-technologies.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-03-Auro.jpg"
+  },
+  {
+   "name": "Aurobindo",
+   "file": "logo-aurobindo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-01-Aurobindo.jpg"
+  },
+  {
+   "name": "AutoJet Technologies",
+   "file": "logo-autojet-technologies.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-05-Autojet.jpg"
+  },
+  {
+   "name": "Automatic Systems",
+   "file": "logo-automatic-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-00-Automatic-systems.jpg"
+  },
+  {
+   "name": "Automation",
+   "file": "logo-automation.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-03-Automation.jpg"
+  },
+  {
+   "name": "Ave",
+   "file": "logo-ave.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-03-Ave.jpg"
+  },
+  {
+   "name": "Avery Dennison",
+   "file": "logo-avery-dennison.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-05-Avery.jpg"
+  },
+  {
+   "name": "Avic",
+   "file": "logo-avic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-04-Avic.jpg"
+  },
+  {
+   "name": "AVR",
+   "file": "logo-avr.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-03-AVR.jpg"
+  },
+  {
+   "name": "AW Europe",
+   "file": "logo-aw-europe.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-01-AW-Europe.jpg"
+  },
+  {
+   "name": "Axinesis",
+   "file": "logo-axinesis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-04-Axinesis.jpg"
+  },
+  {
+   "name": "B&C Consulting",
+   "file": "logo-b-and-c-consulting.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-00-BenC-consulting.jpg"
+  },
+  {
+   "name": "BAM",
+   "file": "logo-bam.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-02-bam.jpg"
+  },
+  {
+   "name": "Barco",
+   "file": "logo-barco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-04-Barco.jpg"
+  },
+  {
+   "name": "Barco Silex",
+   "file": "logo-barco-silex.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-00-BarcoSilex.jpg"
+  },
+  {
+   "name": "Batenburg",
+   "file": "logo-batenburg.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-03-Batenburg.jpg"
+  },
+  {
+   "name": "Bausch Datacom",
+   "file": "logo-bausch-datacom.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-01-Baush.jpg"
+  },
+  {
+   "name": "Baxter",
+   "file": "logo-baxter.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-04-Baxter.jpg"
+  },
+  {
+   "name": "BD Biosciences",
+   "file": "logo-bd-biosciences.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-02-BD-bioscience.jpg"
+  },
+  {
+   "name": "Bebat",
+   "file": "logo-bebat.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-05-bebat.jpg"
+  },
+  {
+   "name": "Bednet",
+   "file": "logo-bednet.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-16-20-02-Bednet.jpg"
+  },
+  {
+   "name": "Belintra",
+   "file": "logo-belintra.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-02-Belintra.jpg"
+  },
+  {
+   "name": "beMatrix",
+   "file": "logo-bematrix.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-05-BeMatrix.jpg"
+  },
+  {
+   "name": "Biocartis",
+   "file": "logo-biocartis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-04-BIOCARTIS.jpg"
+  },
+  {
+   "name": "Biocodex",
+   "file": "logo-biocodex.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-03-Biococdex.jpg"
+  },
+  {
+   "name": "Bioracer",
+   "file": "logo-bioracer.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-01-Bioracer.jpg"
+  },
+  {
+   "name": "Blue Corner",
+   "file": "logo-blue-corner.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-04-Bluecorner.jpg"
+  },
+  {
+   "name": "BMSvision",
+   "file": "logo-bmsvision.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-02-BMSvision.jpg"
+  },
+  {
+   "name": "Boehringer Ingelheim",
+   "file": "logo-boehringer-ingelheim.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-00-Boehringer.jpg"
+  },
+  {
+   "name": "Boiron",
+   "file": "logo-boiron.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-04-Boirron.jpg"
+  },
+  {
+   "name": "Bombardier",
+   "file": "logo-bombardier.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-05-Bombardier.jpg"
+  },
+  {
+   "name": "Bonneux Machinery",
+   "file": "logo-bonneux-machinery.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-04-Bonneux.jpg"
+  },
+  {
+   "name": "Bosch",
+   "file": "logo-bosch.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-00-Bosh.jpg"
+  },
+  {
+   "name": "BRControls",
+   "file": "logo-brcontrols.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-03-BRcontrols.jpg"
+  },
+  {
+   "name": "Bruker",
+   "file": "logo-bruker.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-03-Bruker.jpg"
+  },
+  {
+   "name": "Byte Paradigm",
+   "file": "logo-byte-paradigm.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-04-ByteParadigm.jpg"
+  },
+  {
+   "name": "C.P. Bourg",
+   "file": "logo-c-p-bourg.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-05-Cpbourg.jpg"
+  },
+  {
+   "name": "Cadis",
+   "file": "logo-cadis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-01-Cadis.jpg"
+  },
+  {
+   "name": "Calimet",
+   "file": "logo-calimet.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-02-Calimet.jpg"
+  },
+  {
+   "name": "Caliopa",
+   "file": "logo-caliopa.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-02-Caliopa.jpg"
+  },
+  {
+   "name": "Capsugel",
+   "file": "logo-capsugel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-00-Capsugel.jpg"
+  },
+  {
+   "name": "Cardinal Health",
+   "file": "logo-cardinal-health.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-05-Cardinal.jpg"
+  },
+  {
+   "name": "CareFusion",
+   "file": "logo-carefusion.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-03-CareFusion.jpg"
+  },
+  {
+   "name": "Catalent",
+   "file": "logo-catalent.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-01-Catalent.jpg"
+  },
+  {
+   "name": "Cehave Van den Berghe",
+   "file": "logo-cehave-van-den-berghe.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-02-Cehave.jpg"
+  },
+  {
+   "name": "Cenexi",
+   "file": "logo-cenexi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-05-Cenexi.jpg"
+  },
+  {
+   "name": "Cennox",
+   "file": "logo-cennox.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-03-Cennox.jpg"
+  },
+  {
+   "name": "CET",
+   "file": "logo-cet.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-00-CET.jpg"
+  },
+  {
+   "name": "Chacon",
+   "file": "logo-chacon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-01-Chacon.jpg"
+  },
+  {
+   "name": "Chronocam",
+   "file": "logo-chronocam.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-01-Chronocam.jpg"
+  },
+  {
+   "name": "Cisco",
+   "file": "logo-cisco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-00-Cisco.jpg"
+  },
+  {
+   "name": "Ciseo",
+   "file": "logo-ciseo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-05-Ciseo.jpg"
+  },
+  {
+   "name": "Citius Engineering",
+   "file": "logo-citius-engineering.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-00-Citus.jpg"
+  },
+  {
+   "name": "CMOSIS",
+   "file": "logo-cmosis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-00-CMOSIS.jpg"
+  },
+  {
+   "name": "Coca-Cola",
+   "file": "logo-coca-cola.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-02-CocaCola.jpg"
+  },
+  {
+   "name": "Cochlear",
+   "file": "logo-cochlear.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-02-Cochlear.jpg"
+  },
+  {
+   "name": "Cofely Quentris",
+   "file": "logo-cofely-quentris.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-00-Cofely.jpg"
+  },
+  {
+   "name": "Colinbus",
+   "file": "logo-colinbus.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-01-Colinbus.jpg"
+  },
+  {
+   "name": "Colruyt",
+   "file": "logo-colruyt.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-05-Colruyt.jpg"
+  },
+  {
+   "name": "Comate",
+   "file": "logo-comate.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-01-Comate.jpg"
+  },
+  {
+   "name": "Comfort Heating",
+   "file": "logo-comfort-heating.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-03-ComfortHeating.jpg"
+  },
+  {
+   "name": "Commercial Metals Company",
+   "file": "logo-commercial-metals-company.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-01-CommercialMetals.jpg"
+  },
+  {
+   "name": "CommScope",
+   "file": "logo-commscope.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-02-Commscope.jpg"
+  },
+  {
+   "name": "Connect Group",
+   "file": "logo-connect-group.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-04-ConnectGroup.jpg"
+  },
+  {
+   "name": "Connectronics",
+   "file": "logo-connectronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-05-Connectronics.jpg"
+  },
+  {
+   "name": "Conver",
+   "file": "logo-conver.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-00-Conver.jpg"
+  },
+  {
+   "name": "Coty",
+   "file": "logo-coty.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-03-COTY.jpg"
+  },
+  {
+   "name": "Crop's",
+   "file": "logo-crop-s.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-00-CROPS.jpg"
+  },
+  {
+   "name": "CropDesign",
+   "file": "logo-cropdesign.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-01-cropdesign.jpg"
+  },
+  {
+   "name": "Cypress",
+   "file": "logo-cypress.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-05-Cypress.jpg"
+  },
+  {
+   "name": "D+M Group",
+   "file": "logo-d-and-m-group.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-01-DMGroup.jpg"
+  },
+  {
+   "name": "Daikin",
+   "file": "logo-daikin.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-01-Daikiin.jpg"
+  },
+  {
+   "name": "Daktronics",
+   "file": "logo-daktronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-04-Daktronics.jpg"
+  },
+  {
+   "name": "Dalemans",
+   "file": "logo-dalemans.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-00-Dalemans.jpg"
+  },
+  {
+   "name": "Dana",
+   "file": "logo-dana.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-01-DANA.jpg"
+  },
+  {
+   "name": "Dare!!",
+   "file": "logo-dare.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-05-Dare.jpg"
+  },
+  {
+   "name": "Daub Bakery Machinery",
+   "file": "logo-daub-bakery-machinery.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-21-25-04-DAUB.jpg"
+  },
+  {
+   "name": "De Jong Holland",
+   "file": "logo-de-jong-holland.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-03-DeJong.jpg"
+  },
+  {
+   "name": "De Lijn",
+   "file": "logo-de-lijn.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-02-DeLijn.jpg"
+  },
+  {
+   "name": "Deba",
+   "file": "logo-deba.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-01-Deba.jpg"
+  },
+  {
+   "name": "Dekeyzer",
+   "file": "logo-dekeyzer.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-04-DeKeyzer.jpg"
+  },
+  {
+   "name": "Deknudt Mirrors",
+   "file": "logo-deknudt-mirrors.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-02-DeknudtMirrors.jpg"
+  },
+  {
+   "name": "Delft Instruments",
+   "file": "logo-delft-instruments.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-01-Delft-instruments.jpg"
+  },
+  {
+   "name": "Delpharm",
+   "file": "logo-delpharm.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-05-Delpharm.jpg"
+  },
+  {
+   "name": "Deltalight",
+   "file": "logo-deltalight.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-01-Deltalight.jpg"
+  },
+  {
+   "name": "Deltatec",
+   "file": "logo-deltatec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-05-DELTATEC.jpg"
+  },
+  {
+   "name": "Dhollandia",
+   "file": "logo-dhollandia.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-02-DHOLLANDIA.jpg"
+  },
+  {
+   "name": "Diebold",
+   "file": "logo-diebold.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-04-Diebold.jpg"
+  },
+  {
+   "name": "Dimenco",
+   "file": "logo-dimenco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-01-DIMENCO.jpg"
+  },
+  {
+   "name": "Dinec International",
+   "file": "logo-dinec-international.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-03-dinee.jpg"
+  },
+  {
+   "name": "Dobiss",
+   "file": "logo-dobiss.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-01-Dobiss.jpg"
+  },
+  {
+   "name": "Dobit",
+   "file": "logo-dobit.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-01-DOBIT.jpg"
+  },
+  {
+   "name": "Dorc",
+   "file": "logo-dorc.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-03-Dorc.jpg"
+  },
+  {
+   "name": "DOU",
+   "file": "logo-dou.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-00-DOU.jpg"
+  },
+  {
+   "name": "DP",
+   "file": "logo-dp.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-00-dp.jpg"
+  },
+  {
+   "name": "DR Gaming Technology",
+   "file": "logo-dr-gaming-technology.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-00-DR.jpg"
+  },
+  {
+   "name": "Dräger",
+   "file": "logo-drager.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-03-Drager.jpg"
+  },
+  {
+   "name": "DSA Technologies",
+   "file": "logo-dsa-technologies.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-05-DSA.jpg"
+  },
+  {
+   "name": "DTE Systems",
+   "file": "logo-dte-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-03-DTE.jpg"
+  },
+  {
+   "name": "Duma",
+   "file": "logo-duma.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-04-DUMA.jpg"
+  },
+  {
+   "name": "Dymo",
+   "file": "logo-dymo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-26-30-02-DYMO.jpg"
+  },
+  {
+   "name": "EADS",
+   "file": "logo-eads.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-05-EADS.jpg"
+  },
+  {
+   "name": "Eandis",
+   "file": "logo-eandis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-03-Eandis.jpg"
+  },
+  {
+   "name": "EcoNation",
+   "file": "logo-econation.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-04-EcoNattion.jpg"
+  },
+  {
+   "name": "EiA",
+   "file": "logo-eia.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-02-EiA.jpg"
+  },
+  {
+   "name": "Eileo",
+   "file": "logo-eileo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-00-Eilio.jpg"
+  },
+  {
+   "name": "Eisai",
+   "file": "logo-eisai.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-02-Eisai.jpg"
+  },
+  {
+   "name": "Ekinops",
+   "file": "logo-ekinops.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-00-Ekinops.jpg"
+  },
+  {
+   "name": "eKrypto",
+   "file": "logo-ekrypto.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-01-eKrypto.jpg"
+  },
+  {
+   "name": "Electronic Design",
+   "file": "logo-electronic-design.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-05-EletronicDesign.jpg"
+  },
+  {
+   "name": "Elektor",
+   "file": "logo-elektor.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-03-Elektor.jpg"
+  },
+  {
+   "name": "Elipse",
+   "file": "logo-elipse.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-01-Elipse.jpg"
+  },
+  {
+   "name": "Elster",
+   "file": "logo-elster.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-05-elster.jpg"
+  },
+  {
+   "name": "Emerson",
+   "file": "logo-emerson.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-02-Emerson.jpg"
+  },
+  {
+   "name": "Emrol",
+   "file": "logo-emrol.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-00-Emrol.jpg"
+  },
+  {
+   "name": "Encap Drug Delivery",
+   "file": "logo-encap-drug-delivery.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-03-encap.jpg"
+  },
+  {
+   "name": "endoSAT",
+   "file": "logo-endosat.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-00-endoSAT.jpg"
+  },
+  {
+   "name": "EnergyICT",
+   "file": "logo-energyict.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-03-EnergyICT.jpg"
+  },
+  {
+   "name": "Engie Fabricom",
+   "file": "logo-engie-fabricom.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-04-Engie.jpg"
+  },
+  {
+   "name": "eNovates",
+   "file": "logo-enovates.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-05-eNovates.jpg"
+  },
+  {
+   "name": "Entrya",
+   "file": "logo-entrya.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-02-entryya.jpg"
+  },
+  {
+   "name": "EPZ",
+   "file": "logo-epz.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-00-EPZ.jpg"
+  },
+  {
+   "name": "Equens Worldline",
+   "file": "logo-equens-worldline.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-04-Equens.jpg"
+  },
+  {
+   "name": "Equicty",
+   "file": "logo-equicty.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-03-equicty.jpg"
+  },
+  {
+   "name": "Equilli",
+   "file": "logo-equilli.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-03-Equilli.jpg"
+  },
+  {
+   "name": "ERG Transit Systems",
+   "file": "logo-erg-transit-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-01-ERG.jpg"
+  },
+  {
+   "name": "Ertzberg",
+   "file": "logo-ertzberg.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-04-Etrzberg.jpg"
+  },
+  {
+   "name": "Esko",
+   "file": "logo-esko.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-02-ESKO.jpg"
+  },
+  {
+   "name": "Esolea",
+   "file": "logo-esolea.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-05-esolea.jpg"
+  },
+  {
+   "name": "Esterline",
+   "file": "logo-esterline.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-01-Esterline.jpg"
+  },
+  {
+   "name": "ESYS",
+   "file": "logo-esys.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-02-ESYS.jpg"
+  },
+  {
+   "name": "ETAP",
+   "file": "logo-etap.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-05-ETAP.jpg"
+  },
+  {
+   "name": "Eur-Automat",
+   "file": "logo-eur-automat.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-04-Eur-automat.jpg"
+  },
+  {
+   "name": "Euresys",
+   "file": "logo-euresys.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-01-Euresys.jpg"
+  },
+  {
+   "name": "Excentis",
+   "file": "logo-excentis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-04-Excentis.jpg"
+  },
+  {
+   "name": "Exia",
+   "file": "logo-exia.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-03-exia.jpg"
+  },
+  {
+   "name": "Expanscience",
+   "file": "logo-expanscience.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-00-Expanscience.jpg"
+  },
+  {
+   "name": "Explorentis",
+   "file": "logo-explorentis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-05-Explorentis.jpg"
+  },
+  {
+   "name": "EZ",
+   "file": "logo-ez.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-02-EZ.jpg"
+  },
+  {
+   "name": "Facimprim",
+   "file": "logo-facimprim.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-02-Facimprim.jpg"
+  },
+  {
+   "name": "Fagron",
+   "file": "logo-fagron.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-02-Fagron.jpg"
+  },
+  {
+   "name": "Famar",
+   "file": "logo-famar.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-00-Famar.jpg"
+  },
+  {
+   "name": "Famostar",
+   "file": "logo-famostar.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-02-Famostar.jpg"
+  },
+  {
+   "name": "Fasttel",
+   "file": "logo-fasttel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-05-FAsttel.jpg"
+  },
+  {
+   "name": "Fechner",
+   "file": "logo-fechner.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-02-Fechner.jpg"
+  },
+  {
+   "name": "FertiPro",
+   "file": "logo-fertipro.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-01-FertiPro.jpg"
+  },
+  {
+   "name": "FGS Pro",
+   "file": "logo-fgs-pro.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-04-FGSPRO.jpg"
+  },
+  {
+   "name": "Fifthplay",
+   "file": "logo-fifthplay.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-01-Fifthplay.jpg"
+  },
+  {
+   "name": "FLIR",
+   "file": "logo-flir.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-00-FLir.jpg"
+  },
+  {
+   "name": "FN Herstal",
+   "file": "logo-fn-herstal.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-03-FN.jpg"
+  },
+  {
+   "name": "Fonitel",
+   "file": "logo-fonitel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-00-Fonitel.jpg"
+  },
+  {
+   "name": "Fugro",
+   "file": "logo-fugro.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-05-Fugro.jpg"
+  },
+  {
+   "name": "Fujirebio",
+   "file": "logo-fujirebio.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-03-Fujirebio.jpg"
+  },
+  {
+   "name": "Fullup",
+   "file": "logo-fullup.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-04-Fullup.jpg"
+  },
+  {
+   "name": "Fullwood",
+   "file": "logo-fullwood.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-03-Fullwood.jpg"
+  },
+  {
+   "name": "Fullwood Packo",
+   "file": "logo-fullwood-packo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-04-Packo.jpg"
+  },
+  {
+   "name": "Futech",
+   "file": "logo-futech.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-01-Futech.jpg"
+  },
+  {
+   "name": "Galderma",
+   "file": "logo-galderma.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-00-Galderma.jpg"
+  },
+  {
+   "name": "Galvasteel",
+   "file": "logo-galvasteel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-02-Galvasteel.jpg"
+  },
+  {
+   "name": "Gascogne",
+   "file": "logo-gascogne.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-00-Gascogne.jpg"
+  },
+  {
+   "name": "GBO",
+   "file": "logo-gbo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-04-GBO.jpg"
+  },
+  {
+   "name": "GeoLink",
+   "file": "logo-geolink.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-03-GeoLink.jpg"
+  },
+  {
+   "name": "Geoxyz",
+   "file": "logo-geoxyz.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-02-Geoxyz.jpg"
+  },
+  {
+   "name": "Gerresheimer",
+   "file": "logo-gerresheimer.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-02-Gerresheimer.jpg"
+  },
+  {
+   "name": "Gilbos",
+   "file": "logo-gilbos.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-01-Gillbos.jpg"
+  },
+  {
+   "name": "Gillam-FEi",
+   "file": "logo-gillam-fei.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-01-Gillan.jpg"
+  },
+  {
+   "name": "Goelst",
+   "file": "logo-goelst.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-05-Goelst.jpg"
+  },
+  {
+   "name": "Gotron",
+   "file": "logo-gotron.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-04-Gotron.jpg"
+  },
+  {
+   "name": "Grammer EIA Electronics",
+   "file": "logo-grammer-eia-electronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-01-Grammer.jpg"
+  },
+  {
+   "name": "Grass Valley",
+   "file": "logo-grass-valley.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-03-grass-valley.jpg"
+  },
+  {
+   "name": "Green Seal",
+   "file": "logo-green-seal.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-02-GreenSeal.jpg"
+  },
+  {
+   "name": "GSK",
+   "file": "logo-gsk.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-00-GSK.jpg"
+  },
+  {
+   "name": "Guerbet",
+   "file": "logo-guerbet.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-04-Guerbet.jpg"
+  },
+  {
+   "name": "Gymna",
+   "file": "logo-gymna.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-00-Gymna.jpg"
+  },
+  {
+   "name": "Hammer-IMS",
+   "file": "logo-hammer-ims.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-02-Hammer-IMS.jpg"
+  },
+  {
+   "name": "Handimove",
+   "file": "logo-handimove.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-04-Handimove.jpg"
+  },
+  {
+   "name": "Hannecard",
+   "file": "logo-hannecard.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-02-Hannecard.jpg"
+  },
+  {
+   "name": "Harman",
+   "file": "logo-harman.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-00-Harman.jpg"
+  },
+  {
+   "name": "HBM",
+   "file": "logo-hbm.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-01-HBM.jpg"
+  },
+  {
+   "name": "HCI",
+   "file": "logo-hci.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-05-HCI.jpg"
+  },
+  {
+   "name": "Heraeus",
+   "file": "logo-heraeus.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-05-Heraeus.jpg"
+  },
+  {
+   "name": "Herbert Smith Freehills",
+   "file": "logo-herbert-smith-freehills.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-04-HErbertSF.jpg"
+  },
+  {
+   "name": "Hettich",
+   "file": "logo-hettich.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-05-Hettich.jpg"
+  },
+  {
+   "name": "Hoerbiger",
+   "file": "logo-hoerbiger.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-03-Hoerbiger.jpg"
+  },
+  {
+   "name": "Holland Mechanics",
+   "file": "logo-holland-mechanics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-04-Holland-mechanics-DUBBEL.jpg"
+  },
+  {
+   "name": "Home Potager",
+   "file": "logo-home-potager.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-05-HomePotager.jpg"
+  },
+  {
+   "name": "House of Music",
+   "file": "logo-house-of-music.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-03-HOM.jpg"
+  },
+  {
+   "name": "HSF",
+   "file": "logo-hsf.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-03-hsf.jpg"
+  },
+  {
+   "name": "Huawei",
+   "file": "logo-huawei.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-02-Huawei.jpg"
+  },
+  {
+   "name": "HVD",
+   "file": "logo-hvd.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-03-HVD.jpg"
+  },
+  {
+   "name": "I-care",
+   "file": "logo-i-care.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-36-40-01-I-care.jpg"
+  },
+  {
+   "name": "IBA",
+   "file": "logo-iba.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-00-Iba.jpg"
+  },
+  {
+   "name": "Icoms",
+   "file": "logo-icoms.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-05-icoms.jpg"
+  },
+  {
+   "name": "imec",
+   "file": "logo-imec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-02-imec.jpg"
+  },
+  {
+   "name": "IMT",
+   "file": "logo-imt.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-00-IMT.jpg"
+  },
+  {
+   "name": "In The Pocket",
+   "file": "logo-in-the-pocket.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-04-in-the-pocket.jpg"
+  },
+  {
+   "name": "Incosa Solutions",
+   "file": "logo-incosa-solutions.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-01-incosa.jpg"
+  },
+  {
+   "name": "Indic",
+   "file": "logo-indic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-01-Indic.jpg"
+  },
+  {
+   "name": "Infineon",
+   "file": "logo-infineon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-01-Infineon.jpg"
+  },
+  {
+   "name": "Infrabel",
+   "file": "logo-infrabel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-03-Infrabel.jpg"
+  },
+  {
+   "name": "Innothera",
+   "file": "logo-innothera.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-04-inoohera.jpg"
+  },
+  {
+   "name": "Intellect",
+   "file": "logo-intellect.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-00-Intellect.jpg"
+  },
+  {
+   "name": "IntoPhysio",
+   "file": "logo-intophysio.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-04-IntoPhysio.jpg"
+  },
+  {
+   "name": "Inverto",
+   "file": "logo-inverto.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-00-Inverto.jpg"
+  },
+  {
+   "name": "IPTE",
+   "file": "logo-ipte.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-02-IPTE.jpg"
+  },
+  {
+   "name": "Iristick",
+   "file": "logo-iristick.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-01-iristick.jpg"
+  },
+  {
+   "name": "iXblue",
+   "file": "logo-ixblue.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-03-IXBLUE.jpg"
+  },
+  {
+   "name": "Jabbla",
+   "file": "logo-jabbla.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-05-Jabbla.jpg"
+  },
+  {
+   "name": "Jabil",
+   "file": "logo-jabil.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-04-Jabil.jpg"
+  },
+  {
+   "name": "Janssen",
+   "file": "logo-janssen.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-02-Janssen.jpg"
+  },
+  {
+   "name": "Kinepolis",
+   "file": "logo-kinepolis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-02-Kinepolis.jpg"
+  },
+  {
+   "name": "KLA-Tencor",
+   "file": "logo-kla-tencor.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-03-KLA-Tencor.jpg"
+  },
+  {
+   "name": "KNMI",
+   "file": "logo-knmi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-01-KMINL.jpg"
+  },
+  {
+   "name": "Kroha",
+   "file": "logo-kroha.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-05-kroha.jpg"
+  },
+  {
+   "name": "KST Lighting",
+   "file": "logo-kst-lighting.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-05-KST.jpg"
+  },
+  {
+   "name": "LabNation",
+   "file": "logo-labnation.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-00-LabNation.jpg"
+  },
+  {
+   "name": "Laborelec",
+   "file": "logo-laborelec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-04-Loborelec.jpg"
+  },
+  {
+   "name": "Lambda-X",
+   "file": "logo-lambda-x.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-04-LambdaX.jpg"
+  },
+  {
+   "name": "Lampia",
+   "file": "logo-lampia.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-03-lampia.jpg"
+  },
+  {
+   "name": "Leclanché",
+   "file": "logo-leclanche.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-03-Leclanche.jpg"
+  },
+  {
+   "name": "Ledlite",
+   "file": "logo-ledlite.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-02-ledlite.jpg"
+  },
+  {
+   "name": "LEDsGO",
+   "file": "logo-ledsgo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-04-LEDSGO.jpg"
+  },
+  {
+   "name": "LEO Pharma",
+   "file": "logo-leo-pharma.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-04-Leo.jpg"
+  },
+  {
+   "name": "Leranti",
+   "file": "logo-leranti.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-01-Leranti.jpg"
+  },
+  {
+   "name": "LHM Instrumentation",
+   "file": "logo-lhm-instrumentation.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-00-LHM.jpg"
+  },
+  {
+   "name": "Lighting Accents",
+   "file": "logo-lighting-accents.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-02-LightingAccents.jpg"
+  },
+  {
+   "name": "Lilly",
+   "file": "logo-lilly.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-31-35-03-Lilly.jpg"
+  },
+  {
+   "name": "Limtronik",
+   "file": "logo-limtronik.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-03-Limtronik.jpg"
+  },
+  {
+   "name": "LinQ",
+   "file": "logo-linq.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-01-Linq.jpg"
+  },
+  {
+   "name": "Liomont",
+   "file": "logo-liomont.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-05-Liomont.jpg"
+  },
+  {
+   "name": "Litto",
+   "file": "logo-litto.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-05-Litho.jpg"
+  },
+  {
+   "name": "LMS",
+   "file": "logo-lms.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-00-LMS.jpg"
+  },
+  {
+   "name": "LS Bedding Group",
+   "file": "logo-ls-bedding-group.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-04-Bedding.jpg"
+  },
+  {
+   "name": "Lux Projects",
+   "file": "logo-lux-projects.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-02-VLUX-projects.jpg"
+  },
+  {
+   "name": "M&L Electronics",
+   "file": "logo-m-and-l-electronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-01-MenLelectro.jpg"
+  },
+  {
+   "name": "M4KE.IT",
+   "file": "logo-m4ke-it.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-00-M4KEIT.jpg"
+  },
+  {
+   "name": "Macq",
+   "file": "logo-macq.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-04-Macq.jpg"
+  },
+  {
+   "name": "Made for your table",
+   "file": "logo-made-for-your-table.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-02-madeforyourtable.jpg"
+  },
+  {
+   "name": "Madrivi",
+   "file": "logo-madrivi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-03-Madrivi.jpg"
+  },
+  {
+   "name": "Maneesh Pharmaceuticals",
+   "file": "logo-maneesh-pharmaceuticals.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-05-Maneesh.jpg"
+  },
+  {
+   "name": "Martin",
+   "file": "logo-martin.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-02-Martin.jpg"
+  },
+  {
+   "name": "Mastervolt",
+   "file": "logo-mastervolt.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-02-Mastervolt.jpg"
+  },
+  {
+   "name": "Materialise",
+   "file": "logo-materialise.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-01-Materialmise.jpg"
+  },
+  {
+   "name": "Medatec",
+   "file": "logo-medatec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-01-medatec.jpg"
+  },
+  {
+   "name": "Medec",
+   "file": "logo-medec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-02-medec.jpg"
+  },
+  {
+   "name": "Melexis",
+   "file": "logo-melexis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-01-Melexis.jpg"
+  },
+  {
+   "name": "Merck",
+   "file": "logo-merck.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-02-Merck.jpg"
+  },
+  {
+   "name": "Merck Sharp & Dohme",
+   "file": "logo-merck-sharp-and-dohme.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-05-merck-sharp-dohme.jpg"
+  },
+  {
+   "name": "Metes Metech",
+   "file": "logo-metes-metech.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-04-MetesMetch.jpg"
+  },
+  {
+   "name": "Meucci Solutions",
+   "file": "logo-meucci-solutions.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-00-meucci.jpg"
+  },
+  {
+   "name": "Mevoco",
+   "file": "logo-mevoco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-03-Mevoco.jpg"
+  },
+  {
+   "name": "Micromega Dynamics",
+   "file": "logo-micromega-dynamics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-02-micromega.jpg"
+  },
+  {
+   "name": "Midas Pool Products",
+   "file": "logo-midas-pool-products.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-04-Midas.jpg"
+  },
+  {
+   "name": "MiDiagnostics",
+   "file": "logo-midiagnostics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-03-midiagnostics.jpg"
+  },
+  {
+   "name": "Minix",
+   "file": "logo-minix.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-01-minx.jpg"
+  },
+  {
+   "name": "Minkels",
+   "file": "logo-minkels.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-00-minkels.jpg"
+  },
+  {
+   "name": "Minze",
+   "file": "logo-minze.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-05-Minze.jpg"
+  },
+  {
+   "name": "Mister Minit",
+   "file": "logo-mister-minit.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-04-MisterMinit.jpg"
+  },
+  {
+   "name": "Mobima",
+   "file": "logo-mobima.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-00-Mobima.jpg"
+  },
+  {
+   "name": "Mol d'Art",
+   "file": "logo-mol-d-art.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-02-Moldart.jpg"
+  },
+  {
+   "name": "Molecubes",
+   "file": "logo-molecubes.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-05-Molecubes.jpg"
+  },
+  {
+   "name": "Movis",
+   "file": "logo-movis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-05-movis.jpg"
+  },
+  {
+   "name": "MSD",
+   "file": "logo-msd.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-04-MSD.jpg"
+  },
+  {
+   "name": "MT",
+   "file": "logo-mt.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-00-mt.jpg"
+  },
+  {
+   "name": "Multicap",
+   "file": "logo-multicap.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-05-Multicap.jpg"
+  },
+  {
+   "name": "Multitel",
+   "file": "logo-multitel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-01-Multitel.jpg"
+  },
+  {
+   "name": "Mylan",
+   "file": "logo-mylan.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-03-Mylan.jpg"
+  },
+  {
+   "name": "nanoGrid",
+   "file": "logo-nanogrid.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-02-nanoGrid.jpg"
+  },
+  {
+   "name": "National Physical Laboratory",
+   "file": "logo-national-physical-laboratory.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-04-NPL.jpg"
+  },
+  {
+   "name": "Nedinsco",
+   "file": "logo-nedinsco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-01-Nedinsco.jpg"
+  },
+  {
+   "name": "New Tinxs",
+   "file": "logo-new-tinxs.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-03-NewTinxs.jpg"
+  },
+  {
+   "name": "Newell Rubbermaid",
+   "file": "logo-newell-rubbermaid.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-00-Newell.jpg"
+  },
+  {
+   "name": "Newtec",
+   "file": "logo-newtec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-05-Newtec.jpg"
+  },
+  {
+   "name": "Nexans",
+   "file": "logo-nexans.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-02-Nexans.jpg"
+  },
+  {
+   "name": "Nexperia",
+   "file": "logo-nexperia.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-04-Nexperia.jpg"
+  },
+  {
+   "name": "Next Scan Technology",
+   "file": "logo-next-scan-technology.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-01-nextscan.jpg"
+  },
+  {
+   "name": "NextPharma",
+   "file": "logo-nextpharma.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-00-NextPharma.jpg"
+  },
+  {
+   "name": "Nijkerk Computer Solutions",
+   "file": "logo-nijkerk-computer-solutions.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-03-Nijkerk.jpg"
+  },
+  {
+   "name": "Niko",
+   "file": "logo-niko.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-00-niko.jpg"
+  },
+  {
+   "name": "Nikon",
+   "file": "logo-nikon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-03-Nikon.jpg"
+  },
+  {
+   "name": "Ninix Technologies",
+   "file": "logo-ninix-technologies.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-05-NINIX.jpg"
+  },
+  {
+   "name": "Norgine",
+   "file": "logo-norgine.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-02-Norgine.jpg"
+  },
+  {
+   "name": "Novartis",
+   "file": "logo-novartis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-03-Novartis.jpg"
+  },
+  {
+   "name": "Novy",
+   "file": "logo-novy.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-01-Novy.jpg"
+  },
+  {
+   "name": "NRB",
+   "file": "logo-nrb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-04-NRB.jpg"
+  },
+  {
+   "name": "Nuance",
+   "file": "logo-nuance.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-05-Nuance.jpg"
+  },
+  {
+   "name": "NXP",
+   "file": "logo-nxp.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-02-NXP.jpg"
+  },
+  {
+   "name": "Octopus",
+   "file": "logo-octopus.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-11-15-05-Octopus.jpg"
+  },
+  {
+   "name": "Océ",
+   "file": "logo-oce.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-03-OCE.jpg"
+  },
+  {
+   "name": "OIP Sensor Systems",
+   "file": "logo-oip-sensor-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-02-OIP.jpg"
+  },
+  {
+   "name": "Olin Hunt",
+   "file": "logo-olin-hunt.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-00-Olin-Hunt.jpg"
+  },
+  {
+   "name": "Omron",
+   "file": "logo-omron.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-00-omron.jpg"
+  },
+  {
+   "name": "ON Semiconductor",
+   "file": "logo-on-semiconductor.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-00-ON-Semi.jpg"
+  },
+  {
+   "name": "One Smart Control",
+   "file": "logo-one-smart-control.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-04-ONE.jpg"
+  },
+  {
+   "name": "OneAccess",
+   "file": "logo-oneaccess.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-05-OneAcces.jpg"
+  },
+  {
+   "name": "OneTwo",
+   "file": "logo-onetwo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-01-onetwo.jpg"
+  },
+  {
+   "name": "OpenMotics",
+   "file": "logo-openmotics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-00-Openmotics.jpg"
+  },
+  {
+   "name": "Optimum Sorting",
+   "file": "logo-optimum-sorting.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-03-optmum.jpg"
+  },
+  {
+   "name": "ORA",
+   "file": "logo-ora.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-04-ora.jpg"
+  },
+  {
+   "name": "Orban Microwave Products",
+   "file": "logo-orban-microwave-products.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-02-OIMP.jpg"
+  },
+  {
+   "name": "Orga",
+   "file": "logo-orga.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-01-orga.jpg"
+  },
+  {
+   "name": "OTN Systems",
+   "file": "logo-otn-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-01-OTNsyst.jpg"
+  },
+  {
+   "name": "Ovinto",
+   "file": "logo-ovinto.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-00-OVINTO.jpg"
+  },
+  {
+   "name": "Ovizio",
+   "file": "logo-ovizio.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-05-ovizio.jpg"
+  },
+  {
+   "name": "Pall",
+   "file": "logo-pall.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-04-PALL.jpg"
+  },
+  {
+   "name": "ParcelHome",
+   "file": "logo-parcelhome.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-01-ParcelHome.jpg"
+  },
+  {
+   "name": "PCdata",
+   "file": "logo-pcdata.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-02-PCdata.jpg"
+  },
+  {
+   "name": "Peira",
+   "file": "logo-peira.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-03-Piera.jpg"
+  },
+  {
+   "name": "Petersime",
+   "file": "logo-petersime.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-04-PETERSIME.jpg"
+  },
+  {
+   "name": "Pfizer",
+   "file": "logo-pfizer.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-03-Pfizer.jpg"
+  },
+  {
+   "name": "Pharma Science",
+   "file": "logo-pharma-science.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-00-PharmaScience.jpg"
+  },
+  {
+   "name": "Philips",
+   "file": "logo-philips.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-01-Philips.jpg"
+  },
+  {
+   "name": "Phoenix Contact",
+   "file": "logo-phoenix-contact.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-05-PhoenixContact.jpg"
+  },
+  {
+   "name": "Phyto-IT",
+   "file": "logo-phyto-it.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-01-Phyto-IT.jpg"
+  },
+  {
+   "name": "PIC",
+   "file": "logo-pic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-05-PIC.jpg"
+  },
+  {
+   "name": "PICS",
+   "file": "logo-pics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-01-PICS.jpg"
+  },
+  {
+   "name": "Pidbull",
+   "file": "logo-pidbull.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-04-pidbull.jpg"
+  },
+  {
+   "name": "Pierre Fabre",
+   "file": "logo-pierre-fabre.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-00-PiereFabre.jpg"
+  },
+  {
+   "name": "Pilipili",
+   "file": "logo-pilipili.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-02-pilipili.jpg"
+  },
+  {
+   "name": "Pinga",
+   "file": "logo-pinga.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-03-pinga.jpg"
+  },
+  {
+   "name": "Piodrone",
+   "file": "logo-piodrone.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-00-Piodrone.jpg"
+  },
+  {
+   "name": "Pioneer",
+   "file": "logo-pioneer.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-01-Pioneer.jpg"
+  },
+  {
+   "name": "Pliva",
+   "file": "logo-pliva.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-05-PLIVA.jpg"
+  },
+  {
+   "name": "Plug N Play",
+   "file": "logo-plug-n-play.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-03-PLUGnPLAY.jpg"
+  },
+  {
+   "name": "Plugwise",
+   "file": "logo-plugwise.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-04-Plugwise.jpg"
+  },
+  {
+   "name": "ProCepT",
+   "file": "logo-procept.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-04-ProCepT.jpg"
+  },
+  {
+   "name": "Prodata Mobility Systems",
+   "file": "logo-prodata-mobility-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-03-Prodata.jpg"
+  },
+  {
+   "name": "Prodrive Technologies",
+   "file": "logo-prodrive-technologies.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-02-PRODRIVE.jpg"
+  },
+  {
+   "name": "Producentenorganisatie van de Nederlandse Mosselcultuur",
+   "file": "logo-producentenorganisatie-van-de-nederlandse-mosselcultuur.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-02-Producentenorganisatie.jpg"
+  },
+  {
+   "name": "Prophesee",
+   "file": "logo-prophesee.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-61-65-00-Prophesee.jpg"
+  },
+  {
+   "name": "Propulsion Systems",
+   "file": "logo-propulsion-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-03-Propulsion.jpg"
+  },
+  {
+   "name": "PsiControl",
+   "file": "logo-psicontrol.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-05-Psi.jpg"
+  },
+  {
+   "name": "Pullmaflex",
+   "file": "logo-pullmaflex.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-03-Pullmaflex.jpg"
+  },
+  {
+   "name": "Punch Powertrain",
+   "file": "logo-punch-powertrain.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-00-Punch.jpg"
+  },
+  {
+   "name": "Purna Pharma",
+   "file": "logo-purna-pharma.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-04-Putna.jpg"
+  },
+  {
+   "name": "Qbus",
+   "file": "logo-qbus.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-02-Qbus.jpg"
+  },
+  {
+   "name": "QCare",
+   "file": "logo-qcare.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-02-QCARE.jpg"
+  },
+  {
+   "name": "QinetiQ",
+   "file": "logo-qinetiq.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-00-Qinetiq.jpg"
+  },
+  {
+   "name": "Qualiphar",
+   "file": "logo-qualiphar.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-03-Qualiphar.jpg"
+  },
+  {
+   "name": "Quante",
+   "file": "logo-quante.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-01-Quante.jpg"
+  },
+  {
+   "name": "Quilla",
+   "file": "logo-quilla.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-05-Quilla.jpg"
+  },
+  {
+   "name": "Quimesis",
+   "file": "logo-quimesis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-04-Quimesis.jpg"
+  },
+  {
+   "name": "Quooker",
+   "file": "logo-quooker.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-01-Quooker.jpg"
+  },
+  {
+   "name": "Racktivity",
+   "file": "logo-racktivity.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-00-Racktivity.jpg"
+  },
+  {
+   "name": "Radio Zeeland DMP",
+   "file": "logo-radio-zeeland-dmp.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-05-Radio-Zeeland.jpg"
+  },
+  {
+   "name": "Recipharm",
+   "file": "logo-recipharm.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-66-70-04-Recipharm.jpg"
+  },
+  {
+   "name": "Rekafa",
+   "file": "logo-rekafa.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-01-rekafa.jpg"
+  },
+  {
+   "name": "Remedent",
+   "file": "logo-remedent.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-05-Remedent.jpg"
+  },
+  {
+   "name": "Rena",
+   "file": "logo-rena.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-05-Rena.jpg"
+  },
+  {
+   "name": "Renson",
+   "file": "logo-renson.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-03-Renson.jpg"
+  },
+  {
+   "name": "Reynaers Aluminium",
+   "file": "logo-reynaers-aluminium.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-00-Reynaers.jpg"
+  },
+  {
+   "name": "Rf-t",
+   "file": "logo-rf-t.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-00-Rf-t.jpg"
+  },
+  {
+   "name": "Roche",
+   "file": "logo-roche.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-02-Roche.jpg"
+  },
+  {
+   "name": "Rochester Gauges",
+   "file": "logo-rochester-gauges.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-04-Rochester.jpg"
+  },
+  {
+   "name": "Rohde & Schwarz",
+   "file": "logo-rohde-and-schwarz.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-04-Rohde-schwarz.jpg"
+  },
+  {
+   "name": "Rotarex",
+   "file": "logo-rotarex.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-05-Rotarex.jpg"
+  },
+  {
+   "name": "Samsonite",
+   "file": "logo-samsonite.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-03-Samsonite.jpg"
+  },
+  {
+   "name": "Samsung Electronics",
+   "file": "logo-samsung-electronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-01-Samsung.jpg"
+  },
+  {
+   "name": "Sanofi",
+   "file": "logo-sanofi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-00-Sanofi.jpg"
+  },
+  {
+   "name": "Scalian",
+   "file": "logo-scalian.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-04-Scalkian.jpg"
+  },
+  {
+   "name": "Schindler",
+   "file": "logo-schindler.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-56-60-04-Schindler.jpg"
+  },
+  {
+   "name": "Schréder",
+   "file": "logo-schreder.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-00-Schreder.jpg"
+  },
+  {
+   "name": "See Telecom",
+   "file": "logo-see-telecom.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-04-SeeTelecom.jpg"
+  },
+  {
+   "name": "Sensolid",
+   "file": "logo-sensolid.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-05-Sensolid.jpg"
+  },
+  {
+   "name": "Septentrio",
+   "file": "logo-septentrio.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-05-Sepentrio.jpg"
+  },
+  {
+   "name": "Servier",
+   "file": "logo-servier.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-01-Servier.jpg"
+  },
+  {
+   "name": "SGS",
+   "file": "logo-sgs.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-00-SGS.jpg"
+  },
+  {
+   "name": "Showled",
+   "file": "logo-showled.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-02-SHOWLED.jpg"
+  },
+  {
+   "name": "Siemens",
+   "file": "logo-siemens.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-03-Siemens.jpg"
+  },
+  {
+   "name": "Signco",
+   "file": "logo-signco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-01-signco.jpg"
+  },
+  {
+   "name": "SIIIB Technologies",
+   "file": "logo-siiib-technologies.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-01-SIIIB.jpg"
+  },
+  {
+   "name": "Silex Insight",
+   "file": "logo-silex-insight.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-03-SILEX.jpg"
+  },
+  {
+   "name": "Silicon Labs",
+   "file": "logo-silicon-labs.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-05-SiliconLabs.jpg"
+  },
+  {
+   "name": "Smappee",
+   "file": "logo-smappee.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-03-Smlappee.jpg"
+  },
+  {
+   "name": "SMB",
+   "file": "logo-smb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-04-SMB.jpg"
+  },
+  {
+   "name": "Sobinco",
+   "file": "logo-sobinco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-02-Sobinco.jpg"
+  },
+  {
+   "name": "Socomec",
+   "file": "logo-socomec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-00-Socomec.jpg"
+  },
+  {
+   "name": "Sofics",
+   "file": "logo-sofics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-05-SOFICS.jpg"
+  },
+  {
+   "name": "SoftAtHome",
+   "file": "logo-softathome.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-00-softathome.jpg"
+  },
+  {
+   "name": "SoftKinetic",
+   "file": "logo-softkinetic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-02-SoftKinectic.jpg"
+  },
+  {
+   "name": "SolarVenti",
+   "file": "logo-solarventi.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-04-SolarVenti.jpg"
+  },
+  {
+   "name": "Soleras Advanced Coatings",
+   "file": "logo-soleras-advanced-coatings.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-00-Soleras.jpg"
+  },
+  {
+   "name": "Soliver",
+   "file": "logo-soliver.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-00-Soliver.jpg"
+  },
+  {
+   "name": "Somati Systems",
+   "file": "logo-somati-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-05-somati.jpg"
+  },
+  {
+   "name": "Sorama",
+   "file": "logo-sorama.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-00-Sorama.jpg"
+  },
+  {
+   "name": "SoundTalks",
+   "file": "logo-soundtalks.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-02-Soundtalks.jpg"
+  },
+  {
+   "name": "Space Applications Services",
+   "file": "logo-space-applications-services.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-01-spaceapplications.jpg"
+  },
+  {
+   "name": "Spica",
+   "file": "logo-spica.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-04-SPICA.jpg"
+  },
+  {
+   "name": "Spiromatic",
+   "file": "logo-spiromatic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-02-spiromatic.jpg"
+  },
+  {
+   "name": "Spronken Orthopedie",
+   "file": "logo-spronken-orthopedie.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-03-Spronken.jpg"
+  },
+  {
+   "name": "SSBV",
+   "file": "logo-ssbv.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-02-SSBV.jpg"
+  },
+  {
+   "name": "Stema Systems",
+   "file": "logo-stema-systems.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-03-STema-Systems.jpg"
+  },
+  {
+   "name": "Stevo Electric",
+   "file": "logo-stevo-electric.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-01-Stevo.jpg"
+  },
+  {
+   "name": "STIB-MIVB",
+   "file": "logo-stib-mivb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-01-MIVB-Brussles.jpg"
+  },
+  {
+   "name": "Stillemans",
+   "file": "logo-stillemans.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-00-Stillemans.jpg"
+  },
+  {
+   "name": "STMicroelectronics",
+   "file": "logo-stmicroelectronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-00-STMelec.jpg"
+  },
+  {
+   "name": "Storex",
+   "file": "logo-storex.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-05-Storex-techn.jpg"
+  },
+  {
+   "name": "Stow",
+   "file": "logo-stow.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-02-STOW.jpg"
+  },
+  {
+   "name": "Suez",
+   "file": "logo-suez.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-04-Suez.jpg"
+  },
+  {
+   "name": "Suez Sita",
+   "file": "logo-suez-sita.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-04-Sita.jpg"
+  },
+  {
+   "name": "SumaCare",
+   "file": "logo-sumacare.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-01-SumaCare.jpg"
+  },
+  {
+   "name": "Summa",
+   "file": "logo-summa.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-02-Summa.jpg"
+  },
+  {
+   "name": "Susteq",
+   "file": "logo-susteq.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-00-susteq.jpg"
+  },
+  {
+   "name": "Synamedia",
+   "file": "logo-synamedia.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-05-Synamedia.jpg"
+  },
+  {
+   "name": "TEC",
+   "file": "logo-tec.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-01-TEC.jpg"
+  },
+  {
+   "name": "Techmedic International",
+   "file": "logo-techmedic-international.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-00-Techmedic.jpg"
+  },
+  {
+   "name": "Teledyne DALSA",
+   "file": "logo-teledyne-dalsa.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-04-Teledyne.jpg"
+  },
+  {
+   "name": "Televic",
+   "file": "logo-televic.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-01-Televic.jpg"
+  },
+  {
+   "name": "Telit",
+   "file": "logo-telit.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-03-Telit.jpg"
+  },
+  {
+   "name": "Terumo",
+   "file": "logo-terumo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-03-TERUMO.jpg"
+  },
+  {
+   "name": "Testo",
+   "file": "logo-testo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-76-80-05-testo.jpg"
+  },
+  {
+   "name": "Teva",
+   "file": "logo-teva.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-04-TEVA.jpg"
+  },
+  {
+   "name": "Thales",
+   "file": "logo-thales.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-04-Thales.jpg"
+  },
+  {
+   "name": "Thales Alenia Space",
+   "file": "logo-thales-alenia-space.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-03-ThalesAlenia.jpg"
+  },
+  {
+   "name": "Thales Cryogenics",
+   "file": "logo-thales-cryogenics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-04-Thales.jpg"
+  },
+  {
+   "name": "TheraSolve",
+   "file": "logo-therasolve.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-04-TheraSolve.jpg"
+  },
+  {
+   "name": "ThingsPlay",
+   "file": "logo-thingsplay.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-01-Thingsplay.jpg"
+  },
+  {
+   "name": "Thinka",
+   "file": "logo-thinka.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-03-Thinka.jpg"
+  },
+  {
+   "name": "Thomson",
+   "file": "logo-thomson.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-01-Thomson.jpg"
+  },
+  {
+   "name": "Thule",
+   "file": "logo-thule.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-02-THULE.jpg"
+  },
+  {
+   "name": "ThyssenKrupp",
+   "file": "logo-thyssenkrupp.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-02-Thyssenkrupp.jpg"
+  },
+  {
+   "name": "Ticto",
+   "file": "logo-ticto.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-02-titco.jpg"
+  },
+  {
+   "name": "Topic Embedded Products",
+   "file": "logo-topic-embedded-products.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-05-TOPIC.jpg"
+  },
+  {
+   "name": "Toyota",
+   "file": "logo-toyota.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-01-TOYOTA.jpg"
+  },
+  {
+   "name": "Transics",
+   "file": "logo-transics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-05-Transics.jpg"
+  },
+  {
+   "name": "Trimble",
+   "file": "logo-trimble.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-41-45-00-Trimble.jpg"
+  },
+  {
+   "name": "Trinean",
+   "file": "logo-trinean.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-03-trinean.jpg"
+  },
+  {
+   "name": "Turck",
+   "file": "logo-turck.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-01-TURCK.jpg"
+  },
+  {
+   "name": "TVH",
+   "file": "logo-tvh.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-04-TVH.jpg"
+  },
+  {
+   "name": "Twin Development",
+   "file": "logo-twin-development.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-02-TWIN.jpg"
+  },
+  {
+   "name": "u-blox",
+   "file": "logo-u-blox.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-01-05-05-Ublox.jpg"
+  },
+  {
+   "name": "Ubidata",
+   "file": "logo-ubidata.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-00-ubidata.jpg"
+  },
+  {
+   "name": "UCB",
+   "file": "logo-ucb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-01-ucb.jpg"
+  },
+  {
+   "name": "Unibind",
+   "file": "logo-unibind.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-05-Unibind.jpg"
+  },
+  {
+   "name": "Unitron Group",
+   "file": "logo-unitron-group.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-05-Unitrion.jpg"
+  },
+  {
+   "name": "VAF Instruments",
+   "file": "logo-vaf-instruments.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-00-VAF.jpg"
+  },
+  {
+   "name": "Valdepharm",
+   "file": "logo-valdepharm.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-01-VALDEPHARM.jpg"
+  },
+  {
+   "name": "Vanberlo",
+   "file": "logo-vanberlo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-04-VANBERLO.jpg"
+  },
+  {
+   "name": "Vandentempel",
+   "file": "logo-vandentempel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-03-VANDENTEMPEL.jpg"
+  },
+  {
+   "name": "Vasco",
+   "file": "logo-vasco.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-04-Vasco.jpg"
+  },
+  {
+   "name": "Vebar",
+   "file": "logo-vebar.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-05-Vebar.jpg"
+  },
+  {
+   "name": "Velleman",
+   "file": "logo-velleman.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-02-Velleman.jpg"
+  },
+  {
+   "name": "Verboom",
+   "file": "logo-verboom.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-02-Verboom.jpg"
+  },
+  {
+   "name": "Verhaert",
+   "file": "logo-verhaert.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-81-85-00-Verhaert.jpg"
+  },
+  {
+   "name": "Verretubex",
+   "file": "logo-verretubex.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-05-Verretubex.jpg"
+  },
+  {
+   "name": "VersaSense",
+   "file": "logo-versasense.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-03-VersaSense.jpg"
+  },
+  {
+   "name": "Vidimsoft",
+   "file": "logo-vidimsoft.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-01-vidimsoft.jpg"
+  },
+  {
+   "name": "Vigo",
+   "file": "logo-vigo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-04-vigo.jpg"
+  },
+  {
+   "name": "VistaLink",
+   "file": "logo-vistalink.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-04-VistaLink.jpg"
+  },
+  {
+   "name": "Vito",
+   "file": "logo-vito.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-03-Vito.jpg"
+  },
+  {
+   "name": "VIX",
+   "file": "logo-vix.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-02-VIX.jpg"
+  },
+  {
+   "name": "Volvo",
+   "file": "logo-volvo.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-03-Volvo.jpg"
+  },
+  {
+   "name": "VSB",
+   "file": "logo-vsb.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-05-VSB.jpg"
+  },
+  {
+   "name": "VSK Electronics",
+   "file": "logo-vsk-electronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-01-VSK.jpg"
+  },
+  {
+   "name": "WeWatt",
+   "file": "logo-wewatt.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-00-WeWatt.jpg"
+  },
+  {
+   "name": "World Telecom Labs",
+   "file": "logo-world-telecom-labs.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-04-WorldTelecom.jpg"
+  },
+  {
+   "name": "Worldline",
+   "file": "logo-worldline.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-02-Worldline.jpg"
+  },
+  {
+   "name": "Xeikon",
+   "file": "logo-xeikon.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-71-75-00-Xeicon.jpg"
+  },
+  {
+   "name": "Xenics",
+   "file": "logo-xenics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-06-10-02-Xenics.jpg"
+  },
+  {
+   "name": "Xetal",
+   "file": "logo-xetal.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-01-Xetal.jpg"
+  },
+  {
+   "name": "Xsens",
+   "file": "logo-xsens.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-46-50-05-Xsens.jpg"
+  },
+  {
+   "name": "Xtralis",
+   "file": "logo-xtralis.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-00-Xtralis.jpg"
+  },
+  {
+   "name": "Zappware",
+   "file": "logo-zappware.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-03-zappware.jpg"
+  },
+  {
+   "name": "Zebra Academy",
+   "file": "logo-zebra-academy.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-51-55-02-ZebraA.jpg"
+  },
+  {
+   "name": "Zenitel",
+   "file": "logo-zenitel.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-01-zenitel.jpg"
+  },
+  {
+   "name": "Zenso Electronics",
+   "file": "logo-zenso-electronics.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-00-Zenso.jpg"
+  },
+  {
+   "name": "Zühlke",
+   "file": "logo-zuhlke.webp",
+   "source": "/wp-content/uploads/2021/02/1240REF-86-89-02-zuhlke.jpg"
+  }
+ ]
+}

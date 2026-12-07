@@ -364,3 +364,10 @@ export const getCompanyFilm = cache(async (locale: Locale) => {
     : null;
   return { film, text };
 });
+
+/** Client logos for /references, alphabetical. */
+export const getReferences = cache(async () => {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({ collection: "references", depth: 0, pagination: false, sort: "name" });
+  return docs.flatMap((d) => (d.url ? [{ id: d.id, name: d.name, src: mediaSrc(d.url) }] : []));
+});

@@ -234,7 +234,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-mealhero.jpg": "Barquettes de repas Mealhero à côté des bacs du cuiseur vapeur",
       "case-jabbla-vibe.jpg": "Vue éclatée de l'ordinateur de communication Jabbla Vibe",
     },
-    nav: { "/services": "Services", "/cases": "Réalisations", "/news": "Actualités", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
+    nav: { "/services": "Services", "/cases": "Réalisations", "/news": "Actualités", "/careers": "Carrières", "/about": "À propos", "/references": "Références", "/contact": "Contact" },
     footer: {
       tagline: "Ensemble, nous construisons l'avenir.",
       cta: "Prenons contact",
@@ -446,7 +446,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-mealhero.jpg": "Mealhero-Mahlzeitboxen neben den Schalen des Dampfgarers",
       "case-jabbla-vibe.jpg": "Explosionsansicht des Sprachcomputers Jabbla Vibe",
     },
-    nav: { "/services": "Leistungen", "/cases": "Projekte", "/news": "News", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
+    nav: { "/services": "Leistungen", "/cases": "Projekte", "/news": "News", "/careers": "Karriere", "/about": "Über uns", "/references": "Referenzen", "/contact": "Kontakt" },
     footer: {
       tagline: "Gemeinsam bauen wir die Zukunft.",
       cta: "Kontakt aufnehmen",
@@ -657,7 +657,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-mealhero.jpg": "Maaltijdboxen van Mealhero naast de bakken van de stomer",
       "case-jabbla-vibe.jpg": "Opengewerkte weergave van de Jabbla Vibe-spraakcomputer",
     },
-    nav: { "/services": "Diensten", "/cases": "Cases", "/news": "Nieuws", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
+    nav: { "/services": "Diensten", "/cases": "Cases", "/news": "Nieuws", "/careers": "Werken bij", "/about": "Over ons", "/references": "Referenties", "/contact": "Contact" },
     footer: {
       tagline: "Samen bouwen we aan de toekomst.",
       cta: "Neem contact op",

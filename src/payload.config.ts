@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { Users } from "./payload/collections/Users";
 import { Offices } from "./payload/collections/Offices";
 import { Media } from "./payload/collections/Media";
+import { References } from "./payload/collections/References";
 import { Pages } from "./payload/collections/Pages";
 import { Services } from "./payload/collections/Services";
 import { News } from "./payload/collections/News";
@@ -42,7 +43,7 @@ export default buildConfig({
     meta: { titleSuffix: " — Dekimo CMS" },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Pages, Services, Cases, News, Jobs, Contacts, Applications, CvFiles, Media, Offices, Users],
+  collections: [Pages, Services, Cases, News, Jobs, Contacts, Applications, CvFiles, Media, References, Offices, Users],
   globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage, LocationPage, QualityPage, PrivacyPage, CompanyFilm],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),

@@ -1,0 +1,32 @@
+import type { CollectionConfig } from "payload";
+import { anyone, isLoggedIn } from "../access";
+
+/**
+ * Client logos for /references (from dekimo.com/references). One row per
+ * client: upload the logo (ideally 400 × 200 on white) and type the name.
+ * The page lists them alphabetically with a search box.
+ */
+export const References: CollectionConfig = {
+  slug: "references",
+  labels: { singular: "Reference", plural: "References" },
+  admin: {
+    group: "Content",
+    useAsTitle: "name",
+    defaultColumns: ["name", "filename", "updatedAt"],
+    listSearchableFields: ["name"],
+    description: "Client logos shown on the References page. Logos look best at 400 × 200 px on a white background.",
+  },
+  defaultSort: "name",
+  access: {
+    read: anyone,
+    create: isLoggedIn,
+    update: isLoggedIn,
+    delete: isLoggedIn,
+  },
+  upload: {
+    staticDir: "media/references",
+    mimeTypes: ["image/*"],
+    adminThumbnail: ({ doc }) => (typeof doc.url === "string" ? doc.url : null),
+  },
+  fields: [{ name: "name", type: "text", required: true, admin: { description: "Client name, as shown under search and to screen readers." } }],
+};

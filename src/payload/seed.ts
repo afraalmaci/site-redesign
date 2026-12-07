@@ -42,11 +42,13 @@ import jobsData from "./seed-data/jobs.json" with { type: "json" };
 import contactsData from "./seed-data/contacts.json" with { type: "json" };
 import { serviceContent } from "./seed-data/services-content";
 import { serviceDetails } from "./seed-data/service-details";
+import referencesData from "./seed-data/references.json";
 import { caseContent } from "./seed-data/cases-content";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
 const ctx = { disableRevalidate: true };
 const imagesDir = path.resolve(process.cwd(), "public/images/dekimo");
+const referencesDir = path.resolve(process.cwd(), "src/payload/seed-data/references");
 
 /* ---------- helpers ---------- */
 
@@ -262,7 +264,8 @@ async function seed() {
       tagline: `${company.tagline}.`,
       cta: { label: "Start a conversation", href: "/contact" },
       email: company.email,
-      links: mainNav,
+      // Footer: the main menu plus References (dekimo.com has it in its menu; here it sits in the footer and on /about).
+      links: [...mainNav.slice(0, -1), { label: "References", href: "/references" }, ...mainNav.slice(-1)],
       social: [{ label: "LinkedIn", url: "https://www.linkedin.com/company/dekimo" }],
       officesLabel: "Offices",
       certifications,
@@ -305,6 +308,7 @@ async function seed() {
   await seedNews(payload);
   await seedQuality(payload);
   await seedPrivacy(payload);
+  await seedReferences(payload);
   await seedCompanyFilm(payload);
 }
 
@@ -934,6 +938,19 @@ async function seedQuality(payload: Payload) {
  * The video is not in git: it is downloaded from dekimo.com the first time.
  */
 /** /privacy: the statement in four languages (FR/DE/NL onto the English rows). */
+/** Client logos for /references, matched by file name (re-running only updates the names). */
+async function seedReferences(payload: Payload) {
+  const { references } = referencesData as { references: { name: string; file: string }[] };
+  const existing = await payload.find({ collection: "references", depth: 0, pagination: false, select: { filename: true } });
+  const idByFile = new Map(existing.docs.map((d) => [d.filename, d.id]));
+  for (const r of references) {
+    const id = idByFile.get(r.file);
+    if (id) await payload.update({ collection: "references", id, data: { name: r.name }, context: ctx });
+    else await payload.create({ collection: "references", data: { name: r.name }, filePath: path.join(referencesDir, r.file), context: ctx });
+  }
+  payload.logger.info(`[seed] references: ${references.length}`);
+}
+
 async function seedPrivacy(payload: Payload) {
   const saved = await payload.updateGlobal({
     slug: "privacy-page",

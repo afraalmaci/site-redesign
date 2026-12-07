@@ -29,6 +29,17 @@ export type AboutText = {
   unitLab: string;
   referencesHeading: string;
   referencesIntro: string;
+  /** Link from the band to /references. */
+  referencesAll: string;
+  referencesPageHeading: string;
+  referencesPageIntro: string;
+  referencesSearch: string;
+  /** {count} = number of clients shown. */
+  referencesCount: string;
+  /** When exactly one client matches. */
+  referencesCountOne: string;
+  /** {query} = what was typed. */
+  referencesNone: string;
   certificationsHeading: string;
   valuesLink: string;
 };
@@ -46,9 +57,9 @@ export type AboutLists = {
 export type AboutContent = AboutText & AboutLists & { references: { name: string }[] };
 
 /**
- * Clients named on dekimo.com/references (522 logos there). A selection of
- * clearly identifiable names, in their official spelling; the full list
- * should come from Dekimo.
+ * A selection of well-known clients for the moving band on /about, all among
+ * the 519 logos on dekimo.com/references (the full set is the "references"
+ * collection, src/payload/seed-data/references.json).
  */
 export const referenceNames = [
   "ABB", "Agfa", "Alcatel-Lucent", "Amazon", "AstraZeneca", "Atlas Copco", "Barco", "Baxter", "Boehringer Ingelheim",
@@ -84,6 +95,13 @@ export const aboutDefaults: AboutContent = {
   unitLab: "Test & Certification Lab",
   referencesHeading: "550+ customers",
   referencesIntro: "From start-ups to global brands. Among them:",
+  referencesAll: "See all references",
+  referencesPageHeading: "References",
+  referencesPageIntro: "From start-ups to global brands: a selection of the companies that work or have worked with Dekimo.",
+  referencesSearch: "Search a client",
+  referencesCount: "{count} clients",
+  referencesCountOne: "1 client",
+  referencesNone: "No client matches “{query}”.",
   certificationsHeading: "Certified",
   valuesLink: "Work at Dekimo",
   stats: [
@@ -185,6 +203,13 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     unitLab: "Laboratoire de test & certification",
     referencesHeading: "Plus de 550 clients",
     referencesIntro: "Des start-up aux marques mondiales. Parmi eux :",
+    referencesAll: "Voir toutes les références",
+    referencesPageHeading: "Références",
+    referencesPageIntro: "Des start-up aux marques mondiales : une sélection des entreprises qui travaillent ou ont travaillé avec Dekimo.",
+    referencesSearch: "Rechercher un client",
+    referencesCount: "{count} clients",
+    referencesCountOne: "1 client",
+    referencesNone: "Aucun client ne correspond à « {query} ».",
     certificationsHeading: "Certifiés",
     valuesLink: "Travailler chez Dekimo",
     stats: [
@@ -262,6 +287,13 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     unitLab: "Test- & Zertifizierungslabor",
     referencesHeading: "Über 550 Kunden",
     referencesIntro: "Von Start-ups bis zu globalen Marken. Darunter:",
+    referencesAll: "Alle Referenzen ansehen",
+    referencesPageHeading: "Referenzen",
+    referencesPageIntro: "Von Start-ups bis zu globalen Marken: eine Auswahl der Unternehmen, die mit Dekimo zusammenarbeiten oder zusammengearbeitet haben.",
+    referencesSearch: "Kunden suchen",
+    referencesCount: "{count} Kunden",
+    referencesCountOne: "1 Kunde",
+    referencesNone: "Kein Kunde passt zu „{query}“.",
     certificationsHeading: "Zertifiziert",
     valuesLink: "Bei Dekimo arbeiten",
     stats: [
@@ -339,6 +371,13 @@ export const aboutTranslations: Record<"fr" | "de" | "nl", AboutText & AboutList
     unitLab: "Test- & certificeringslab",
     referencesHeading: "Meer dan 550 klanten",
     referencesIntro: "Van start-ups tot wereldmerken. Onder hen:",
+    referencesAll: "Alle referenties bekijken",
+    referencesPageHeading: "Referenties",
+    referencesPageIntro: "Van start-ups tot wereldmerken: een selectie van de bedrijven die met Dekimo samenwerken of samenwerkten.",
+    referencesSearch: "Zoek een klant",
+    referencesCount: "{count} klanten",
+    referencesCountOne: "1 klant",
+    referencesNone: "Geen klant gevonden voor ‘{query}’.",
     certificationsHeading: "Gecertificeerd",
     valuesLink: "Werken bij Dekimo",
     stats: [

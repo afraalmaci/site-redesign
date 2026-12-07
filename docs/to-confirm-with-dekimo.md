@@ -152,6 +152,18 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 - **Leuven address:** the Bureau Veritas appendix lists Dekimo Leuven at Rijschoolstraat 11, 3000 Leuven. The Leuven location page says Engels Plein 35 bus 0108. Which is current?
 - **Renewal:** the Bureau Veritas certificate (BE013635) expires on **5 January 2027**. The new scans can be uploaded under Quality page → Certificates.
 
+## References (/references)
+
+- **Content source:** all logos on dekimo.com/references, captured 2026-12-07. dekimo.com shows them in 15 rotating carousels; here they are one alphabetical grid with a search box, so every client can be found. Linked from the footer and from the client band on /about. The old /references/ address redirects here.
+- **Count:** 527 logos on dekimo.com. 6 appear twice (Storex, Cenexi, Aanderaa, Anteryon, Altachem, Teledyne DALSA) and 2 have no readable name (file names "DELT" and "onbekend"); those 8 were left out. **519 clients** are shown.
+- **Names:** dekimo.com gives most logos only a file name (e.g. `1240REF-76-80-03--SILEX`), often misspelled ("Bosh", "Daikiin", "ACG" for AGC, "Scalkian" for Scalian). The names were read from the logos themselves. File: `src/payload/seed-data/references.json`.
+- **Names we could not read from the logo,** kept with the file name's spelling: Automation, Made for your table, MT, Ave, EZ, TEC, DP. Please check.
+- **Questions:**
+  - The logos were uploaded in 2021. Is the list still current? Should any client be removed (e.g. companies that no longer exist, such as Alcatel-Lucent, EADS, Eandis, KLA-Tencor under that name) or added?
+  - Are all clients happy to be shown? Some may have asked not to be named.
+  - The heading on /about says "550+ customers"; the page shows 519 logos. Is 550+ still right?
+- **Editing:** Content → References in the CMS: one row per client (logo + name). The moving band on /about is a separate, shorter list of well-known names (About page → Locations & references).
+
 ## Consultancy vision
 
 - dekimo.com has the vision as a separate page under Consultancy (/solutions/consultancy/vision). For us it is a section on the About page. The Consultancy page shows its first paragraph with a "Read our vision" link to /about#vision.
