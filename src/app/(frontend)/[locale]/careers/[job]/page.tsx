@@ -7,7 +7,7 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobContact } from "@/components/careers/job-contact";
 import { ShareButtons } from "@/components/careers/share-buttons";
-import { getCareers, getJob, getJobs, getPrivacyDialog, resolveItem } from "@/lib/cms/queries";
+import { getCareers, getJob, getJobs, getPrivacyDialog, resolveItem, getJobTextLanguage } from "@/lib/cms/queries";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
@@ -51,14 +51,16 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
   if (!item.canonical) permanentRedirect(item.href);
   const slug = item.key;
   const [job, { text, tracks }, privacy] = await Promise.all([getJob(slug, locale), getCareers(locale), getPrivacyDialog(locale, RETENTION_MONTHS)]);
-  if (!job) notFound();
+  if (!job || !job.description) notFound();
+  // The language the text is shown in: this one, or a fallback (then marked as such).
+  const textLang = await getJobTextLanguage(slug, locale, job.language as Locale);
 
   const office = typeof job.office === "object" ? (job.office as Office) : null;
   const contact = typeof job.contact === "object" ? (job.contact as Contact | null) : null;
   const pageUrl = `${process.env.NEXT_PUBLIC_SERVER_URL ?? ""}${path(locale, slug)}`;
   const track = tracks.find((t) => t.track === job.track)?.title ?? job.track;
   const posted = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(job.publishedAt));
-  const languageName = new Intl.DisplayNames([locale], { type: "language" }).of(job.language) ?? job.language;
+  const languageName = new Intl.DisplayNames([locale], { type: "language" }).of(textLang) ?? textLang;
 
   // Google for Jobs: https://developers.google.com/search/docs/appearance/structured-data/job-posting
   const jsonLd = {
@@ -90,23 +92,23 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
           <p className="text-[15px] text-muted-foreground">
             {office?.city} · {track}
           </p>
-          <h1 lang={job.language} className="mt-3 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.02em]">
+          <h1 lang={textLang} className="mt-3 font-display text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.02em]">
             {job.title}
           </h1>
           <p className="mt-5 text-[15px] text-muted-foreground">
             {fmt(text.postedOn, { date: posted })}
-            {job.language !== locale && <> · {fmt(text.writtenIn, { language: languageName })}</>}
+            {textLang !== locale && <> · {fmt(text.writtenIn, { language: languageName })}</>}
           </p>
         </header>
 
         <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <article lang={job.language} className="job-prose">
+            <article lang={textLang} className="job-prose">
               {job.intro && <p className="job-lead">{job.intro}</p>}
               <RichText data={job.description} disableContainer />
             </article>
             <div className="mt-14 border-t border-[#0b1620]/15 pt-8">
-              <ShareButtons url={pageUrl} title={job.title} text={text} />
+              <ShareButtons url={pageUrl} title={job.title ?? ""} text={text} />
             </div>
           </div>
 

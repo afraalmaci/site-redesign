@@ -314,6 +314,7 @@ async function seed() {
   await seedReferences(payload);
   await seedCompanyFilm(payload);
   await seedItemUrls(payload);
+  await seedMediaAlt(payload);
 }
 
 type JobSeed = (typeof jobsData)["jobs"][number];
@@ -364,17 +365,27 @@ async function seedJobs(payload: Payload) {
   const jobEmail = contactsData.jobEmailOverrides as Record<string, string>;
   const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
   const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
+  // Translations, one file per language (seed-data/jobs-translations/<lang>.json, keyed by slug).
+  // Written by Claude, to be reviewed by native speakers.
+  type JobText = { title: string; intro: string; body: JobSeed["body"] };
+  const translated: Partial<Record<"en" | TranslatedLocale, Record<string, JobText>>> = {};
+  for (const l of ["en", "fr", "de", "nl"] as const) {
+    const file = path.resolve(process.cwd(), `src/payload/seed-data/jobs-translations/${l}.json`);
+    if (fs.existsSync(file)) translated[l] = JSON.parse(fs.readFileSync(file, "utf8"));
+  }
   for (const j of jobsData.jobs) {
     const office = officeId.get(j.office);
     if (!office) throw new Error(`No office "${j.office}" for job ${j.slug}`);
+    // English holds the English text: the original, or its translation when written in another language.
+    const en: JobText = (j.language !== "en" && translated.en?.[j.slug]) || j;
     const data = {
-      title: j.title,
+      title: en.title,
       slug: j.slug,
       office,
       track: j.track as "development" | "consultancy" | "test-and-certification" | "other",
       language: j.language as "en" | "fr" | "de" | "nl",
-      intro: j.intro,
-      description: jobLexical(j.body),
+      intro: en.intro,
+      description: jobLexical(en.body),
       publishedAt: j.publishedAt,
       source: j.source,
       contact: contacts.get(jobContact[j.slug]),
@@ -382,8 +393,22 @@ async function seedJobs(payload: Payload) {
       _status: "published" as const,
     };
     const { docs } = await payload.find({ collection: "jobs", where: { slug: { equals: j.slug } }, limit: 1, draft: true, depth: 0 });
-    if (docs[0]) await payload.update({ collection: "jobs", id: docs[0].id, data, context: ctx });
-    else await payload.create({ collection: "jobs", data, context: ctx });
+    const doc = docs[0]
+      ? await payload.update({ collection: "jobs", id: docs[0].id, locale: "en", data, context: ctx })
+      : await payload.create({ collection: "jobs", locale: "en", data, context: ctx });
+    for (const locale of ["fr", "de", "nl"] as const) {
+      // The original in its own language; otherwise the translation, or nothing (English is shown, with a note).
+      const t: JobText | undefined = locale === j.language ? j : translated[locale]?.[j.slug];
+      await payload.update({
+        collection: "jobs",
+        id: doc.id,
+        locale,
+        context: ctx,
+        data: t
+          ? { title: t.title, intro: t.intro || null, description: jobLexical(t.body), _status: "published" }
+          : { title: null, intro: null, description: null, _status: "published" },
+      });
+    }
   }
   payload.logger.info(`[seed] vacancies: ${jobsData.jobs.length}`);
 }
@@ -558,7 +583,12 @@ function slugify(text: string, max = 80) {
     .replace(/^-+|-+$/g, "");
   // No leading article ("un-chargeur-…" → "chargeur-…").
   const articles = new Set(["a", "an", "the", "le", "la", "les", "l", "un", "une", "der", "die", "das", "de", "het", "een", "ein", "eine"]);
-  const all = s.split("-");
+  // No gender marker ("m-w-d") and no word twice in a row ("operateur-operateur").
+  const all = s
+    .replace(/(^|-)m-w-d(?=-|$)/g, "")
+    .replace(/^-+/, "")
+    .split("-")
+    .filter((w, i, a) => w && w !== a[i - 1]);
   while (all.length > 2 && articles.has(all[0])) all.shift();
   const t = all.join("-");
   if (t.length <= max) return t;
@@ -576,6 +606,28 @@ function slugify(text: string, max = 80) {
  * there is no translation, so the English address is used). Case titles are
  * long sentences, so their addresses are cut shorter.
  */
+/**
+ * Image descriptions in FR/DE/NL for images whose description is only in English
+ * (seed-data/media-alt/<lang>.json, keyed by file name). Written by Claude, to be
+ * reviewed by native speakers. A description an editor already wrote is kept.
+ */
+async function seedMediaAlt(payload: Payload) {
+  let changed = 0;
+  for (const locale of ["fr", "de", "nl"] as const) {
+    const file = path.resolve(process.cwd(), `src/payload/seed-data/media-alt/${locale}.json`);
+    if (!fs.existsSync(file)) continue;
+    const alts = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, string>;
+    const { docs } = await payload.find({ collection: "media", locale, fallbackLocale: false, depth: 0, pagination: false, select: { filename: true, alt: true } });
+    for (const d of docs) {
+      const alt = d.filename ? alts[d.filename] : undefined;
+      if (!alt || d.alt) continue;
+      await payload.update({ collection: "media", id: d.id, locale, data: { alt }, context: ctx });
+      changed++;
+    }
+  }
+  payload.logger.info(`[seed] image descriptions: ${changed} translated`);
+}
+
 async function seedItemUrls(payload: Payload) {
   const sources = [
     ["services", "title"],
@@ -603,6 +655,9 @@ async function seedItemUrls(payload: Payload) {
         }
         if (url) {
           let candidate = url;
+          // Two vacancies with the same title (Darmstadt and Stuttgart): the city from the key, rather than "-2".
+          const city = String(d.slug).split("-").pop();
+          if (used.has(candidate) && collection === "jobs" && city && !candidate.endsWith(`-${city}`)) candidate = `${url}-${city}`;
           for (let n = 2; used.has(candidate) || (candidate !== String(d.slug) && keys.has(candidate)); n++) candidate = `${url}-${n}`;
           url = candidate;
           used.add(url);

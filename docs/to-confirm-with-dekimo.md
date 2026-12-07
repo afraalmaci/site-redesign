@@ -245,3 +245,16 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 - **Points to check (DE):** "LVD" kept in the recurring "About Dekimo" list (German usually says NSR); "flexible staffing" → "flexibler Personaleinsatz", "detachering" → "Personalüberlassung"; new-nxt-line uses "BE/h" for cph and "THT-Prozess"; the association quotes translated from French.
 - **All languages:** the German-market article links to its German version with "Lesen Sie diesen Artikel auf Deutsch"; on the translated pages this link may be unnecessary.
 - **To confirm:** does Dekimo want articles shown in translation at all, or only in the language they were written in (with a note, as before)?
+
+## Vacancies in every language (translated by Claude: native review needed)
+
+dekimo.com publishes each vacancy in one language (20 Dutch, 13 English, 6 German, 5 French). The new site shows every vacancy in all four languages; the translations are in `src/payload/seed-data/jobs-translations/<lang>.json`, and image descriptions in `src/payload/seed-data/media-alt/<lang>.json`. Language requirements are unchanged (a Dutch vacancy still asks for fluent Dutch).
+
+- **Ask Dekimo:** do they want vacancies translated at all? A translated ad can suggest the job does not need the original language. If not, empty the translation in the CMS: the page then shows the original with "This vacancy is written in …".
+- **Belgian vs. Dutch/German benefit terms:** "extralegale voordelen", "maaltijdcheques", "hospitalisatieverzekering", "chèques-repas" fit Belgium; for vacancies in the Netherlands/Germany use local terms ("secundaire arbeidsvoorwaarden", "leaseauto").
+- **Education levels:** HBO/MBO/WO, "industrieel/burgerlijk ingenieur", "Staatlich geprüfter Techniker" are kept with a gloss: check in FR/DE/EN.
+- **standortleiter-mit-grundermentalitat-darmstadt / -stuttgart:** the title has no city (as on dekimo.com); "Herstellung" is translated as Manufacturing/Production/Productie, which is not one of Dekimo's service names; "Arbeitnehmerüberlassung"/"Werkvertrag" stay in German in brackets.
+- **German:** "(m/w/d)" was added in titles and in running text, which may feel heavy; all German ads use "Sie" (the existing German ads mix "Du" and "Sie").
+- **Job titles** invented in translation: "Opérateur d'insertion" (bestukker), "PCB Assembler", "Vestigingsmanager met ondernemersmentaliteit", "Test- en inbedrijfstellingstechnicus".
+- **Mistakes in the originals, kept in the translations:** `senior-digital-hardware-designer` (intro says "Embedded Software Engineer"), `mangaging-director-cambridge` ("What we offer" repeats the profile; typo in the address), `software-engineer-enschede` (a requirement breaks off mid-sentence), `embedded-software-engineer-4` ("Matlab of Labview").
+- **Image descriptions:** Liège is "Luik" (NL) / "Lüttich" (DE); some news images had the news sentence as description, translated as is.

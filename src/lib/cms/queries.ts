@@ -211,7 +211,7 @@ export const getJobs = cache(async (locale: Locale): Promise<JobSummary[]> => {
     return {
       id: d.id,
       slug: d.slug,
-      title: d.title,
+      title: d.title ?? "",
       track: d.track,
       officeId: office?.id ?? (typeof d.office === "number" ? d.office : null),
       city: office?.city ?? "",
@@ -219,6 +219,34 @@ export const getJobs = cache(async (locale: Locale): Promise<JobSummary[]> => {
       publishedAt: d.publishedAt,
     };
   });
+});
+
+/**
+ * The language a vacancy's text is shown in on a page in `locale`: that language
+ * when written or translated into it; otherwise the English fallback, which is
+ * either an English translation or (without one) the original.
+ */
+export const getJobTextLanguage = cache(async (slug: string, locale: Locale, written: Locale): Promise<Locale> => {
+  if (written === locale) return locale;
+  const payload = await getPayloadClient();
+  // The text in one language (title, intro and body), or null when there is none.
+  const own = (l: Locale) =>
+    payload
+      .find({
+        collection: "jobs",
+        where: { slug: { equals: slug } },
+        locale: l,
+        fallbackLocale: false,
+        depth: 0,
+        limit: 1,
+        select: { title: true, intro: true, description: true },
+      })
+      .then((r) => (r.docs[0]?.title ? JSON.stringify([r.docs[0].title, r.docs[0].intro, r.docs[0].description]) : null));
+  const [english, original] = await Promise.all([own("en"), own(written)]);
+  // A title can be the same in both (e.g. "Prototype Production Engineer – Gent"): compare the whole text.
+  const englishIsTranslation = !!english && !!original && english !== original;
+  if (locale !== "en" && (await own(locale))) return locale;
+  return englishIsTranslation ? "en" : written;
 });
 
 export const getJob = cache(async (slug: string, locale: Locale) => {

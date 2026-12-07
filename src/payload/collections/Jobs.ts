@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { adminOrOwnOffice, createInOwnOffice, hasRole, publishedOrLoggedIn, userOfficeIds } from "../access";
-import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
+import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl, requiredInDefaultLocale } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 export const jobTracks = [
@@ -35,7 +35,7 @@ export const Jobs: CollectionConfig = {
   versions: { drafts: true, maxPerDoc: 20 },
   hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
-    { name: "title", type: "text", required: true },
+    { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
     itemKeyField(),
     itemUrlField("jobs"),
     itemOldUrlsField(),
@@ -63,7 +63,7 @@ export const Jobs: CollectionConfig = {
             { label: "Deutsch", value: "de" },
             { label: "Nederlands", value: "nl" },
           ],
-          admin: { description: "The language the text below is written in." },
+          admin: { description: "The language the vacancy was written in. Other languages show their translation, or this text with a note." },
         },
       ],
     },
@@ -83,9 +83,10 @@ export const Jobs: CollectionConfig = {
     {
       name: "intro",
       type: "textarea",
+      localized: true,
       admin: { description: "One or two sentences shown at the top of the vacancy and in search results." },
     },
-    { name: "description", type: "richText", required: true },
+    { name: "description", type: "richText", localized: true, validate: requiredInDefaultLocale },
     {
       name: "publishedAt",
       label: "Posted on",

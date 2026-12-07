@@ -745,7 +745,7 @@ export interface News {
  */
 export interface Job {
   id: number;
-  title: string;
+  title?: string | null;
   /**
    * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
    */
@@ -761,7 +761,7 @@ export interface Job {
   office: number | Office;
   track: 'development' | 'consultancy' | 'test-and-certification' | 'other';
   /**
-   * The language the text below is written in.
+   * The language the vacancy was written in. Other languages show their translation, or this text with a note.
    */
   language: 'en' | 'fr' | 'de' | 'nl';
   /**
@@ -776,7 +776,7 @@ export interface Job {
    * One or two sentences shown at the top of the vacancy and in search results.
    */
   intro?: string | null;
-  description: {
+  description?: {
     root: {
       type: string;
       children: {
@@ -790,7 +790,7 @@ export interface Job {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
   publishedAt: string;
   /**
    * Original vacancy on the current dekimo.com.
