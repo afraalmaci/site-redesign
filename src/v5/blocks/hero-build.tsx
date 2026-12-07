@@ -16,7 +16,8 @@ import {
 } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { HeroBuildBlock } from "@/types/blocks";
-import { T } from "@/v5/scene/timeline";
+import { T, HERO_HEIGHT_VH } from "@/v5/scene/timeline";
+import { useSite } from "@/components/site/site-context";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { cn } from "@/lib/utils";
 import { defaultLabels, fmt, moreAbout, type UiLabels } from "@/lib/labels";
@@ -172,6 +173,8 @@ export function HeroBuild({
   const copyOpacity = useTransform(p, [0, T.copy[1]], [1, 0]);
   const copyY = useTransform(p, [0, T.copy[1]], [0, -48]);
   const hintOpacity = useTransform(p, [0, 0.025], [1, 0]);
+  // The logo on the chip: the one for dark backgrounds from Site → Logo.
+  const { logo } = useSite();
   const closingStyle = useWindow(p, [T.map[0] + 0.04, 1.02], 0.03);
   const progressScale = useTransform(p, [T.design[0], T.test[1]], [0, 1]);
   const progressOpacity = useTransform(p, [T.design[0], T.design[0] + 0.02, T.test[1] - 0.02, T.test[1]], [0, 1, 1, 0]);
@@ -195,11 +198,12 @@ export function HeroBuild({
       ref={ref}
       aria-labelledby="hero-title"
       data-tone="dark"
-      className={still ? "relative h-[100svh] min-h-[620px] bg-[var(--ink)]" : "relative h-[680vh] bg-[var(--paper)]"}
+      className={still ? "relative h-[100svh] min-h-[620px] bg-[var(--ink)]" : "relative bg-[var(--paper)]"}
+      style={still ? undefined : { height: `${HERO_HEIGHT_VH}vh` }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div style={{ clipPath: still ? undefined : clip }} className="absolute inset-0 bg-[var(--ink)]">
-          {webgl && <BuildCanvas progress={p} reduced={reduce} cities={mapCities} />}
+          {webgl && <BuildCanvas progress={p} reduced={reduce} cities={mapCities} logoUrl={logo?.onDark?.url} />}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,rgb(8_19_29/0.8),transparent)]" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(8_19_29/0.85),transparent)]" />
 

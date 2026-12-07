@@ -3,9 +3,17 @@
 import { createContext, use } from "react";
 import { defaultLabels, type UiLabels } from "@/lib/labels";
 import type { Locale } from "@/i18n";
+import type { LogoImage } from "@/lib/cms/queries";
 
 type NavLink = { label: string; href: string };
-export type SiteContextValue = { locale: Locale; labels: UiLabels; nav: NavLink[]; email: string };
+export type SiteContextValue = {
+  locale: Locale;
+  labels: UiLabels;
+  nav: NavLink[];
+  email: string;
+  /** Logo from Site → Logo, per background (null = the built-in one). */
+  logo?: { onLight: LogoImage; onDark: LogoImage };
+};
 
 const SiteContext = createContext<SiteContextValue>({ locale: "en", labels: defaultLabels, nav: [], email: "info@dekimo.com" });
 

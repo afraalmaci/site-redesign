@@ -120,6 +120,7 @@ export interface Config {
     'company-film': CompanyFilm;
     'contact-page': ContactPage;
     sections: Section;
+    logo: Logo;
     header: Header;
     footer: Footer;
     labels: Label;
@@ -136,6 +137,7 @@ export interface Config {
     'company-film': CompanyFilmSelect<false> | CompanyFilmSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
+    logo: LogoSelect<false> | LogoSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     labels: LabelsSelect<false> | LabelsSelect<true>;
@@ -2212,6 +2214,25 @@ export interface Section {
   createdAt?: string | null;
 }
 /**
+ * The logo in the header and footer. Upload an SVG (sharpest) or a PNG/WebP with a transparent background, wide rather than tall. Leave both empty to use the built-in Dekimo logo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "logo".
+ */
+export interface Logo {
+  id: number;
+  /**
+   * Usually the dark (navy or black) version. Shown in the header over light parts of the page.
+   */
+  onLight?: (number | null) | Media;
+  /**
+   * Usually the white version. Shown in the header over dark parts of the page, and in the footer.
+   */
+  onDark?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
@@ -2864,6 +2885,17 @@ export interface SectionsSelect<T extends boolean = true> {
         url?: T;
         oldUrls?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "logo_select".
+ */
+export interface LogoSelect<T extends boolean = true> {
+  onLight?: T;
+  onDark?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

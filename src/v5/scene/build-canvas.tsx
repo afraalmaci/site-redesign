@@ -18,7 +18,7 @@ import * as THREE from "three";
 import type { MotionValue } from "motion/react";
 import { BOARD, MAIN, PARTS, makePassives, makeTraces, pinsOf } from "@/v4/scene/layout";
 import { CITIES, COUNTRIES, MAP_WINDOW, inPoly, project, unproject, type MapCity } from "./map-data";
-import { T } from "./timeline";
+import { T, at } from "./timeline";
 
 const INK = "#08131d";
 const COPPER = "#b98d5c";
@@ -112,10 +112,39 @@ function makeBoardTexture() {
   return tex;
 }
 
-function makeChipLabel() {
+/**
+ * The print on top of the chip. With `logoUrl` (Site → Logo, version for dark
+ * backgrounds) that logo; otherwise the built-in wordmark and signal line.
+ */
+function makeChipLabel(logoUrl?: string) {
   const c = document.createElement("canvas");
   c.width = c.height = 512;
   const g = c.getContext("2d")!;
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  g.fillStyle = "rgba(150,160,170,0.75)";
+  g.font = "500 30px ui-monospace, monospace";
+  g.fillText("DK-SoC  2026", 92, 360);
+  g.beginPath();
+  g.arc(60, 60, 14, 0, Math.PI * 2);
+  g.fill();
+  if (logoUrl) {
+    const img = new Image();
+    img.onload = () => {
+      // Fit in the space of the built-in wordmark (≈ 330 × 110), left-aligned, centred on it.
+      const scale = Math.min(340 / img.naturalWidth, 110 / img.naturalHeight);
+      const w = img.naturalWidth * scale;
+      const h = img.naturalHeight * scale;
+      g.globalAlpha = 0.92;
+      g.drawImage(img, 92, 262 - h / 2, w, h);
+      g.globalAlpha = 1;
+      tex.needsUpdate = true;
+    };
+    // Same origin: a texture from another site's image would be refused by WebGL.
+    img.src = new URL(logoUrl, window.location.href).pathname;
+    return tex;
+  }
   g.fillStyle = "rgba(170,182,192,0.9)";
   g.font = "500 92px ui-sans-serif, system-ui, sans-serif";
   g.fillText("dekimo", 92, 250);
@@ -131,15 +160,7 @@ function makeChipLabel() {
   g.lineTo(352, 290);
   g.lineTo(420, 290);
   g.stroke();
-  g.fillStyle = "rgba(150,160,170,0.75)";
-  g.font = "500 30px ui-monospace, monospace";
-  g.fillText("DK-SoC  2026", 92, 360);
-  g.beginPath();
-  g.arc(60, 60, 14, 0, Math.PI * 2);
-  g.fill();
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.needsUpdate = true;
   return tex;
 }
 
@@ -147,13 +168,13 @@ function makeChipLabel() {
 
 type Drop = { x: number; y: number; z: number; sx: number; sy: number; sz: number; rot: number; start: number };
 
-function Board({ progress }: { progress: MotionValue<number> }) {
+function Board({ progress, logoUrl }: { progress: MotionValue<number>; logoUrl?: string }) {
   const { traces, vias } = useMemo(makeTraces, []);
   const passives = useMemo(makePassives, []);
   const unit = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
   const viaGeo = useMemo(() => new THREE.CylinderGeometry(1, 1, 1, 16), []);
   const boardTex = useMemo(makeBoardTexture, []);
-  const labelTex = useMemo(makeChipLabel, []);
+  const labelTex = useMemo(() => makeChipLabel(logoUrl), [logoUrl]);
 
   const mats = useMemo(
     () => ({
@@ -348,7 +369,7 @@ function Board({ progress }: { progress: MotionValue<number> }) {
     }
 
     // dive: package dissolves
-    const pkg = 1 - smooth(T.dive[0] + 0.02, T.dive[0] + 0.08, p);
+    const pkg = 1 - smooth(at(T.dive, 1 / 6), at(T.dive, 2 / 3), p);
     mats.chip.opacity = pkg;
     mats.chip.depthWrite = pkg > 0.98;
     mats.label.opacity = pkg;
@@ -450,7 +471,7 @@ function Pulses({ progress, reduced }: { progress: MotionValue<number>; reduced:
 
   useFrame(({ clock }) => {
     const p = progress.get();
-    const on = reduced ? 0 : smooth(T.test[0] - 0.02, T.test[0] + 0.02, p) * (1 - smooth(T.dive[0], T.dive[0] + 0.05, p));
+    const on = reduced ? 0 : smooth(T.test[0] - 0.02, T.test[0] + 0.02, p) * (1 - smooth(T.dive[0], at(T.dive, 0.5), p));
     mat.opacity = on;
     const time = clock.elapsedTime;
     chosen.forEach((c, i) => {
@@ -627,7 +648,7 @@ const KEYS: [number, [number, number, number], [number, number, number]][] = [
   [T.assemble[1], [7.2, 5.8, 9], [0, 0, 0]],
   [T.test[0] + 0.05, [9, 2.6, 5.2], [1, 0.3, 0]],
   [T.test[1], [4.6, 1.15, 2.3], [0.6, 0.3, 0]],
-  [T.dive[0] + 0.06, [1.8, 1.9, 1.3], [0, 0.25, 0]],
+  [at(T.dive, 0.5), [1.8, 1.9, 1.3], [0, 0.25, 0]],
   [T.dive[1], [0.05, 1.25, 0.45], [0, 0.18, 0]],
   [T.map[0] + 0.06, [-0.6, 3.5, 0.28], [-0.6, 0.2, 0]],
   [1.0, [-0.6, 3.6, 0.28], [-0.6, 0.2, 0]],
@@ -665,7 +686,7 @@ function Rig({ progress, reduced }: { progress: MotionValue<number>; reduced: bo
     drift.lerp(target.set(pointer.x * amount, pointer.y * amount), 0.04);
     camera.position.set(pos.x + drift.x, pos.y + drift.y * 0.6, pos.z);
     // Looking straight down makes roll unstable; switch "up" to north (−z) as we go overhead.
-    camera.up.copy(up.copy(WORLD_UP).lerp(NORTH_UP, smooth(T.dive[0] + 0.04, T.dive[1], p)).normalize());
+    camera.up.copy(up.copy(WORLD_UP).lerp(NORTH_UP, smooth(at(T.dive, 1 / 3), T.dive[1], p)).normalize());
     camera.lookAt(look);
   });
   return null;
@@ -689,9 +710,12 @@ export default function BuildCanvas({
   progress,
   reduced,
   cities = CITIES,
+  logoUrl,
 }: {
   progress: MotionValue<number>;
   reduced: boolean;
+  /** Logo printed on the chip (Site → Logo, for dark backgrounds); empty = the built-in one. */
+  logoUrl?: string;
   /** Locations that light up on the closing map (default: the cities listed on dekimo.com). */
   cities?: MapCity[];
 }) {
@@ -725,7 +749,7 @@ export default function BuildCanvas({
       <directionalLight position={[9, 4, -8]} intensity={0.9} color="#7fdcff" />
       <ChipLight progress={progress} />
 
-      <Board progress={progress} />
+      <Board progress={progress} logoUrl={logoUrl} />
       <Pulses progress={progress} reduced={reduced} />
       <DieMap progress={progress} reduced={reduced} cities={mapCities} />
       <Rig progress={progress} reduced={reduced} />

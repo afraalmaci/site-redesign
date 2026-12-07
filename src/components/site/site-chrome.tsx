@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteContextProvider } from "@/components/site/site-context";
-import { getCompanyFilm, getFooter, getHeader, getLabels, getOfficeCities } from "@/lib/cms/queries";
+import { getCompanyFilm, getFooter, getHeader, getLabels, getLogo, getOfficeCities } from "@/lib/cms/queries";
 import { localizeHref, type Locale } from "@/i18n";
 import { getSectionUrls } from "@/lib/sections";
 
@@ -15,12 +15,13 @@ const link = (l: Linkish, locale: Locale) =>
  * addresses without a valid language (shown in English).
  */
 export async function SiteChrome({ locale, children }: { locale: Locale; children: React.ReactNode }) {
-  const [header, footer, cities, labels, { film }] = await Promise.all([
+  const [header, footer, cities, labels, { film }, logo] = await Promise.all([
     getHeader(locale),
     getFooter(locale),
     getOfficeCities(locale),
     getLabels(locale),
     getCompanyFilm(locale),
+    getLogo(),
   ]);
 
   const nav = (header.nav ?? []).map((n) => link(n, locale)).filter((n) => !!n);
@@ -31,8 +32,8 @@ export async function SiteChrome({ locale, children }: { locale: Locale; childre
       <a href="#main" className="skip-link">
         {labels.skipToContent}
       </a>
-      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} labels={labels} film={film} sectionUrls={getSectionUrls()} />
-      <SiteContextProvider value={{ locale, labels, nav, email: footer.email }}>{children}</SiteContextProvider>
+      <SiteHeader nav={nav} cta={link(header.cta, locale)} locale={locale} labels={labels} film={film} sectionUrls={getSectionUrls()} logo={logo} />
+      <SiteContextProvider value={{ locale, labels, nav, email: footer.email, logo }}>{children}</SiteContextProvider>
       <SiteFooter
         tagline={footer.tagline ?? ""}
         cta={link(footer.cta, locale)}
@@ -49,6 +50,7 @@ export async function SiteChrome({ locale, children }: { locale: Locale; childre
         legal={(footer.legal ?? []).map((n) => link(n, locale)).filter((n) => !!n)}
         copyright={(footer.copyright ?? "").replace("{year}", String(new Date().getFullYear()))}
         menuLabel={labels.footerMenu}
+        logo={logo.onDark}
       />
     </div>
   );

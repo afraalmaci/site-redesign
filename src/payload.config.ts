@@ -29,6 +29,7 @@ import { PrivacyPage } from "./payload/globals/PrivacyPage";
 import { CompanyFilm } from "./payload/globals/CompanyFilm";
 import { Header } from "./payload/globals/Header";
 import { Footer } from "./payload/globals/Footer";
+import { Logo } from "./payload/globals/Logo";
 import { Labels } from "./payload/globals/Labels";
 import { defaultLocale, localeLabels, locales } from "./i18n";
 
@@ -46,7 +47,7 @@ export default buildConfig({
   },
   // Order = order in the admin sidebar (groups: Pages, Services, Cases, News, Careers, Company, Media, Site, Settings).
   collections: [Pages, Services, Cases, News, Jobs, Applications, CvFiles, References, Offices, Contacts, Media, Users],
-  globals: [PrivacyPage, ServicesPage, CasesPage, NewsPage, Careers, AboutPage, LocationPage, QualityPage, CompanyFilm, ContactPage, Sections, Header, Footer, Labels],
+  globals: [PrivacyPage, ServicesPage, CasesPage, NewsPage, Careers, AboutPage, LocationPage, QualityPage, CompanyFilm, ContactPage, Sections, Logo, Header, Footer, Labels],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

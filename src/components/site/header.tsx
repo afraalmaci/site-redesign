@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { DekimoLogo } from "@/components/brand/dekimo-logo";
+import { SiteLogo } from "@/components/brand/site-logo";
+import type { LogoImage } from "@/lib/cms/queries";
 import { LiquidGlass, type GlassTone } from "@/components/glass/liquid-glass";
 import { LanguageMenu, LanguageRow } from "@/components/site/language-switcher";
 import type { AllSectionUrls } from "@/lib/sections";
@@ -26,6 +27,7 @@ export function SiteHeader({
   labels = defaultLabels,
   film,
   sectionUrls,
+  logo,
 }: {
   nav: NavLink[];
   cta?: NavLink;
@@ -35,6 +37,8 @@ export function SiteHeader({
   film?: Film | null;
   /** Section addresses per language, so the language switcher keeps you on the same page. */
   sectionUrls?: AllSectionUrls;
+  /** Logo uploaded in Site → Logo, per background; empty = the built-in one. */
+  logo?: { onLight: LogoImage; onDark: LogoImage };
 }) {
   const [tone, setTone] = useState<GlassTone>("dark");
   const [open, setOpen] = useState(false);
@@ -66,7 +70,7 @@ export function SiteHeader({
   const dark = tone === "dark" || open;
 
   return (
-    <header data-site-header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
+    <header data-site-header className="fixed inset-x-0 top-3 z-50 px-3 font-display sm:top-4 sm:px-6">
       <LiquidGlass
         tone={dark ? "dark" : "light"}
         radius={open ? 28 : 999}
@@ -76,7 +80,7 @@ export function SiteHeader({
       >
         <div className="flex h-14 items-center justify-between pl-5 pr-2 sm:h-[60px] sm:pl-6">
           <Link href={`/${locale}`} aria-label={labels.home} className="rounded-full">
-            <DekimoLogo className="h-7" />
+            <SiteLogo image={(dark ? logo?.onDark : logo?.onLight) ?? null} className="h-7" />
           </Link>
           <nav aria-label={labels.mainMenu} className="hidden items-center gap-1 md:flex">
             {links.map((n) => (

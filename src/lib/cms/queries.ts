@@ -140,6 +140,22 @@ export const getHeader = cache(async (locale: Locale) => {
   return payload.findGlobal({ slug: "header", locale, depth: 0 });
 });
 
+export type LogoImage = { url: string; width: number | null; height: number | null } | null;
+
+/** The uploaded logo (Site → Logo), per background; null = the built-in Dekimo logo. */
+export const getLogo = cache(async (): Promise<{ onLight: LogoImage; onDark: LogoImage }> => {
+  const payload = await getPayloadClient();
+  const doc = await payload.findGlobal({ slug: "logo", depth: 1 });
+  const image = (m: unknown): LogoImage =>
+    m && typeof m === "object" && "url" in m && typeof m.url === "string"
+      ? { url: m.url, width: (m as { width?: number | null }).width ?? null, height: (m as { height?: number | null }).height ?? null }
+      : null;
+  const onLight = image(doc.onLight);
+  const onDark = image(doc.onDark);
+  // One version uploaded: used on both backgrounds.
+  return { onLight: onLight ?? onDark, onDark: onDark ?? onLight };
+});
+
 export const getFooter = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
   return payload.findGlobal({ slug: "footer", locale, depth: 0 });

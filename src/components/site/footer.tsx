@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { DekimoLogo } from "@/components/brand/dekimo-logo";
+import { SiteLogo } from "@/components/brand/site-logo";
+import type { LogoImage } from "@/lib/cms/queries";
 
 type NavLink = { label: string; href: string };
 
@@ -19,7 +20,10 @@ export function SiteFooter({
   copyright,
   legal = [],
   menuLabel = "Footer",
+  logo = null,
 }: {
+  /** Logo uploaded in Site → Logo for dark backgrounds; null = the built-in one. */
+  logo?: LogoImage;
   tagline: string;
   cta?: NavLink;
   email: string;
@@ -59,7 +63,7 @@ export function SiteFooter({
 
         <div className="mt-24 grid gap-10 border-t border-white/15 py-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <DekimoLogo className="h-8" />
+            <SiteLogo image={logo} className="h-8" />
           </div>
           <nav aria-label={menuLabel} className="md:col-span-2">
             <ul className="space-y-2.5">
