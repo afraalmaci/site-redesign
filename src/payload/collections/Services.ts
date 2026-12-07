@@ -74,6 +74,24 @@ export const Services: CollectionConfig = {
                 { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
                 { name: "description", type: "textarea", localized: true },
                 {
+                  name: "details",
+                  type: "textarea",
+                  localized: true,
+                  admin: {
+                    description:
+                      'Longer text behind "Read more". Blank line = new paragraph, "- " = bullet, "## " = small heading.',
+                  },
+                },
+                {
+                  name: "key",
+                  type: "text",
+                  admin: {
+                    description: "Anchor for links to this capability (/services/<service>#<key>). Lowercase, dashes, no spaces.",
+                  },
+                  validate: (v: unknown) =>
+                    !v || /^[a-z0-9-]+$/.test(String(v)) || "Use lowercase letters, digits and dashes only.",
+                },
+                {
                   name: "points",
                   type: "array",
                   labels: { singular: "Point", plural: "Points" },

@@ -405,6 +405,14 @@ export interface Service {
     | {
         label?: string | null;
         description?: string | null;
+        /**
+         * Longer text behind "Read more". Blank line = new paragraph, "- " = bullet, "## " = small heading.
+         */
+        details?: string | null;
+        /**
+         * Anchor for links to this capability (/services/<service>#<key>). Lowercase, dashes, no spaces.
+         */
+        key?: string | null;
         points?:
           | {
               label?: string | null;
@@ -1099,6 +1107,8 @@ export interface ServicesSelect<T extends boolean = true> {
     | {
         label?: T;
         description?: T;
+        details?: T;
+        key?: T;
         points?:
           | T
           | {
@@ -1598,6 +1608,11 @@ export interface ServicesPage {
    */
   discover?: string | null;
   capabilitiesHeading?: string | null;
+  /**
+   * Opens a capability's full text.
+   */
+  readMore?: string | null;
+  showLess?: string | null;
   casesHeading?: string | null;
   allCases?: string | null;
   contactsHeading?: string | null;
@@ -2250,6 +2265,8 @@ export interface ServicesPageSelect<T extends boolean = true> {
   intro?: T;
   discover?: T;
   capabilitiesHeading?: T;
+  readMore?: T;
+  showLess?: T;
   casesHeading?: T;
   allCases?: T;
   contactsHeading?: T;

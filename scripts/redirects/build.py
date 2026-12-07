@@ -3,7 +3,8 @@ Builds the 301 list from every old dekimo.com address to its new page.
 
 Input:
 - dekimo-urls.txt: every path on dekimo.com (sitemaps + WordPress REST, captured 2026-12-06)
-- the seed data: news (source URLs), jobs (source URLs), office units (source URLs)
+- the seed data: news (source URLs), jobs (source URLs), office units (source URLs),
+  service details (capability anchors, one per old solution sub-page)
 
 Output: src/redirects.json, read by next.config.ts.
 Run from web/: python3 scripts/redirects/build.py
@@ -59,11 +60,11 @@ FIXED = {
     "/references/": "/about#references",
     "/blue-guide-emc-lab/": "/services/test-certification",
     "/iso9001-2015-certificate-dekimo/": "/quality",
-    "/protoweb/": "/services/pcb-assembly",
-    "/protoweb-2/": "/services/pcb-assembly",
-    "/page-protoweb141001/": "/services/pcb-assembly",
-    "/homepage-protoweb141001/": "/services/pcb-assembly",
-    "/business-profile/": "/services/pcb-assembly",
+    "/protoweb/": "/services/pcb-assembly#protoweb",
+    "/protoweb-2/": "/services/pcb-assembly#protoweb",
+    "/page-protoweb141001/": "/services/pcb-assembly#protoweb",
+    "/homepage-protoweb141001/": "/services/pcb-assembly#protoweb",
+    "/business-profile/": "/services/pcb-assembly#business-profile",
     "/resistor-decade/": "/services/development",
     "/news/": "/news",
     "/news/overview-latest-news/": "/news",
@@ -78,6 +79,28 @@ FIXED = {
     "/1379-faq/": "/",
 }
 CHALLENGE = "/news/dekimo-launches-the-dekimo-embedded-challenge"
+# Old sub-page slugs that differ from the capability anchor (French slugs, renamed ones).
+SUB_ALIAS = {
+    "gestion-de-projets-it": "it-project-management",
+    "expertise-data-ia": "data-ai-expertise",
+    "expertise-cloud-ops": "cloud-ops-expertise",
+    "electronics-reparation": "electronics-repair",
+    "1285-mechanical-engineering-v1": "mechanical-engineering",
+    "1285-mechanical-engineering-v2": "mechanical-engineering",
+    "1285-mechanical-engineering-v3": "mechanical-engineering",
+}
+
+
+def capability_keys() -> dict[str, set[str]]:
+    """Anchors per service, from src/payload/seed-data/service-details.ts."""
+    ts = (ROOT / "src/payload/seed-data/service-details.ts").read_text()
+    keys: dict[str, set[str]] = {}
+    for block in re.finditer(r'\n  "([\w-]+)": \[(.*?)\n  \],', ts, re.S):
+        keys[block.group(1)] = set(re.findall(r'\bkey: "([^"]+)"', block.group(2)))
+    return keys
+
+
+KEYS = capability_keys()
 
 
 def main() -> None:
@@ -143,7 +166,11 @@ def resolve(p: str, lang: str, news_map, job_map, unit_map) -> str | None:
         sub = m.group(2) or ""
         if sub in ("vision", "experts-vision"):
             return "/about#vision"
-        return f"/services/{SERVICES[m.group(1)]}"
+        service = SERVICES[m.group(1)]
+        key = SUB_ALIAS.get(sub, sub)
+        if key in KEYS.get(service, set()):
+            return f"/services/{service}#{key}"
+        return f"/services/{service}"
     m = re.match(r"^/cases/([^/]+)/$", p)
     if m:
         return f"/cases/{m.group(1)}"

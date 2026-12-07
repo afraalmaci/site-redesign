@@ -60,11 +60,20 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - The development contact list includes "Paris | Thierry D'Haeyer", who is listed for Lille everywhere else. We left that row out.
   - 40 contact persons in total (service contacts + vacancy contacts). Phone numbers shown are the direct numbers from dekimo.com.
 - **Vacancy email override:** vacancies that ask applicants to write to a shared mailbox (hr.leuven@, turnhout@) now show that address next to the named person. Field: "Email for this vacancy".
+- **"Read more" under each capability** (added 2026-12-07): the full text of dekimo.com's 24 solution sub-pages, so nothing from those pages is lost. File: `src/payload/seed-data/service-details.ts`.
+  - **Languages:** EN follows dekimo.com. DE follows dekimo.com's German pages, except Cloud & Ops, Data & AI, IT project management and Business profile, which have no German version there. FR follows dekimo.com only for Cloud & Ops, Data & AI and IT project management. All other FR texts, all NL texts and the four German ones were translated by Claude.
+  - **Gaps we filled:** dekimo.com's FR Data & AI page lacks the "Data strategy & governance" bullet, and the DE mechanical engineering page lacks the "Technologies" list. Both were translated from the English page.
+  - **Fixed on dekimo.com's German pages** (machine-translation slips): "Mentor Grafiken" → Mentor Graphics, "Altium-Entwickler" → Altium Designer, "Cadence Entwurfsysteme" → Cadence Design Systems, "Linus" → Linux, "Instal-lationssoftware" → Installationssoftware, an English "Our story" heading → "Unsere Geschichte".
+  - **Left out:** template leftovers repeated on several pages (a stray "Design Tools" bullet, an empty "Software" heading, a "Preventive maintenance" heading and an "As independent electronic service…" line on the wrong pages), and lead paragraphs that only repeated the first bullet.
+  - **Dated statements, ask whether still true:** "It started 6 years ago" (mechanical department), "over 25 years" (vessel tracking black boxes), "over 30 years" vs "30 years" (PCB design), the software page's technology list (Windows CE, Java Webstart, ActiveX, PDA programming) and the design-tool lists.
+  - **Protoweb:** the text comes from dekimo.com/protoweb/ (5 steps, why Protoweb, communication module). dekimo.com also has a newer draft (/page-protoweb141001/) with "quote within 48 working hours" and series production; which one is current?
+- **Product design:** the intro and the five steps now carry dekimo.com's full text (focus groups, the four analysis questions, etc.). The page photo is the Jabbla Vibe from dekimo.com's product design page; before, it showed the eNovates charger, which is a Development case.
 - **Consultancy photo:** the homepage card photo (Lambda-X instruments) is a wide product shot on white, which does not crop well. The service page uses dekimo.com's circuit-board scan instead. Dekimo may want to supply a consultancy photo (people at work).
 
 ## Case pages
 
 - **Content source:** dekimo.com/cases, 7 cases (eNovates, Lambda-X, Dalemans, Mealhero, Lopos, Ampacimon, BubbleFlush), captured 2026-12-05.
+- **Jabbla (8th case, added 2026-12-07):** dekimo.com shows it as "Case in point" on its product design page, not under /cases. EN and DE follow that page; FR and NL were translated by Claude. The card title, sector and highlights are ours. Linked to Product design and Development. There is no Jabbla logo; the case shows the exploded-view drawing from dekimo.com. Ask: may Jabbla be listed as a full case, and is there a photo of the finished product (and permission from Jabbla and Pars Pro Toto)?
   - dekimo.com has the cases in English only. The EN story follows dekimo.com's text, lightly edited for readability and split into sections ("The client", "The challenge", "What we did", "The result"). The section headings are ours.
   - All FR, DE and NL case texts were translated by Claude. File: `src/payload/seed-data/cases-content.ts`.
   - Card titles, sectors and highlights for Mealhero, Ampacimon and BubbleFlush were written by us from the case text; dekimo.com has no such summaries.
@@ -126,7 +135,7 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - All other unit texts in FR, DE and NL were translated by Claude from the English (2026-12-06). Facts, names, years and figures are kept as on dekimo.com, including the office counts that differ between pages (see below).
   - File: `src/payload/seed-data/office-stories.json`. Please have native speakers review these texts.
 - **Open positions** per city come from our vacancies (by office). **News per city** was linked by us: articles about opening or developing an office. Fairs and events are not linked. Please check the links.
-- **Left out on purpose:** the Google Maps embed (we link "Directions" to Google Maps instead), fax numbers, and the "Programming Microcontrollers" course's "More information" button, which has no target on dekimo.com.
+- **Left out on purpose:** the Google Maps embed (we link "Directions" to Google Maps instead), fax numbers, and the "Programming Microcontrollers" course's "More information" button. On the Delft page that button opens a PDF with the course contents (`1240-Microcontroller-ProgrmmingContents.pdf`); we have not added it yet. Is the course still offered, and should the PDF be linked?
 - **Inconsistencies on dekimo.com:**
   - Experts Lille's page lists Paris vacancies.
   - The Experts pages give different office counts ("eleven offices", "the sixth branch", …).
@@ -156,7 +165,7 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - `src/redirects.json` is the list.
   - `scripts/redirects/build.py` makes the list from `scripts/redirects/dekimo-urls.txt` and our content. The script stops if an address has no rule.
 - **How addresses are matched:**
-  - Service pages and their sub-pages go to the service page.
+  - Service pages go to the service page. Their sub-pages go to the matching capability on it (e.g. `/solutions/consultancy/pcb-layout/` → `/services/consultancy#pcb-layout`), where the "Read more" text opens by itself. French sub-page slugs (`gestion-de-projets-it`, `expertise-data-ia`, `expertise-cloud-ops`) map to the same anchors.
   - News, cases and the 44 current vacancies go to the same item.
   - Location pages go to the city page, at the unit's section.
   - The six contact pages go to Contact, with the right topic open.
@@ -166,7 +175,7 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - **Expired vacancies** (45 addresses) and the job, testimonial and "why work for Dekimo" pages go to /careers.
   - **Challenge pages** (challenges, anagrams, student solutions, record holders) go to the news article "Dekimo launches the Dekimo Embedded Challenge". On dekimo.com, /challenge/ is already a 404.
   - **/resistor-decade/** (a give-away at fairs) goes to Development.
-  - **The Protoweb pages** go to PCB Assembly.
+  - **The Protoweb pages** go to PCB Assembly, at the Protoweb capability (`#protoweb`). `/business-profile/` goes to `#business-profile`.
   - **/home/** (dekimo.com's Dutch homepage, which today sends visitors to the French one) goes to our Dutch homepage.
   - **/dekimo-experts-aachen/** goes to the Aachen page. dekimo.com itself already sends this address to its homepage.
   - **Leftover pages** (password reset, FAQ, Elementor drafts) go to the homepage.

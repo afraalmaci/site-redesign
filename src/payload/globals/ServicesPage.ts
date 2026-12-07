@@ -27,6 +27,8 @@ export const ServicesPage: GlobalConfig = {
       label: "Service page",
       fields: [
         text("capabilitiesHeading"),
+        text("readMore", { description: "Opens a capability's full text." }),
+        text("showLess"),
         text("casesHeading"),
         text("allCases"),
         text("contactsHeading"),

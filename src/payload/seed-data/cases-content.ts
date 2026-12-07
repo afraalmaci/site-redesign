@@ -1,5 +1,6 @@
 /**
- * Case stories, from dekimo.com/cases (captured 2026-12-05). dekimo.com has
+ * Case stories, from dekimo.com/cases (captured 2026-12-05), plus Jabbla from
+ * dekimo.com/solutions/product-design (captured 2026-12-07; EN and DE there). dekimo.com has
  * them in English only: the EN text follows dekimo.com, split into sections
  * (section headings are ours). FR / DE / NL were translated by Claude and need
  * review by Dekimo. Sections line up by position across languages.
@@ -15,8 +16,8 @@ type Card = { title: string; sector: string; summary: string; highlights: string
 export type CaseContent = {
   client: string;
   order: number;
-  /** In /public/images/dekimo. */
-  logo: string;
+  /** In /public/images/dekimo. Without one, the case shows its product image (or the client's name). */
+  logo?: string;
   image?: string;
   imageAlt?: string;
   services: string[];
@@ -713,6 +714,97 @@ export const caseContent: Record<string, CaseContent> = {
         ] },
         { title: H.result.nl, body: [
           ["p", "De proof of concept is bewezen. TranZero zoekt nu nieuwe partners en startte een Kickstarter-campagne om de productie op te starten."],
+        ] },
+      ],
+    },
+  },
+  jabbla: {
+    client: "Jabbla",
+    order: 7,
+    image: "case-jabbla-vibe.jpg",
+    imageAlt: "Exploded view of the Jabbla Vibe speech computer",
+    services: ["Product design", "Development"],
+    card: {
+      en: {
+        title: "A wearable speech computer that gives people a voice",
+        sector: "Assistive technology",
+        summary: "Jabbla creates communication tools for people with speech impairments. For the Jabbla Vibe, Pars Pro Toto did the product design and strategic research, and Dekimo the electronics design and integration.",
+        highlights: ["10” dual-screen design", "Built-in camera", "Durable and easy to repair"],
+      },
+      fr: {
+        title: "Un ordinateur de communication portable qui donne une voix",
+        sector: "Technologies d'assistance",
+        summary: "Jabbla crée des outils de communication pour les personnes ayant des troubles de la parole. Pour le Jabbla Vibe, Pars Pro Toto a réalisé le design produit et la recherche stratégique, et Dekimo la conception et l'intégration de l'électronique.",
+        highlights: ["Double écran de 10”", "Caméra intégrée", "Durable et facile à réparer"],
+      },
+      de: {
+        title: "Ein tragbarer Sprachcomputer, der Menschen eine Stimme gibt",
+        sector: "Unterstützende Technologie",
+        summary: "Jabbla entwickelt Kommunikationshilfen für Menschen mit Sprachbeeinträchtigungen. Beim Jabbla Vibe stammen Produktdesign und strategische Forschung von Pars Pro Toto, Elektronikdesign und Integration von Dekimo.",
+        highlights: ["10-Zoll-Dual-Screen-Design", "Integrierte Kamera", "Langlebig und leicht zu reparieren"],
+      },
+      nl: {
+        title: "Een draagbare spraakcomputer die mensen een stem geeft",
+        sector: "Ondersteunende technologie",
+        summary: "Jabbla maakt communicatiehulpmiddelen voor mensen met een spraakbeperking. Voor de Jabbla Vibe deed Pars Pro Toto het productontwerp en het strategisch onderzoek, en Dekimo het elektronicaontwerp en de integratie.",
+        highlights: ["10”-ontwerp met dubbel scherm", "Ingebouwde camera", "Duurzaam en makkelijk te herstellen"],
+      },
+    },
+    sections: {
+      en: [
+        { title: H.client.en, body: [
+          ["p", "Jabbla creates specialized communication tools that give a voice to individuals with speech impairments. These are not mass-produced devices, but carefully crafted solutions tailored to unique user needs and budget constraints."],
+        ] },
+        { title: H.did.en, body: [
+          ["p", "The Jabbla project is a vivid example of the collaboration between Dekimo and Pars Pro Toto, where advanced engineering and meaningful product design come together to empower people with speech disorders."],
+          ["li", "Product design and strategic research by Pars Pro Toto"],
+          ["li", "Electronics design and integration by Dekimo"],
+        ] },
+        { title: H.product.en, body: [
+          ["p", "The Jabbla Vibe is a mobile, wearable speech computer featuring a 10” touchscreen. Its innovative dual-screen design enables bystanders to follow conversations in real time, promoting engagement and eye contact. The Vibe’s sleek, unobtrusive design removes stigmas and a built-in camera allows users to capture and share moments effortlessly."],
+          ["p", "Durability and serviceability were key design criteria, crucial for a product with limited production runs and a high purchase price. Made with sustainable materials, it includes recyclable components and is easy to repair, ensuring long-term usability."],
+        ] },
+      ],
+      fr: [
+        { title: H.client.fr, body: [
+          ["p", "Jabbla crée des outils de communication spécialisés qui donnent une voix aux personnes ayant des troubles de la parole. Il ne s'agit pas d'appareils produits en masse, mais de solutions soigneusement conçues, adaptées aux besoins de chaque utilisateur et à son budget."],
+        ] },
+        { title: H.did.fr, body: [
+          ["p", "Le projet Jabbla illustre bien la collaboration entre Dekimo et Pars Pro Toto : une ingénierie de pointe et un design produit porteur de sens, réunis pour aider les personnes ayant des troubles de la parole."],
+          ["li", "Design produit et recherche stratégique par Pars Pro Toto"],
+          ["li", "Conception et intégration de l'électronique par Dekimo"],
+        ] },
+        { title: H.product.fr, body: [
+          ["p", "Le Jabbla Vibe est un ordinateur de communication mobile et portable, doté d'un écran tactile de 10”. Grâce à son double écran innovant, l'entourage peut suivre la conversation en temps réel, ce qui favorise l'échange et le contact visuel. Son design fin et discret efface la stigmatisation, et une caméra intégrée permet de capturer et de partager facilement des moments."],
+          ["p", "La durabilité et la facilité d'entretien étaient des critères de conception essentiels pour un produit fabriqué en petites séries et vendu à un prix élevé. Fabriqué avec des matériaux durables, il contient des composants recyclables et se répare facilement, ce qui garantit une utilisation à long terme."],
+        ] },
+      ],
+      de: [
+        { title: H.client.de, body: [
+          ["p", "Jabbla entwickelt spezialisierte Kommunikationshilfen, die Menschen mit Sprachbeeinträchtigungen eine Stimme geben. Dabei handelt es sich nicht um Massenprodukte, sondern um sorgfältig konzipierte Lösungen, die individuell auf die Bedürfnisse und finanziellen Möglichkeiten der Nutzer abgestimmt sind."],
+        ] },
+        { title: H.did.de, body: [
+          ["p", "Ein anschauliches Beispiel für die Zusammenarbeit zwischen Dekimo und Pars Pro Toto ist das Jabbla-Projekt, bei dem fortschrittliche Technik und sinnvolles Produktdesign zusammenkommen, um Menschen mit Sprachstörungen zu unterstützen."],
+          ["li", "Das Produktdesign und die strategische Forschung stammen von Pars Pro Toto."],
+          ["li", "Das Elektronikdesign und die Integration wurden von Dekimo umgesetzt."],
+        ] },
+        { title: H.product.de, body: [
+          ["p", "Der Jabbla Vibe ist ein mobiler, tragbarer Sprachcomputer mit einem 10-Zoll-Touchscreen. Sein innovatives Dual-Screen-Design ermöglicht es Umstehenden, Gespräche in Echtzeit zu verfolgen, was die Interaktion und den Blickkontakt fördert. Das schlanke, unauffällige Design des Vibe beseitigt Stigmatisierungen und eine integrierte Kamera ermöglicht es den Benutzern, Momente mühelos festzuhalten und zu teilen."],
+          ["p", "Langlebigkeit und Wartungsfreundlichkeit waren wichtige Designkriterien, die für ein Produkt mit begrenzter Produktionsauflage und hohem Kaufpreis entscheidend waren. Er besteht aus nachhaltigen Materialien, enthält recycelbare Komponenten und ist leicht zu reparieren, was eine langfristige Nutzbarkeit gewährleistet."],
+        ] },
+      ],
+      nl: [
+        { title: H.client.nl, body: [
+          ["p", "Jabbla maakt gespecialiseerde communicatiehulpmiddelen die mensen met een spraakbeperking een stem geven. Het zijn geen massaproducten, maar zorgvuldig ontworpen oplossingen, afgestemd op de noden en het budget van elke gebruiker."],
+        ] },
+        { title: H.did.nl, body: [
+          ["p", "Het Jabbla-project is een sprekend voorbeeld van de samenwerking tussen Dekimo en Pars Pro Toto, waarin geavanceerde engineering en betekenisvol productontwerp samenkomen om mensen met een spraakstoornis te ondersteunen."],
+          ["li", "Productontwerp en strategisch onderzoek door Pars Pro Toto"],
+          ["li", "Elektronicaontwerp en integratie door Dekimo"],
+        ] },
+        { title: H.product.nl, body: [
+          ["p", "De Jabbla Vibe is een mobiele, draagbare spraakcomputer met een aanraakscherm van 10”. Dankzij het innovatieve ontwerp met dubbel scherm kunnen omstaanders het gesprek in realtime volgen, wat betrokkenheid en oogcontact bevordert. Het slanke, onopvallende ontwerp van de Vibe neemt stigma's weg, en met een ingebouwde camera leggen gebruikers moeiteloos momenten vast en delen ze die."],
+          ["p", "Duurzaamheid en onderhoudsgemak waren belangrijke ontwerpcriteria, cruciaal voor een product met beperkte productieaantallen en een hoge aankoopprijs. Het is gemaakt van duurzame materialen, bevat recycleerbare onderdelen en is makkelijk te herstellen, wat een lange levensduur garandeert."],
         ] },
       ],
     },

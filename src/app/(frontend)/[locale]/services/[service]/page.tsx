@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { RevealLi } from "@/components/shared/motion";
+import { OpenOnHash } from "@/components/shared/open-on-hash";
+import { PlainText } from "@/components/shared/plain-text";
 import { ServiceContacts } from "@/components/services/service-contacts";
 import { CaseFeature } from "@/v2/blocks/case-feature";
 import { getAbout, getCasesForService, getLabels, getService, getServices, getServicesPage } from "@/lib/cms/queries";
@@ -154,7 +156,11 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
             </h2>
             <ol className="mt-12">
               {caps.map((c, i) => (
-                <RevealLi key={c.id} className="grid gap-4 border-t border-[#0b1620]/15 py-10 lg:grid-cols-12 lg:gap-8">
+                <RevealLi
+                  key={c.id}
+                  id={c.key ?? undefined}
+                  className="grid scroll-mt-28 gap-4 border-t border-[#0b1620]/15 py-10 lg:grid-cols-12 lg:gap-8"
+                >
                   <span aria-hidden className="font-mono text-[14px] text-[var(--link)] lg:col-span-1 lg:pt-2">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -171,10 +177,23 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
                         ))}
                       </ul>
                     )}
+                    {c.details && (
+                      <details className="group mt-6">
+                        <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full text-[16px] font-medium text-[var(--link)] underline decoration-[var(--link)]/30 underline-offset-[6px] hover:decoration-[var(--link)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--link)] [&::-webkit-details-marker]:hidden">
+                          <span className="group-open:hidden">{text.readMore}</span>
+                          <span className="hidden group-open:inline">{text.showLess}</span>
+                          <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+                        </summary>
+                        <div className="mt-6 max-w-[68ch] border-l-2 border-[#00a3cc]/40 pl-5 text-[16px] leading-relaxed text-[#2a333b] sm:pl-7">
+                          <PlainText text={c.details} leadTerms />
+                        </div>
+                      </details>
+                    )}
                   </div>
                 </RevealLi>
               ))}
             </ol>
+            <OpenOnHash />
           </div>
         </section>
       )}

@@ -161,7 +161,7 @@
  },
  {
   "source": "/de/business-profile",
-  "destination": "/de/services/pcb-assembly"
+  "destination": "/de/services/pcb-assembly#business-profile"
  },
  {
   "source": "/de/contact-dekimo-product-design",
@@ -201,39 +201,39 @@
  },
  {
   "source": "/de/solutions/consultancy/application-software",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#application-software"
  },
  {
   "source": "/de/solutions/consultancy/cloud-ops-expertise",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#cloud-ops-expertise"
  },
  {
   "source": "/de/solutions/consultancy/data-ai-expertise",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#data-ai-expertise"
  },
  {
   "source": "/de/solutions/consultancy/electronics-design",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#electronics-design"
  },
  {
   "source": "/de/solutions/consultancy/firmware-embedded-software",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#firmware-embedded-software"
  },
  {
   "source": "/de/solutions/consultancy/it-project-management",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#it-project-management"
  },
  {
   "source": "/de/solutions/consultancy/mechanical-engineering",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#mechanical-engineering"
  },
  {
   "source": "/de/solutions/consultancy/pcb-layout",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#pcb-layout"
  },
  {
   "source": "/de/solutions/consultancy/process-quality-support",
-  "destination": "/de/services/consultancy"
+  "destination": "/de/services/consultancy#process-quality-support"
  },
  {
   "source": "/de/solutions/consultancy/vision",
@@ -245,31 +245,31 @@
  },
  {
   "source": "/de/solutions/development/electronic-design",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#electronic-design"
  },
  {
   "source": "/de/solutions/development/embedded-software-development",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#embedded-software-development"
  },
  {
   "source": "/de/solutions/development/fpga-cpld-code-development",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#fpga-cpld-code-development"
  },
  {
   "source": "/de/solutions/development/mechanical-engineering",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#mechanical-engineering"
  },
  {
   "source": "/de/solutions/development/on-site-pcb-design",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#on-site-pcb-design"
  },
  {
   "source": "/de/solutions/development/pcb-board-design-and-prototyping",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#pcb-board-design-and-prototyping"
  },
  {
   "source": "/de/solutions/development/software-development",
-  "destination": "/de/services/development"
+  "destination": "/de/services/development#software-development"
  },
  {
   "source": "/de/solutions/pcb-assembly",
@@ -277,15 +277,15 @@
  },
  {
   "source": "/de/solutions/pcb-assembly/design-for-manufacturing",
-  "destination": "/de/services/pcb-assembly"
+  "destination": "/de/services/pcb-assembly#design-for-manufacturing"
  },
  {
   "source": "/de/solutions/pcb-assembly/electronic-manufacturing",
-  "destination": "/de/services/pcb-assembly"
+  "destination": "/de/services/pcb-assembly#electronic-manufacturing"
  },
  {
   "source": "/de/solutions/pcb-assembly/processes",
-  "destination": "/de/services/pcb-assembly"
+  "destination": "/de/services/pcb-assembly#processes"
  },
  {
   "source": "/de/solutions/product-design",
@@ -297,15 +297,15 @@
  },
  {
   "source": "/de/solutions/service-and-maintenance/electronics-reparation",
-  "destination": "/de/services/service-maintenance"
+  "destination": "/de/services/service-maintenance#electronics-repair"
  },
  {
   "source": "/de/solutions/service-and-maintenance/maintenance-contracts",
-  "destination": "/de/services/service-maintenance"
+  "destination": "/de/services/service-maintenance#maintenance-contracts"
  },
  {
   "source": "/de/solutions/service-and-maintenance/vessel-tracking",
-  "destination": "/de/services/service-maintenance"
+  "destination": "/de/services/service-maintenance#vessel-tracking"
  },
  {
   "source": "/de/solutions/test-and-certification",
@@ -409,19 +409,19 @@
  },
  {
   "source": "/fr/solutions/consultancy/application-software",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#application-software"
  },
  {
   "source": "/fr/solutions/consultancy/electronics-design",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#electronics-design"
  },
  {
   "source": "/fr/solutions/consultancy/expertise-cloud-ops",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#cloud-ops-expertise"
  },
  {
   "source": "/fr/solutions/consultancy/expertise-data-ia",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#data-ai-expertise"
  },
  {
   "source": "/fr/solutions/consultancy/experts-vision",
@@ -429,23 +429,23 @@
  },
  {
   "source": "/fr/solutions/consultancy/firmware-embedded-software",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#firmware-embedded-software"
  },
  {
   "source": "/fr/solutions/consultancy/gestion-de-projets-it",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#it-project-management"
  },
  {
   "source": "/fr/solutions/consultancy/mechanical-engineering",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#mechanical-engineering"
  },
  {
   "source": "/fr/solutions/consultancy/pcb-layout",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#pcb-layout"
  },
  {
   "source": "/fr/solutions/consultancy/process-quality-support",
-  "destination": "/fr/services/consultancy"
+  "destination": "/fr/services/consultancy#process-quality-support"
  },
  {
   "source": "/fr/solutions/development",
@@ -477,7 +477,7 @@
  },
  {
   "source": "/homepage-protoweb141001",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#protoweb"
  },
  {
   "source": "/iso9001-2015-certificate-dekimo",
@@ -1085,15 +1085,15 @@
  },
  {
   "source": "/page-protoweb141001",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#protoweb"
  },
  {
   "source": "/protoweb",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#protoweb"
  },
  {
   "source": "/protoweb-2",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#protoweb"
  },
  {
   "source": "/references",
@@ -1113,39 +1113,39 @@
  },
  {
   "source": "/solutions/consultancy/application-software",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#application-software"
  },
  {
   "source": "/solutions/consultancy/cloud-ops-expertise",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#cloud-ops-expertise"
  },
  {
   "source": "/solutions/consultancy/data-ai-expertise",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#data-ai-expertise"
  },
  {
   "source": "/solutions/consultancy/electronics-design",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#electronics-design"
  },
  {
   "source": "/solutions/consultancy/firmware-embedded-software",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#firmware-embedded-software"
  },
  {
   "source": "/solutions/consultancy/it-project-management",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#it-project-management"
  },
  {
   "source": "/solutions/consultancy/mechanical-engineering",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#mechanical-engineering"
  },
  {
   "source": "/solutions/consultancy/pcb-layout",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#pcb-layout"
  },
  {
   "source": "/solutions/consultancy/process-quality-support",
-  "destination": "/en/services/consultancy"
+  "destination": "/en/services/consultancy#process-quality-support"
  },
  {
   "source": "/solutions/consultancy/vision",
@@ -1157,43 +1157,43 @@
  },
  {
   "source": "/solutions/development/1285-mechanical-engineering-v1",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#mechanical-engineering"
  },
  {
   "source": "/solutions/development/1285-mechanical-engineering-v2",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#mechanical-engineering"
  },
  {
   "source": "/solutions/development/1285-mechanical-engineering-v3",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#mechanical-engineering"
  },
  {
   "source": "/solutions/development/electronic-design",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#electronic-design"
  },
  {
   "source": "/solutions/development/embedded-software-development",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#embedded-software-development"
  },
  {
   "source": "/solutions/development/fpga-cpld-code-development",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#fpga-cpld-code-development"
  },
  {
   "source": "/solutions/development/mechanical-engineering",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#mechanical-engineering"
  },
  {
   "source": "/solutions/development/on-site-pcb-design",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#on-site-pcb-design"
  },
  {
   "source": "/solutions/development/pcb-board-design-and-prototyping",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#pcb-board-design-and-prototyping"
  },
  {
   "source": "/solutions/development/software-development",
-  "destination": "/en/services/development"
+  "destination": "/en/services/development#software-development"
  },
  {
   "source": "/solutions/pcb-assembly",
@@ -1201,19 +1201,19 @@
  },
  {
   "source": "/solutions/pcb-assembly/business-profile",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#business-profile"
  },
  {
   "source": "/solutions/pcb-assembly/design-for-manufacturing",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#design-for-manufacturing"
  },
  {
   "source": "/solutions/pcb-assembly/electronic-manufacturing",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#electronic-manufacturing"
  },
  {
   "source": "/solutions/pcb-assembly/processes",
-  "destination": "/en/services/pcb-assembly"
+  "destination": "/en/services/pcb-assembly#processes"
  },
  {
   "source": "/solutions/product-design",
@@ -1225,15 +1225,15 @@
  },
  {
   "source": "/solutions/service-and-maintenance/electronics-reparation",
-  "destination": "/en/services/service-maintenance"
+  "destination": "/en/services/service-maintenance#electronics-repair"
  },
  {
   "source": "/solutions/service-and-maintenance/maintenance-contracts",
-  "destination": "/en/services/service-maintenance"
+  "destination": "/en/services/service-maintenance#maintenance-contracts"
  },
  {
   "source": "/solutions/service-and-maintenance/vessel-tracking",
-  "destination": "/en/services/service-maintenance"
+  "destination": "/en/services/service-maintenance#vessel-tracking"
  },
  {
   "source": "/solutions/test-and-certification",

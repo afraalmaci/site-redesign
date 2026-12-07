@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Mail } from "lucide-react";
-import { PrivacyBody } from "@/components/privacy/privacy-body";
+import { PlainText } from "@/components/shared/plain-text";
 import { getFooter, getPrivacyPage } from "@/lib/cms/queries";
 import { anchor } from "@/lib/anchor";
 import { fmt } from "@/lib/labels";
@@ -79,7 +79,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
                   {s.heading}
                 </h2>
                 <div className="mt-5">
-                  <PrivacyBody body={fill(s.body)} email={email} />
+                  <PlainText text={fill(s.body)} email={email} />
                 </div>
               </section>
             ))}

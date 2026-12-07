@@ -232,6 +232,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-dalemans.jpg": "Centrale de détection de gaz et capteur Dalemans",
       "hero-board-scan.jpg": "Scan en gros plan d'une carte de circuit imprimé",
       "case-mealhero.jpg": "Barquettes de repas Mealhero à côté des bacs du cuiseur vapeur",
+      "case-jabbla-vibe.jpg": "Vue éclatée de l'ordinateur de communication Jabbla Vibe",
     },
     nav: { "/services": "Services", "/cases": "Réalisations", "/news": "Actualités", "/careers": "Carrières", "/about": "À propos", "/contact": "Contact" },
     footer: {
@@ -443,6 +444,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-dalemans.jpg": "Gaswarnzentrale und Sensor von Dalemans",
       "hero-board-scan.jpg": "Nahaufnahme-Scan einer Leiterplatte",
       "case-mealhero.jpg": "Mealhero-Mahlzeitboxen neben den Schalen des Dampfgarers",
+      "case-jabbla-vibe.jpg": "Explosionsansicht des Sprachcomputers Jabbla Vibe",
     },
     nav: { "/services": "Leistungen", "/cases": "Projekte", "/news": "News", "/careers": "Karriere", "/about": "Über uns", "/contact": "Kontakt" },
     footer: {
@@ -653,6 +655,7 @@ export const translations: Record<TranslatedLocale, SiteTr> = {
       "case-dalemans.jpg": "Gasdetectiecentrale en sensor van Dalemans",
       "hero-board-scan.jpg": "Close-up scan van een printplaat",
       "case-mealhero.jpg": "Maaltijdboxen van Mealhero naast de bakken van de stomer",
+      "case-jabbla-vibe.jpg": "Opengewerkte weergave van de Jabbla Vibe-spraakcomputer",
     },
     nav: { "/services": "Diensten", "/cases": "Cases", "/news": "Nieuws", "/careers": "Werken bij", "/about": "Over ons", "/contact": "Contact" },
     footer: {

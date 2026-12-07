@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { PrivacyBody } from "./privacy-body";
+import { PlainText } from "@/components/shared/plain-text";
 import { cn } from "@/lib/utils";
 
 export type PrivacyDialogData = {
@@ -65,7 +65,7 @@ export function PrivacyDialog({ label, data, className }: { label: string; data:
                 <section key={s.id} className={cn("border-t border-[#0b1620]/10 pt-7 first:border-t-0", "mt-7")}>
                   <h3 className="font-display text-[1.375rem] font-medium leading-tight text-foreground">{s.heading}</h3>
                   <div className="mt-3">
-                    <PrivacyBody body={s.body} email={data.email} />
+                    <PlainText text={s.body} email={data.email} />
                   </div>
                 </section>
               ))}

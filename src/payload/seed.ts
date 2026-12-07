@@ -41,6 +41,7 @@ import officeStories from "./seed-data/office-stories.json";
 import jobsData from "./seed-data/jobs.json" with { type: "json" };
 import contactsData from "./seed-data/contacts.json" with { type: "json" };
 import { serviceContent } from "./seed-data/services-content";
+import { serviceDetails } from "./seed-data/service-details";
 import { caseContent } from "./seed-data/cases-content";
 import type { HeroBuildBlock, ServicesShowcaseBlock, StatementBlock, CaseFeatureBlock } from "@/types/blocks";
 
@@ -530,6 +531,11 @@ await seed();
 process.exit(0);
 
 /** Service pages (dekimo.com/solutions): EN first, then FR/DE/NL onto the same rows. */
+/** The dekimo.com sub-page text for a service's capability, by position. */
+function detailAt(slug: string, index: number) {
+  return serviceDetails[slug]?.find((d) => d.index === index);
+}
+
 async function seedServiceDetails(payload: Payload) {
   const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
   const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
@@ -537,13 +543,18 @@ async function seedServiceDetails(payload: Payload) {
   const personId = new Map(people.docs.map((p) => [p.name, p.id]));
   const rowsBySlug = contactsData.serviceContacts as Record<string, { office: string; name: string; address: string; officePhone: string | null }[]>;
 
-  // The homepage photo for consultancy is a wide product shot on white; the page uses a board close-up instead.
+  // Service pages whose homepage photo does not fit the page: consultancy (a wide product shot) and product design (an eNovates charger).
   const pageImages: Record<string, number> = {
     consultancy: (await upsertMedia(payload, "hero-board-scan.jpg", "Close-up scan of a printed circuit board")).id,
+    // dekimo.com's product design page shows the Jabbla Vibe (Pars Pro Toto + Dekimo).
+    "product-design": (await upsertMedia(payload, "case-jabbla-vibe.jpg", "Exploded view of the Jabbla Vibe speech computer")).id,
   };
+  const pageImageFiles: Record<string, string> = { consultancy: "hero-board-scan.jpg", "product-design": "case-jabbla-vibe.jpg" };
   for (const locale of Object.keys(translations) as TranslatedLocale[]) {
-    const alt = (translations[locale].media as Record<string, string>)["hero-board-scan.jpg"];
-    if (alt) await payload.update({ collection: "media", id: pageImages.consultancy, locale, data: { alt }, context: ctx });
+    for (const [slug, file] of Object.entries(pageImageFiles)) {
+      const alt = (translations[locale].media as Record<string, string>)[file];
+      if (alt) await payload.update({ collection: "media", id: pageImages[slug], locale, data: { alt }, context: ctx });
+    }
   }
   for (const [slug, byLang] of Object.entries(serviceContent)) {
     const { docs } = await payload.find({ collection: "services", where: { slug: { equals: slug } }, limit: 1, depth: 0 });
@@ -565,7 +576,10 @@ async function seedServiceDetails(payload: Payload) {
         headline: en.headline,
         intro: en.intro,
         facts: en.facts,
-        capabilities: en.capabilities.map((c) => ({ label: c.label, description: c.description, points: c.points.map((label) => ({ label })) })),
+        capabilities: en.capabilities.map((c, i) => {
+          const d = detailAt(slug, i);
+          return { label: c.label, description: c.description, key: d?.key ?? null, details: d?.text.en ?? null, points: c.points.map((label) => ({ label })) };
+        }),
         links: en.links,
         contacts,
       },
@@ -585,6 +599,7 @@ async function seedServiceDetails(payload: Payload) {
             ...row,
             label: t.capabilities[i].label,
             description: t.capabilities[i].description,
+            details: detailAt(slug, i)?.text[locale] ?? null,
             points: (row.points ?? []).map((p, k) => ({ ...p, label: t.capabilities[i].points[k] ?? p.label })),
           })),
           links: (saved.links ?? []).map((row, i) => ({ ...row, label: t.links[i]?.label ?? row.label })),
@@ -616,7 +631,7 @@ async function seedCaseDetails(payload: Payload) {
   };
 
   for (const [slug, c] of Object.entries(caseContent)) {
-    const logo = await media(c.logo, `${c.client} logo`);
+    const logo = c.logo ? await media(c.logo, `${c.client} logo`) : null;
     const image = c.image ? await media(c.image, c.imageAlt ?? c.client) : undefined;
     const ids = c.services.map((t) => serviceId.get(t));
     if (ids.some((x) => !x)) throw new Error(`Case ${slug}: unknown service in ${c.services.join(", ")}`);
