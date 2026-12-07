@@ -53,7 +53,16 @@ const mtx = (x: number, y: number, z: number, sx: number, sy: number, sz: number
 const PX = 120;
 const toCanvas = (x: number, z: number) => [(x + BOARD.w / 2) * PX, (z + BOARD.d / 2) * PX] as const;
 
-function makeBoardTexture() {
+/** Loads a logo from this site (WebGL refuses textures from images of another origin). */
+function loadLogo(url: string, onLoad: (img: HTMLImageElement) => void, onError: () => void) {
+  const img = new Image();
+  img.onload = () => onLoad(img);
+  img.onerror = onError;
+  img.src = new URL(url, window.location.href).pathname;
+}
+
+/** Board print; with `logoUrl` (Site → Logo, for dark backgrounds) the logo instead of the "dekimo" wordmark. */
+function makeBoardTexture(logoUrl?: string) {
   const c = document.createElement("canvas");
   c.width = BOARD.w * PX;
   c.height = BOARD.d * PX;
@@ -85,11 +94,19 @@ function makeBoardTexture() {
     g.strokeRect(x, z, (p.w + m * 2) * PX, (p.d + m * 2) * PX);
     g.fillText(p.ref, x, z - 12);
   }
-  g.font = "500 64px ui-sans-serif, system-ui, sans-serif";
   const [bx, bz] = toCanvas(-8.3, 5.3);
-  g.fillText("dekimo", bx, bz);
-  g.font = "500 30px ui-monospace, monospace";
-  g.fillText("DK-01  REV B  2026", bx + 250, bz - 4);
+  // The part number follows the name, at `after` px from its start.
+  const partNumber = (after: number) => {
+    g.fillStyle = "rgba(235,240,240,0.8)";
+    g.font = "500 30px ui-monospace, monospace";
+    g.fillText("DK-01  REV B  2026", bx + after, bz - 4);
+  };
+  const wordmark = () => {
+    g.fillStyle = "rgba(235,240,240,0.8)";
+    g.font = "500 64px ui-sans-serif, system-ui, sans-serif";
+    g.fillText("dekimo", bx, bz);
+    partNumber(250);
+  };
   for (const [mx, mz] of [
     [-8.4, -5.4],
     [8.4, -5.4],
@@ -109,6 +126,28 @@ function makeBoardTexture() {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
+  if (!logoUrl) {
+    wordmark();
+    return tex;
+  }
+  loadLogo(
+    logoUrl,
+    (img) => {
+      // As tall as the wordmark's letters (≈ 56px); its signal line clears the mounting hole below-left.
+      const h = 56;
+      const w = (img.naturalWidth / img.naturalHeight) * h;
+      const left = 28;
+      g.globalAlpha = 0.9;
+      g.drawImage(img, bx + left, bz - h - 6, w, h);
+      g.globalAlpha = 1;
+      partNumber(left + w + 36);
+      tex.needsUpdate = true;
+    },
+    () => {
+      wordmark();
+      tex.needsUpdate = true;
+    },
+  );
   return tex;
 }
 
@@ -173,7 +212,7 @@ function Board({ progress, logoUrl }: { progress: MotionValue<number>; logoUrl?:
   const passives = useMemo(makePassives, []);
   const unit = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
   const viaGeo = useMemo(() => new THREE.CylinderGeometry(1, 1, 1, 16), []);
-  const boardTex = useMemo(makeBoardTexture, []);
+  const boardTex = useMemo(() => makeBoardTexture(logoUrl), [logoUrl]);
   const labelTex = useMemo(() => makeChipLabel(logoUrl), [logoUrl]);
 
   const mats = useMemo(
