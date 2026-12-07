@@ -6,6 +6,7 @@ import { apply, type ApplyState } from "@/app/(frontend)/[locale]/careers/action
 import { fmt } from "@/lib/labels";
 import type { CareersText } from "@/lib/careers";
 import { cn } from "@/lib/utils";
+import { PrivacyDialog, type PrivacyDialogData } from "@/components/privacy/privacy-dialog";
 
 type Option = { value: string; label: string };
 
@@ -18,6 +19,7 @@ export function ApplyForm({
   locale,
   months,
   jobId,
+  privacy,
   tracks,
   offices,
   tone = "light",
@@ -26,6 +28,8 @@ export function ApplyForm({
   locale: string;
   months: number;
   jobId?: number;
+  /** The privacy statement, shown in a pop-up; without it the link goes to /privacy. */
+  privacy?: PrivacyDialogData;
   tracks?: Option[];
   offices?: Option[];
   tone?: "light" | "dark";
@@ -34,6 +38,10 @@ export function ApplyForm({
   const id = useId();
   const err = state.errors ?? {};
   const dark = tone === "dark";
+  const privacyLinkClass = cn(
+    "ml-8 mt-1 inline-block text-left text-[15px] underline underline-offset-4 hover:decoration-2",
+    dark ? "text-[#5fd8ff]" : "text-[var(--link)]",
+  );
 
   if (state.status === "success") {
     return (
@@ -190,6 +198,13 @@ export function ApplyForm({
           />
           <span className={dark ? "text-white/80" : "text-[#2a333b]"}>{fmt(text.formConsent, { months })}</span>
         </label>
+        {privacy ? (
+          <PrivacyDialog label={text.formPrivacyLink} data={privacy} className={privacyLinkClass} />
+        ) : (
+          <a href={`/${locale}/privacy`} className={privacyLinkClass}>
+            {text.formPrivacyLink}
+          </a>
+        )}
         {error("consent")}
       </div>
 

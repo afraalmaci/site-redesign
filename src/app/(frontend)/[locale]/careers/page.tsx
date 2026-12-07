@@ -6,7 +6,7 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { RevealLi } from "@/components/shared/motion";
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobBoard } from "@/components/careers/job-board";
-import { getCareers, getJobs, getOfficeOptions } from "@/lib/cms/queries";
+import { getCareers, getJobs, getOfficeOptions, getPrivacyDialog } from "@/lib/cms/queries";
 import { isLocale, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
@@ -31,7 +31,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/careers"
 export default async function CareersPage({ params }: PageProps<"/[locale]/careers">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [{ text, tracks, values }, jobs, offices] = await Promise.all([getCareers(locale), getJobs(locale), getOfficeOptions(locale)]);
+  const [{ text, tracks, values }, jobs, offices, privacy] = await Promise.all([
+    getCareers(locale),
+    getJobs(locale),
+    getOfficeOptions(locale),
+    getPrivacyDialog(locale, RETENTION_MONTHS),
+  ]);
   const count = (t: string) => jobs.filter((j) => j.track === t).length;
 
   return (
@@ -141,6 +146,7 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
               text={text}
               locale={locale}
               months={RETENTION_MONTHS}
+              privacy={privacy}
               tracks={tracks.map((t) => ({ value: t.track, label: t.title }))}
               offices={offices.map((o) => ({ value: String(o.id), label: o.city }))}
             />

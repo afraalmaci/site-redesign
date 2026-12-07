@@ -52,6 +52,7 @@ export const careersTranslations: Record<"fr" | "de" | "nl", Tr> = {
       formAny: "Pas de préférence",
       formConsent:
         "J'accepte que Dekimo conserve ma candidature et mon CV pour les traiter. Ils sont supprimés après {months} mois.",
+      formPrivacyLink: "Lire la déclaration de confidentialité",
       formSubmit: "Postuler !",
       formSending: "Envoi…",
       formSuccessHeading: "Merci !",
@@ -133,6 +134,7 @@ export const careersTranslations: Record<"fr" | "de" | "nl", Tr> = {
       formAny: "Keine Präferenz",
       formConsent:
         "Ich bin damit einverstanden, dass Dekimo meine Bewerbung und meinen Lebenslauf zur Bearbeitung speichert. Beides wird nach {months} Monaten gelöscht.",
+      formPrivacyLink: "Datenschutzerklärung lesen",
       formSubmit: "Bewerben!",
       formSending: "Wird gesendet…",
       formSuccessHeading: "Vielen Dank!",
@@ -214,6 +216,7 @@ export const careersTranslations: Record<"fr" | "de" | "nl", Tr> = {
       formAny: "Geen voorkeur",
       formConsent:
         "Ik ga ermee akkoord dat Dekimo mijn sollicitatie en cv bewaart om ze te behandelen. Beide worden na {months} maanden verwijderd.",
+      formPrivacyLink: "Lees de privacyverklaring",
       formSubmit: "Solliciteer!",
       formSending: "Bezig met verzenden…",
       formSuccessHeading: "Bedankt!",

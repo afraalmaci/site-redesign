@@ -33,6 +33,7 @@ import { newsPageDefaults, newsPageTranslations } from "@/lib/news-page";
 import { locationPageDefaults, locationPageTranslations } from "@/lib/location-page";
 import { qualityCertificates, qualityPageDefaults, qualityPageTranslations } from "@/lib/quality-page";
 import { companyFilmDefaults, companyFilmTranslations } from "@/lib/company-film";
+import { privacyLinkLabel, privacyPageDefaults, privacyPageTranslations, privacySections, privacyUpdated } from "@/lib/privacy-page";
 import { createHash } from "crypto";
 import newsData from "./seed-data/news/news.json";
 import { officeUnits } from "./seed-data/office-units";
@@ -265,6 +266,7 @@ async function seed() {
       officesLabel: "Offices",
       certifications,
       copyright: "© {year} Dekimo. All rights reserved.",
+      legal: [{ label: privacyLinkLabel.en, href: "/privacy" }],
     },
     context: ctx,
   });
@@ -301,6 +303,7 @@ async function seed() {
   // 15. News: 43 articles from dekimo.com (English; one also in German) and the page texts.
   await seedNews(payload);
   await seedQuality(payload);
+  await seedPrivacy(payload);
   await seedCompanyFilm(payload);
 }
 
@@ -517,6 +520,7 @@ async function applyTranslations(payload: Payload, locale: TranslatedLocale) {
       officesLabel: tr.footer.officesLabel,
       certifications: (footer.certifications ?? []).map((c) => ({ ...c, detail: tr.footer.certifications[c.label] ?? c.detail })),
       copyright: tr.footer.copyright,
+      legal: (footer.legal ?? []).map((n) => (n.href === "/privacy" ? { ...n, label: privacyLinkLabel[locale] } : n)),
     },
   });
   await payload.updateGlobal({ slug: "labels", ...opts, data: tr.labels });
@@ -914,6 +918,25 @@ async function seedQuality(payload: Payload) {
  * The company film from the dekimo.com homepage (November 2024, about 24 MB).
  * The video is not in git: it is downloaded from dekimo.com the first time.
  */
+/** /privacy: the statement in four languages (FR/DE/NL onto the English rows). */
+async function seedPrivacy(payload: Payload) {
+  const saved = await payload.updateGlobal({
+    slug: "privacy-page",
+    locale: "en",
+    context: ctx,
+    data: { ...privacyPageDefaults, updated: privacyUpdated, sections: privacySections },
+  });
+  for (const [locale, tr] of Object.entries(privacyPageTranslations)) {
+    await payload.updateGlobal({
+      slug: "privacy-page",
+      locale: locale as TranslatedLocale,
+      context: ctx,
+      data: { ...tr.text, sections: (saved.sections ?? []).map((row, i) => ({ ...row, ...tr.sections[i] })) },
+    });
+  }
+  payload.logger.info("[seed] privacy page");
+}
+
 async function seedCompanyFilm(payload: Payload) {
   const dir = path.resolve(process.cwd(), "src/payload/seed-data/film");
   const file = "dekimo-film-2024.mp4";

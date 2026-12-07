@@ -23,6 +23,7 @@ import { ContactPage } from "./payload/globals/ContactPage";
 import { NewsPage } from "./payload/globals/NewsPage";
 import { LocationPage } from "./payload/globals/LocationPage";
 import { QualityPage } from "./payload/globals/QualityPage";
+import { PrivacyPage } from "./payload/globals/PrivacyPage";
 import { CompanyFilm } from "./payload/globals/CompanyFilm";
 import { Header } from "./payload/globals/Header";
 import { Footer } from "./payload/globals/Footer";
@@ -42,7 +43,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Pages, Services, Cases, News, Jobs, Contacts, Applications, CvFiles, Media, Offices, Users],
-  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage, LocationPage, QualityPage, CompanyFilm],
+  globals: [Header, Footer, Labels, ServicesPage, CasesPage, Careers, AboutPage, ContactPage, NewsPage, LocationPage, QualityPage, PrivacyPage, CompanyFilm],
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

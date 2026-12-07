@@ -46,6 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           detail: c.detail ?? undefined,
           href: c.href ? localizeHref(c.href, locale) : undefined,
         }))}
+        legal={(footer.legal ?? []).map((n) => link(n, locale)).filter((n) => !!n)}
         copyright={(footer.copyright ?? "").replace("{year}", String(new Date().getFullYear()))}
         menuLabel={labels.footerMenu}
       />

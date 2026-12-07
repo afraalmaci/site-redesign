@@ -47,6 +47,7 @@ export const careersDefaults = {
   formAny: "No preference",
   /** {months} = how long applications are kept. */
   formConsent: "I agree that Dekimo stores my application and CV to process it. Both are deleted after {months} months.",
+  formPrivacyLink: "Read the privacy statement",
   formSubmit: "Apply!",
   formSending: "Sending…",
   formSuccessHeading: "Thank you!",

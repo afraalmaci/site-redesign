@@ -104,6 +104,7 @@ export const Careers: GlobalConfig = {
             text("formOffice"),
             text("formAny"),
             text("formConsent", { long: true, description: "{months} = how long applications are kept." }),
+            text("formPrivacyLink", { description: "Link to /privacy after the consent text." }),
             text("formSubmit"),
             text("formSending"),
             text("formSuccessHeading"),

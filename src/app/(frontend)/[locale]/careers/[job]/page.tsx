@@ -7,7 +7,7 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobContact } from "@/components/careers/job-contact";
 import { ShareButtons } from "@/components/careers/share-buttons";
-import { getCareers, getJob, getJobs } from "@/lib/cms/queries";
+import { getCareers, getJob, getJobs, getPrivacyDialog } from "@/lib/cms/queries";
 import { isLocale, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
@@ -43,7 +43,7 @@ const plain = (n: Node): string => n.text ?? (n.children ?? []).map(plain).join(
 export default async function JobPage({ params }: PageProps<"/[locale]/careers/[job]">) {
   const { locale, job: slug } = await params;
   if (!isLocale(locale)) notFound();
-  const [job, { text, tracks }] = await Promise.all([getJob(slug, locale), getCareers(locale)]);
+  const [job, { text, tracks }, privacy] = await Promise.all([getJob(slug, locale), getCareers(locale), getPrivacyDialog(locale, RETENTION_MONTHS)]);
   if (!job) notFound();
 
   const office = typeof job.office === "object" ? (job.office as Office) : null;
@@ -110,7 +110,7 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
                 {text.applyHeading}
               </h2>
               <div className="mt-6">
-                <ApplyForm text={text} locale={locale} months={RETENTION_MONTHS} jobId={job.id} />
+                <ApplyForm text={text} locale={locale} months={RETENTION_MONTHS} jobId={job.id} privacy={privacy} />
               </div>
               {contact && (
                 <div className="mt-8 border-t border-[#0b1620]/10 pt-6">

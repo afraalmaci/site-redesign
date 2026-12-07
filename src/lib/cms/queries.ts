@@ -2,7 +2,7 @@ import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Locale } from "@/i18n";
-import { withDefaults } from "@/lib/labels";
+import { fmt, withDefaults } from "@/lib/labels";
 import { careersWithDefaults } from "@/lib/careers";
 import { servicesPageWithDefaults } from "@/lib/services-page";
 import { casesPageWithDefaults } from "@/lib/cases-page";
@@ -11,6 +11,7 @@ import { contactPageWithDefaults } from "@/lib/contact-page";
 import { newsPageWithDefaults } from "@/lib/news-page";
 import { locationPageWithDefaults } from "@/lib/location-page";
 import { qualityPageWithDefaults } from "@/lib/quality-page";
+import { privacyPageWithDefaults } from "@/lib/privacy-page";
 import { companyFilmWithDefaults } from "@/lib/company-film";
 import type { Film } from "@/components/film/film-player";
 import { mediaSrc, toMedia } from "@/lib/cms/to-blocks";
@@ -317,6 +318,29 @@ export const getQualityPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
   const doc = await payload.findGlobal({ slug: "quality-page", locale, depth: 1 });
   return { text: qualityPageWithDefaults(doc), certificates: doc.certificates ?? [] };
+});
+
+/** /privacy: texts (with English defaults), the sections and the "last updated" date. */
+export const getPrivacyPage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient();
+  const doc = await payload.findGlobal({ slug: "privacy-page", locale, depth: 0 });
+  return {
+    text: privacyPageWithDefaults(doc),
+    sections: (doc.sections ?? []).map((s) => ({ id: s.id ?? s.heading, heading: s.heading, body: s.body })),
+    updated: doc.updated ?? null,
+  };
+});
+
+/** The privacy statement for the pop-up on the application form, with {months} and {email} filled in. */
+export const getPrivacyDialog = cache(async (locale: Locale, months: number) => {
+  const [{ text, sections }, footer] = await Promise.all([getPrivacyPage(locale), getFooter(locale)]);
+  const fill = (s: string) => fmt(s, { months, email: footer.email });
+  return {
+    heading: text.heading,
+    close: text.close,
+    email: footer.email,
+    sections: sections.map((s) => ({ id: s.id, heading: s.heading, body: fill(s.body) })),
+  };
 });
 
 /** The company film with its texts; `film` is null when no video is set. */

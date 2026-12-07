@@ -68,6 +68,21 @@ export const Footer: GlobalConfig = {
       ],
     },
     {
+      name: "legal",
+      label: "Legal links",
+      type: "array",
+      admin: { description: "Small links next to the copyright line, e.g. the privacy statement." },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "href", type: "text", required: true },
+          ],
+        },
+      ],
+    },
+    {
       name: "copyright",
       type: "text",
       localized: true,

@@ -118,6 +118,7 @@ export interface Config {
     'news-page': NewsPage;
     'location-page': LocationPage;
     'quality-page': QualityPage;
+    'privacy-page': PrivacyPage;
     'company-film': CompanyFilm;
   };
   globalsSelect: {
@@ -132,6 +133,7 @@ export interface Config {
     'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
     'location-page': LocationPageSelect<false> | LocationPageSelect<true>;
     'quality-page': QualityPageSelect<false> | QualityPageSelect<true>;
+    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
     'company-film': CompanyFilmSelect<false> | CompanyFilmSelect<true>;
   };
   locale: 'en' | 'fr' | 'de' | 'nl';
@@ -1485,6 +1487,16 @@ export interface Footer {
       }[]
     | null;
   /**
+   * Small links next to the copyright line, e.g. the privacy statement.
+   */
+  legal?:
+    | {
+        label?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * {year} is replaced with the current year.
    */
   copyright?: string | null;
@@ -1690,6 +1702,10 @@ export interface Career {
    * {months} = how long applications are kept.
    */
   formConsent?: string | null;
+  /**
+   * Link to /privacy after the consent text.
+   */
+  formPrivacyLink?: string | null;
   formSubmit?: string | null;
   formSending?: string | null;
   formSuccessHeading?: string | null;
@@ -2027,6 +2043,44 @@ export interface QualityPage {
   createdAt?: string | null;
 }
 /**
+ * The /privacy page, linked in the footer and on the application form. Have changes checked by Dekimo's legal contact.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page".
+ */
+export interface PrivacyPage {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  /**
+   * Change this date whenever the statement changes.
+   */
+  updated?: string | null;
+  /**
+   * Blank line = new paragraph. Lines starting with "- " become a bullet list. {months} = how long applications are kept, {email} = the footer email.
+   */
+  sections?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedLabel?: string | null;
+  tocLabel?: string | null;
+  questionsHeading?: string | null;
+  questionsBody?: string | null;
+  /**
+   * Close button of the pop-up on the application form.
+   */
+  close?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * The film shown on the homepage, on the About page and behind the header's Film button. Leave the video empty to hide it everywhere.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2113,6 +2167,13 @@ export interface FooterSelect<T extends boolean = true> {
     | {
         label?: T;
         detail?: T;
+        href?: T;
+        id?: T;
+      };
+  legal?:
+    | T
+    | {
+        label?: T;
         href?: T;
         id?: T;
       };
@@ -2251,6 +2312,7 @@ export interface CareersSelect<T extends boolean = true> {
   formOffice?: T;
   formAny?: T;
   formConsent?: T;
+  formPrivacyLink?: T;
   formSubmit?: T;
   formSending?: T;
   formSuccessHeading?: T;
@@ -2484,6 +2546,33 @@ export interface QualityPageSelect<T extends boolean = true> {
   belacHeading?: T;
   belacBody?: T;
   belacLink?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page_select".
+ */
+export interface PrivacyPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  updated?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
+  updatedLabel?: T;
+  tocLabel?: T;
+  questionsHeading?: T;
+  questionsBody?: T;
+  close?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;

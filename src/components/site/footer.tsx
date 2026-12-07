@@ -17,6 +17,7 @@ export function SiteFooter({
   cities,
   certifications,
   copyright,
+  legal = [],
   menuLabel = "Footer",
 }: {
   tagline: string;
@@ -28,6 +29,7 @@ export function SiteFooter({
   cities: string[];
   certifications: { label: string; detail?: string; href?: string }[];
   copyright: string;
+  legal?: NavLink[];
   menuLabel?: string;
 }) {
   return (
@@ -94,7 +96,20 @@ export function SiteFooter({
             ))}
           </ul>
         </div>
-        <p className="border-t border-white/15 py-6 text-sm text-[#9aa8b4]">{copyright}</p>
+        <div className="flex flex-col gap-3 border-t border-white/15 py-6 text-sm text-[#9aa8b4] sm:flex-row sm:items-center sm:justify-between">
+          <p>{copyright}</p>
+          {legal.length > 0 && (
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {legal.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </footer>
   );

@@ -186,3 +186,20 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - Is there a higher-resolution or newer version?
   - For the live site the file should be served from a CDN (or YouTube/Vimeo). Dekimo has a YouTube channel; is the film on it?
 - **In git:** the video is not kept in git (too large). The seed downloads it from dekimo.com the first time.
+
+## Privacy statement (/privacy)
+
+- **dekimo.com has no privacy statement.** Its only "Privacy policy" text (on /1379-faq/, a Protoweb template page) is placeholder Latin. Our /privacy page was written by us and must be checked by Dekimo's legal or HR contact before launch.
+- **What it says:** only what this website actually does:
+  - no analytics, advertising or tracking tools, and no cookies for visitors (only a login cookie for editors);
+  - fonts, images and the company film come from our own server;
+  - job applications: which data is stored, who can see it (recruiters of the office + site admins), deletion after `RETENTION_MONTHS` months, consent via the checkbox;
+  - the GDPR rights, with info@dekimo.com as the contact.
+- **Missing, to be supplied by Dekimo:**
+  - The legal entity that is the data controller (company name, registered address, company/VAT number). dekimo.com does not show these anywhere.
+  - Whether Dekimo has a data protection officer (DPO) or a privacy contact other than info@dekimo.com.
+  - What happens to an applicant's data when they are hired, or when they agree to stay in a talent pool.
+  - The processors once hosting is chosen (hosting provider, email service) and how long server logs are kept.
+- **If analytics or embedded videos/maps are added later**, the "no cookies" text must change, and a cookie banner will be needed.
+- **Where it is linked:** in the footer next to the copyright line, and under the consent checkbox on every application form, where it opens as a pop-up so the applicant stays on the form.
+- **Translations:** FR, DE and NL were written by Claude. File: `src/lib/privacy-page.ts`. Only admins can edit the page in the CMS (Content → Privacy statement).
