@@ -1,5 +1,20 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { allUrlsFrom, oldUrlsFrom, sectionHref, sectionOf, type AllSectionUrls } from "@/lib/sections";
+import {
+  ITEM_COLLECTIONS,
+  allUrlsFrom,
+  isItemSection,
+  itemOf,
+  itemUrl,
+  oldUrlsFrom,
+  sectionHref,
+  sectionOf,
+  setItemUrls,
+  type AllSectionUrls,
+  itemMapsFrom,
+  type ItemOldUrls,
+  type ItemSection,
+  type ItemUrls,
+} from "@/lib/sections";
 import oldDekimoUrls from "@/redirects.json";
 
 /**
@@ -28,6 +43,22 @@ async function sectionUrls(origin: string) {
     const res = await fetch(`${origin}/api/globals/sections?depth=0&locale=all`, { cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     const doc = (await res.json()) as Record<string, unknown>;
+    // Pages inside sections (services, cases, articles…): their address per language.
+    const items: ItemUrls = {};
+    const old: ItemOldUrls = {};
+    await Promise.all(
+      Object.entries(ITEM_COLLECTIONS).map(async ([section, collection]) => {
+        const r = await fetch(
+          `${origin}/api/${collection}?depth=0&locale=all&pagination=false&select[slug]=true&select[url]=true&select[oldUrls]=true`,
+          { cache: "no-store" },
+        );
+        if (!r.ok) return;
+        const maps = itemMapsFrom(((await r.json()) as { docs: never[] }).docs);
+        items[section as ItemSection] = maps.urls;
+        old[section as ItemSection] = maps.old;
+      }),
+    );
+    setItemUrls(items, old);
     cached = { urls: allUrlsFrom(doc), earlier: oldUrlsFrom(doc), at: Date.now() };
   } catch {
     // CMS not reachable: keep the last known addresses (or the defaults).
@@ -51,10 +82,18 @@ export async function proxy(request: NextRequest) {
   const lang = locale as keyof AllSectionUrls;
   const key = sectionOf(first, lang, urls);
   const here = key ? urls[lang][key] : undefined;
+  // The right address for a section page: section and item in this language.
+  const canonical = () => {
+    const [item, ...more] = rest;
+    const itemKey = key && item && isItemSection(key) ? itemOf(key, item, lang) : null;
+    const tailNow = itemKey ? `/${[itemUrl(key as never, itemKey, lang), ...more].join("/")}` : tail;
+    return `/${locale}/${here}${tailNow}`;
+  };
 
   // 1. A section at its address in this language.
   if (key && first === here) {
-    if (slash) return redirect(pathname);
+    const target = canonical();
+    if (target !== pathname || slash) return redirect(target);
     if (key === first) return NextResponse.next();
     return NextResponse.rewrite(new URL(`/${locale}/${key}${tail}${search}`, request.url));
   }
@@ -62,7 +101,7 @@ export async function proxy(request: NextRequest) {
   const old = oldUrls.get(pathname);
   if (old) return redirect(sectionHref(old, undefined, urls));
   // 3. A section at its original address or another language's address.
-  if (key) return redirect(`/${locale}/${here}${tail}`);
+  if (key) return redirect(canonical());
   // 4. An earlier address of a renamed section.
   const was = earlier[lang]?.get(first);
   if (was) return redirect(`/${locale}/${urls[lang][was]}${tail}`);

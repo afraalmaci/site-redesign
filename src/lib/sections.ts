@@ -122,17 +122,86 @@ export function setSectionUrls(next: AllSectionUrls) {
 
 const PREFIX = /^(\/(?:en|fr|de|nl))?\/([^/?#]+)(?=$|[/?#])/;
 
+/* ---------- Pages inside a section (a service, a case, an article…) ---------- */
+
+/** Sections whose pages have their own address per language, and the collection behind them. */
+export const ITEM_COLLECTIONS = {
+  services: "services",
+  cases: "cases",
+  news: "news",
+  careers: "jobs",
+  locations: "offices",
+} as const;
+export type ItemSection = keyof typeof ITEM_COLLECTIONS;
+export const isItemSection = (v: string): v is ItemSection => v in ITEM_COLLECTIONS;
+
+/** section → item key (its slug) → address per language. */
+export type ItemUrls = Partial<Record<ItemSection, Map<string, Partial<Record<Lang, string>>>>>;
+
+/** section → earlier address (any language) → item key. */
+export type ItemOldUrls = Partial<Record<ItemSection, Map<string, string>>>;
+
+let items: ItemUrls = {};
+let itemsOld: ItemOldUrls = {};
+let itemsAt = 0;
+export const itemUrlsAge = () => Date.now() - itemsAt;
+export function setItemUrls(next: ItemUrls, old: ItemOldUrls = {}) {
+  items = next;
+  itemsOld = old;
+  itemsAt = Date.now();
+}
+
+/** An item's address in a language: its own, else the English one, else its key. */
+export function itemUrl(section: ItemSection, key: string, lang: string, map: ItemUrls = items) {
+  const byLang = map[section]?.get(key);
+  return (isLang(lang) && byLang?.[lang]) || byLang?.en || key;
+}
+
 /**
- * "/en/news/x" → "/en/blog/x": a section key → its address in that language.
+ * Which item an address means, in a language: its address there, its key, or
+ * its address in another language. Null if there is no such item.
+ */
+type ItemDoc = { slug?: unknown; url?: unknown; oldUrls?: unknown };
+
+/** Documents read with locale "all" → current and earlier addresses of one section's pages. */
+export function itemMapsFrom(docs: ItemDoc[]) {
+  const urls = new Map<string, Partial<Record<Lang, string>>>();
+  const old = new Map<string, string>();
+  for (const d of docs) {
+    const key = String(d.slug);
+    const byLang = (d.url ?? {}) as Partial<Record<Lang, string | null>>;
+    urls.set(key, Object.fromEntries(Object.entries(byLang).filter(([, v]) => !!v)) as Partial<Record<Lang, string>>);
+    for (const list of Object.values((d.oldUrls ?? {}) as Record<string, unknown>))
+      if (Array.isArray(list)) for (const u of list) if (typeof u === "string") old.set(u, key);
+  }
+  return { urls, old };
+}
+
+export function itemOf(section: ItemSection, segment: string, lang: string, map: ItemUrls = items) {
+  const table = map[section];
+  if (!table) return null;
+  for (const key of table.keys()) if (itemUrl(section, key, lang, map) === segment) return key;
+  if (table.has(segment)) return segment;
+  for (const [key, byLang] of table) if (Object.values(byLang).includes(segment)) return key;
+  return itemsOld[section]?.get(segment) ?? null;
+}
+
+/**
+ * "/en/news/x" → "/en/blog/x": a section key → its address in that language,
+ * and an item key → its address ("/fr/news/x" → "/fr/actualites/x-fr").
  * Without a language prefix, `lang` says which (default English).
  */
 export function sectionHref(href: string, lang?: string, map: AllSectionUrls = urls) {
-  return href.replace(PREFIX, (m, l: string | undefined, first: string) => {
+  return href.replace(ITEM_PREFIX, (m, l: string | undefined, first: string, second: string | undefined) => {
     const code = l ? l.slice(1) : lang;
-    const table = map[isLang(code) ? code : "en"];
-    return isSectionKey(first) && table[first] !== first ? `${l ?? ""}/${table[first]}` : m;
+    const language = isLang(code) ? code : "en";
+    const table = map[language];
+    if (!isSectionKey(first)) return m;
+    const item = second && isItemSection(first) ? `/${itemUrl(first, second, language)}` : second ? `/${second}` : "";
+    return `${l ?? ""}/${table[first]}${item}`;
   });
 }
+const ITEM_PREFIX = /^(\/(?:en|fr|de|nl))?\/([^/?#]+)(?:\/([^/?#]+))?(?=$|[/?#])/;
 
 /** Which section an address belongs to, in a language: its key, or its address there or in another language. */
 export function sectionOf(segment: string, lang?: string, map: AllSectionUrls = urls): SectionKey | undefined {

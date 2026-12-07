@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { RichText, type JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
 import { ArrowLeft, ArrowRight, Globe } from "lucide-react";
 import { ShareButtons } from "@/components/careers/share-buttons";
 import { NewsVisual } from "@/components/news/news-visual";
-import { getNewsArticle, getNewsList, getNewsPage } from "@/lib/cms/queries";
+import { getNewsArticle, getNewsList, getNewsPage, resolveItem } from "@/lib/cms/queries";
 import { toMedia } from "@/lib/cms/to-blocks";
 import { formatNewsDate, toNewsCard } from "@/lib/news";
 import { fmt } from "@/lib/labels";
 import type { Media as MediaDoc } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
-import { sectionHref } from "@/lib/sections";
+import { itemUrl, sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
-  return (await getNewsList(params.locale)).map((n) => ({ article: n.slug }));
+  return (await getNewsList(params.locale)).map((n) => ({ article: itemUrl("news", n.slug!, params.locale) }));
 }
 
 const path = (l: Locale, slug: string) => sectionHref(`/${l}/news/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/news/[article]">): Promise<Metadata> {
-  const { locale, article: slug } = await params;
+  const { locale, article: segment } = await params;
+  const slug = (isLocale(locale) && (await resolveItem("news", segment, locale))?.key) || segment;
   if (!isLocale(locale)) return {};
   const res = await getNewsArticle(slug, locale);
   if (!res) return {};
@@ -73,8 +74,13 @@ const converters =
 
 /** /news/[article]: the article, sharing, previous/next and more news. */
 export default async function NewsArticlePage({ params }: PageProps<"/[locale]/news/[article]">) {
-  const { locale, article: slug } = await params;
+  const { locale, article: segment } = await params;
   if (!isLocale(locale)) notFound();
+  // The address may be the item's key or its address in another language: send it to this language's.
+  const item = await resolveItem("news", segment, locale);
+  if (!item) notFound();
+  if (!item.canonical) permanentRedirect(item.href);
+  const slug = item.key;
   const [res, text, list] = await Promise.all([getNewsArticle(slug, locale), getNewsPage(locale), getNewsList(locale)]);
   if (!res) notFound();
   const { article, translated } = res;

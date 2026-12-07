@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { RevealLi } from "@/components/shared/motion";
@@ -9,22 +9,23 @@ import { OpenOnHash } from "@/components/shared/open-on-hash";
 import { PlainText } from "@/components/shared/plain-text";
 import { ServiceContacts } from "@/components/services/service-contacts";
 import { CaseFeature } from "@/v2/blocks/case-feature";
-import { getAbout, getCasesForService, getLabels, getService, getServices, getServicesPage } from "@/lib/cms/queries";
+import { getAbout, getCasesForService, getLabels, getService, getServices, getServicesPage, resolveItem } from "@/lib/cms/queries";
 import { toCase, toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { certificateHref } from "@/lib/certificates";
-import { sectionHref } from "@/lib/sections";
+import { itemUrl, sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
-  return (await getServices(params.locale)).map((s) => ({ service: s.slug }));
+  return (await getServices(params.locale)).map((s) => ({ service: itemUrl("services", s.slug!, params.locale) }));
 }
 
 const path = (l: Locale, slug: string) => sectionHref(`/${l}/services/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services/[service]">): Promise<Metadata> {
-  const { locale, service: slug } = await params;
+  const { locale, service: segment } = await params;
+  const slug = (isLocale(locale) && (await resolveItem("services", segment, locale))?.key) || segment;
   if (!isLocale(locale)) return {};
   const s = await getService(slug, locale);
   if (!s) return {};
@@ -40,8 +41,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
 
 /** One service: what it is, what it covers, proof, and who to call. */
 export default async function ServicePage({ params }: PageProps<"/[locale]/services/[service]">) {
-  const { locale, service: slug } = await params;
+  const { locale, service: segment } = await params;
   if (!isLocale(locale)) notFound();
+  // The address may be the item's key or its address in another language: send it to this language's.
+  const item = await resolveItem("services", segment, locale);
+  if (!item) notFound();
+  if (!item.canonical) permanentRedirect(item.href);
+  const slug = item.key;
   const [service, all, text, labels] = await Promise.all([
     getService(slug, locale),
     getServices(locale),

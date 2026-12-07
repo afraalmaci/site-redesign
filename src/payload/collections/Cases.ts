@@ -1,7 +1,7 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
 import { isLoggedIn, publishedOrLoggedIn } from "../access";
-import { slugField } from "../fields";
+import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** Customer case studies: a card (homepage, lists) and a story page at /cases/[slug]. */
@@ -21,7 +21,7 @@ export const Cases: CollectionConfig = {
     delete: isLoggedIn,
   },
   versions: { drafts: true, maxPerDoc: 50 },
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       type: "tabs",
@@ -90,7 +90,9 @@ export const Cases: CollectionConfig = {
         },
       ],
     },
-    slugField(),
+    itemKeyField(),
+    itemUrlField("cases"),
+    itemOldUrlsField(),
     { name: "order", type: "number", defaultValue: 0, admin: { position: "sidebar", description: "Lower comes first. The first case is featured on /cases." } },
   ],
 };

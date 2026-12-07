@@ -108,6 +108,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
     .filter((o) => (o.units ?? []).length > 0 && typeof o.lat === "number" && typeof o.lon === "number")
     .map((o) => ({
       slug: o.slug,
+      href: localizeHref(`/locations/${o.slug}`, locale),
       city: o.city ?? "",
       country: o.country ?? "",
       lat: o.lat as number,
@@ -172,7 +173,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </p>
           </div>
           <div className="mt-10">
-            <LocationFinder cities={cities} countries={countries} defaultCity="gent" text={text} cityHref={localizeHref("/locations/", locale)} />
+            <LocationFinder cities={cities} countries={countries} defaultCity="gent" text={text} />
           </div>
         </div>
       </section>

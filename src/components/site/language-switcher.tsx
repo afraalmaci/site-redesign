@@ -10,6 +10,31 @@ import { isLocale, localeLabels, locales, type Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { switchSectionPath, type AllSectionUrls } from "@/lib/sections";
 
+/**
+ * The page's own addresses in each language, from its <link rel="alternate" hreflang>
+ * tags: exact for pages inside a section, whose address differs per language.
+ * Re-read when Next swaps the head after a navigation.
+ */
+function useAlternates(pathname: string) {
+  const [alts, setAlts] = useState<Partial<Record<string, string>>>({});
+  useEffect(() => {
+    const read = () => {
+      const out: Record<string, string> = {};
+      document.head.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((l) => {
+        const lang = l.getAttribute("hreflang");
+        if (lang && isLocale(lang)) out[lang] = new URL(l.href, location.href).pathname;
+      });
+      // Only trust them when they describe this page.
+      setAlts(Object.values(out).includes(pathname) ? out : {});
+    };
+    read();
+    const obs = new MutationObserver(read);
+    obs.observe(document.head, { childList: true, subtree: true, attributes: true });
+    return () => obs.disconnect();
+  }, [pathname]);
+  return alts;
+}
+
 /** Same page in another language: swap the language, and the section's address (Site → Sections). */
 export function switchLocalePath(pathname: string, to: Locale, sectionUrls?: AllSectionUrls) {
   if (sectionUrls) return switchSectionPath(pathname, to, sectionUrls);
@@ -35,6 +60,7 @@ export function LanguageMenu({
   sectionUrls?: AllSectionUrls;
 }) {
   const pathname = usePathname();
+  const alts = useAlternates(pathname);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -104,7 +130,7 @@ export function LanguageMenu({
                 {locales.map((l) => (
                   <li key={l}>
                     <Link
-                      href={switchLocalePath(pathname, l, sectionUrls)}
+                      href={alts[l] ?? switchLocalePath(pathname, l, sectionUrls)}
                       hrefLang={l}
                       lang={l}
                       aria-current={l === locale ? "true" : undefined}
@@ -141,12 +167,13 @@ export function LanguageRow({
   sectionUrls?: AllSectionUrls;
 }) {
   const pathname = usePathname();
+  const alts = useAlternates(pathname);
   return (
     <nav aria-label={label} className="flex gap-2 pt-4">
       {locales.map((l) => (
         <Link
           key={l}
-          href={switchLocalePath(pathname, l, sectionUrls)}
+          href={alts[l] ?? switchLocalePath(pathname, l, sectionUrls)}
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}

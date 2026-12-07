@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobContact } from "@/components/careers/job-contact";
 import { ShareButtons } from "@/components/careers/share-buttons";
-import { getCareers, getJob, getJobs, getPrivacyDialog } from "@/lib/cms/queries";
+import { getCareers, getJob, getJobs, getPrivacyDialog, resolveItem } from "@/lib/cms/queries";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
 import type { Contact, Office } from "@/payload-types";
-import { sectionHref } from "@/lib/sections";
+import { itemUrl, sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
-  return (await getJobs(params.locale)).map((j) => ({ job: j.slug }));
+  return (await getJobs(params.locale)).map((j) => ({ job: itemUrl("careers", j.slug!, params.locale) }));
 }
 
 const path = (l: Locale, slug: string) => sectionHref(`/${l}/careers/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/careers/[job]">): Promise<Metadata> {
-  const { locale, job: slug } = await params;
+  const { locale, job: segment } = await params;
+  const slug = (isLocale(locale) && (await resolveItem("careers", segment, locale))?.key) || segment;
   if (!isLocale(locale)) return {};
   const job = await getJob(slug, locale);
   if (!job) return {};
@@ -42,8 +43,13 @@ const plain = (n: Node): string => n.text ?? (n.children ?? []).map(plain).join(
 
 /** One vacancy: text in its own language, application form alongside. */
 export default async function JobPage({ params }: PageProps<"/[locale]/careers/[job]">) {
-  const { locale, job: slug } = await params;
+  const { locale, job: segment } = await params;
   if (!isLocale(locale)) notFound();
+  // The address may be the item's key or its address in another language: send it to this language's.
+  const item = await resolveItem("careers", segment, locale);
+  if (!item) notFound();
+  if (!item.canonical) permanentRedirect(item.href);
+  const slug = item.key;
   const [job, { text, tracks }, privacy] = await Promise.all([getJob(slug, locale), getCareers(locale), getPrivacyDialog(locale, RETENTION_MONTHS)]);
   if (!job) notFound();
 

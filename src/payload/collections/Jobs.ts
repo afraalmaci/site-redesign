@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { adminOrOwnOffice, createInOwnOffice, hasRole, publishedOrLoggedIn, userOfficeIds } from "../access";
-import { slugField } from "../fields";
+import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 export const jobTracks = [
@@ -33,10 +33,12 @@ export const Jobs: CollectionConfig = {
     delete: adminOrOwnOffice("office"),
   },
   versions: { drafts: true, maxPerDoc: 20 },
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: "title", type: "text", required: true },
-    slugField('Used in the URL, e.g. "hardware-engineer-gent".'),
+    itemKeyField(),
+    itemUrlField("jobs"),
+    itemOldUrlsField(),
     {
       type: "row",
       fields: [

@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import type { Locale } from "@/i18n";
+import { localizeHref, type Locale } from "@/i18n";
 import { fmt, withDefaults } from "@/lib/labels";
 import { careersWithDefaults } from "@/lib/careers";
 import { servicesPageWithDefaults } from "@/lib/services-page";
@@ -15,19 +15,69 @@ import { privacyPageWithDefaults } from "@/lib/privacy-page";
 import { companyFilmWithDefaults } from "@/lib/company-film";
 import type { Film } from "@/components/film/film-player";
 import { mediaSrc, toMedia } from "@/lib/cms/to-blocks";
-import { SECTION_KEYS, loadSectionUrls, sectionNameDefaults, type SectionKey } from "@/lib/sections";
+import {
+  ITEM_COLLECTIONS,
+  SECTION_KEYS,
+  itemMapsFrom,
+  itemOf,
+  itemUrl,
+  itemUrlsAge,
+  loadSectionUrls,
+  sectionNameDefaults,
+  setItemUrls,
+  type ItemSection,
+  type ItemOldUrls,
+  type ItemUrls,
+  type SectionKey,
+} from "@/lib/sections";
 
 /** Section addresses (Site → Sections), read once per request. See src/lib/sections.ts. */
 const loadSections = cache(async (payload: Awaited<ReturnType<typeof getPayload>>) => {
   await loadSectionUrls(payload as never, undefined, 0);
 });
 
+/** Addresses of services, cases, articles… per language, read at most every 2 s (see sectionHref). */
+const loadItems = cache(async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  if (itemUrlsAge() < 2000) return;
+  const next: ItemUrls = {};
+  const old: ItemOldUrls = {};
+  await Promise.all(
+    (Object.entries(ITEM_COLLECTIONS) as [ItemSection, (typeof ITEM_COLLECTIONS)[ItemSection]][]).map(async ([section, collection]) => {
+      const { docs } = await payload.find({
+        collection,
+        locale: "all",
+        depth: 0,
+        pagination: false,
+        select: { slug: true, url: true, oldUrls: true },
+      });
+      const maps = itemMapsFrom(docs as never);
+      next[section] = maps.urls;
+      old[section] = maps.old;
+    }),
+  );
+  setItemUrls(next, old);
+});
+
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = async () => {
   const payload = await getPayload({ config });
   await loadSections(payload);
+  await loadItems(payload);
   return payload;
 };
+
+/**
+ * The item a page address means (its URL in this language, its key, or its URL
+ * in another language), and whether the address is the right one. Pages
+ * redirect to `href` when it is not.
+ */
+export const resolveItem = cache(async (section: ItemSection, segment: string, locale: Locale) => {
+  await getPayloadClient();
+  const key = itemOf(section, decodeURIComponent(segment), locale);
+  if (!key) return null;
+  const url = itemUrl(section, key, locale);
+  return { key, canonical: url === segment, href: localizeHref(`/${section}/${key}`, locale) };
+});
 
 /** Section names in one language (Site → Sections), defaults filling the gaps. */
 export const getSectionNames = cache(async (locale: Locale) => {

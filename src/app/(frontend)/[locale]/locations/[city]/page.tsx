@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { ArrowLeft, ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { CityMap, type CityPin } from "@/components/locations/city-map";
@@ -15,6 +15,7 @@ import {
   getOffice,
   getOfficeStoryLocales,
   getOfficeUnits,
+  resolveItem
 } from "@/lib/cms/queries";
 import { toMedia } from "@/lib/cms/to-blocks";
 import { fmt } from "@/lib/labels";
@@ -23,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { anchor } from "@/lib/anchor";
 import type { Contact } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
-import { sectionHref } from "@/lib/sections";
+import { itemUrl, sectionHref } from "@/lib/sections";
 
 const path = (l: Locale, slug: string) => sectionHref(`/${l}/locations/${slug}`);
 const unitOrder = { development: 0, partner: 1, consultancy: 2, lab: 3 } as const;
@@ -32,11 +33,12 @@ const tel = (p: string) => `tel:${p.replace(/\(0\)/g, "").replace(/[^\d+]/g, "")
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
-  return (await getOfficeUnits(params.locale)).filter((o) => (o.units ?? []).length).map((o) => ({ city: o.slug }));
+  return (await getOfficeUnits(params.locale)).filter((o) => (o.units ?? []).length).map((o) => ({ city: itemUrl("locations", o.slug!, params.locale) }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/locations/[city]">): Promise<Metadata> {
-  const { locale, city: slug } = await params;
+  const { locale, city: segment } = await params;
+  const slug = (isLocale(locale) && (await resolveItem("locations", segment, locale))?.key) || segment;
   if (!isLocale(locale)) return {};
   const [office, text] = await Promise.all([getOffice(slug, locale), getLocationPage(locale)]);
   if (!office?.units?.length) return {};
@@ -53,8 +55,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/location
 
 /** /locations/[city]: every Dekimo unit in one city, with its story, address and contact; then jobs and news. */
 export default async function LocationPage({ params }: PageProps<"/[locale]/locations/[city]">) {
-  const { locale, city: slug } = await params;
+  const { locale, city: segment } = await params;
   if (!isLocale(locale)) notFound();
+  // The address may be the item's key or its address in another language: send it to this language's.
+  const item = await resolveItem("locations", segment, locale);
+  if (!item) notFound();
+  if (!item.canonical) permanentRedirect(item.href);
+  const slug = item.key;
   const [office, text, contact, offices, jobs, news, own] = await Promise.all([
     getOffice(slug, locale),
     getLocationPage(locale),

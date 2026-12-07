@@ -20,7 +20,8 @@ export type FinderUnit = {
   phone: string | null;
   person: { name: string; email: string } | null;
 };
-export type FinderCity = { slug: string; city: string; country: string; lat: number; lon: number; units: FinderUnit[] };
+/** `slug` is the city's key (used in ?city=); `href` its page in this language. */
+export type FinderCity = { slug: string; href: string; city: string; country: string; lat: number; lon: number; units: FinderUnit[] };
 
 const dot: Record<UnitType, string> = {
   development: "bg-[#5fd8ff]",
@@ -51,14 +52,11 @@ export function LocationFinder({
   countries,
   defaultCity,
   text,
-  cityHref,
 }: {
   cities: FinderCity[];
   countries: string[];
   defaultCity: string;
   text: ContactPageText;
-  /** Location page prefix, e.g. "/en/locations/"; the city slug is appended. */
-  cityHref: string;
 }) {
   const query = useQueryParams();
   const reduce = useReducedMotion();
@@ -216,7 +214,7 @@ export function LocationFinder({
                     {c.city}
                   </h3>
                   <Link
-                    href={`${cityHref}${c.slug}`}
+                    href={c.href}
                     className="group mb-1.5 inline-flex items-center gap-1.5 text-[15px] text-[#5fd8ff] underline decoration-[#5fd8ff]/30 underline-offset-4 hover:decoration-[#5fd8ff]"
                   >
                     {fmt(text.cityPage, { city: c.city })}

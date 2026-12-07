@@ -1,4 +1,4 @@
-import type { Field, TextField, Validate } from "payload";
+import type { CollectionBeforeChangeHook, Field, TextField, Validate } from "payload";
 import { defaultLocale, locales } from "../i18n";
 import { SECTION_KEYS, loadSectionUrls, sectionHref, sectionOf, storedHref } from "../lib/sections";
 
@@ -108,6 +108,69 @@ export const slugField = (description = 'Used in the URL, e.g. "pcb-assembly".')
       ? true
       : "Lowercase letters, numbers and dashes only.",
 });
+
+/**
+ * The address of a service, case, article, vacancy or location in one language,
+ * e.g. /fr/actualites/<url>. Empty = the English address, then the key (slug).
+ */
+export const itemUrlField = (collection: "services" | "cases" | "news" | "jobs" | "offices"): Field => ({
+  name: "url",
+  label: "URL",
+  type: "text",
+  localized: true,
+  index: true,
+  admin: {
+    position: "sidebar",
+    description: "Address of this page in the language selected above. Empty = the English one.",
+  },
+  validate: (async (value: unknown, { req, id }: { req: { locale?: string; payload: { find: (a: unknown) => Promise<{ docs: { id: unknown }[] }> } }; id?: unknown }) => {
+    if (value === undefined || value === null || value === "") return true;
+    const v = String(value);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) return "Lowercase letters, numbers and dashes only.";
+    const notMe = id ? [{ id: { not_equals: id } }] : [];
+    const clash = await req.payload.find({
+      collection,
+      locale: req.locale,
+      depth: 0,
+      limit: 1,
+      where: { and: [{ or: [{ url: { equals: v } }, { slug: { equals: v } }] }, ...notMe] },
+    });
+    return clash.docs.length ? `"${v}" is already used by another page here.` : true;
+  }) as never,
+});
+
+/** Addresses a page had before in this language; they redirect to the current one. */
+export const itemOldUrlsField = (): Field => ({
+  name: "oldUrls",
+  label: "Earlier URLs",
+  type: "text",
+  hasMany: true,
+  localized: true,
+  admin: {
+    position: "sidebar",
+    readOnly: true,
+    condition: (data) => Array.isArray(data?.oldUrls) && data.oldUrls.length > 0,
+    description: "They redirect to the current URL.",
+  },
+});
+
+/** Before a save: a page whose URL changes keeps the previous one as a redirect. */
+export const rememberItemUrl: CollectionBeforeChangeHook = ({ data, originalDoc, context }) => {
+  if (context.skipOldUrls || !originalDoc) return data;
+  const prev = typeof originalDoc.url === "string" ? originalDoc.url : null;
+  const next = typeof data.url === "string" && data.url ? data.url : null;
+  if (!prev || prev === next || prev === originalDoc.slug) return data;
+  const old = new Set<string>([...((originalDoc.oldUrls as string[] | null) ?? []), prev]);
+  if (next) old.delete(next);
+  return { ...data, oldUrls: [...old] };
+};
+
+/** The key of a service, case, article…: links typed in the CMS use it (e.g. /services/consultancy). */
+export const itemKeyField = (): Field =>
+  ({
+    ...slugField('Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.'),
+    label: "Key",
+  }) as Field;
 
 /** Round 6 liquid-glass look, switchable per block. */
 export const glassField: Field = {

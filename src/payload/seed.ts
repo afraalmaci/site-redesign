@@ -313,6 +313,7 @@ async function seed() {
   await seedPrivacy(payload);
   await seedReferences(payload);
   await seedCompanyFilm(payload);
+  await seedItemUrls(payload);
 }
 
 type JobSeed = (typeof jobsData)["jobs"][number];
@@ -541,6 +542,68 @@ process.exit(0);
 /** The dekimo.com sub-page text for a service's capability, by position. */
 function detailAt(slug: string, index: number) {
   return serviceDetails[slug]?.find((d) => d.index === index);
+}
+
+/** "Réalisations & Über uns" → "realisations-uber-uns": an address from a title. */
+function slugify(text: string) {
+  const s = text
+    .replace(/ß/g, "ss")
+    .replace(/[äÄ]/g, "ae")
+    .replace(/[öÖ]/g, "oe")
+    .replace(/[üÜ]/g, "ue")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (s.length <= 80) return s;
+  const cut = s.slice(0, 80);
+  return cut.slice(0, cut.lastIndexOf("-") > 40 ? cut.lastIndexOf("-") : 80);
+}
+
+/**
+ * Address of every service, case, article, vacancy and location per language:
+ * English = its key; other languages from the translated title (empty when
+ * there is no translation, so the English address is used). Cases keep the
+ * customer's name everywhere.
+ */
+async function seedItemUrls(payload: Payload) {
+  const sources = [
+    ["services", "title"],
+    // A case's key is the customer's name: the same in every language.
+    ["cases", null],
+    ["news", "title"],
+    ["jobs", "title"],
+    ["offices", "city"],
+  ] as const;
+  for (const [collection, titleField] of sources) {
+    const { docs } = await payload.find({ collection, locale: "all", depth: 0, pagination: false, draft: false });
+    const keys = new Set(docs.map((d) => String(d.slug)));
+    let changed = 0;
+    for (const locale of locales) {
+      const used = new Set<string>();
+      for (const d of docs) {
+        const titles = (titleField ? (d as unknown as Record<string, Partial<Record<string, string | null>> | undefined>)[titleField] : null) ?? {};
+        const current = ((d as unknown as { url?: Partial<Record<string, string | null>> }).url ?? {})[locale] ?? null;
+        let url: string | null = String(d.slug);
+        if (locale !== "en") {
+          const t = titleField ? titles[locale] : null;
+          url = t && t !== titles.en ? slugify(t) : null;
+        }
+        if (url) {
+          let candidate = url;
+          for (let n = 2; used.has(candidate) || (candidate !== String(d.slug) && keys.has(candidate)); n++) candidate = `${url}-${n}`;
+          url = candidate;
+          used.add(url);
+        }
+        if (url !== current) {
+          await payload.update({ collection, id: d.id, locale, data: { url, oldUrls: [] } as never, context: { ...ctx, skipOldUrls: true } });
+          changed++;
+        }
+      }
+    }
+    payload.logger.info(`[seed] ${collection} addresses: ${changed} set`);
+  }
 }
 
 /** Site → Sections: the default name and address of each section in every language. */

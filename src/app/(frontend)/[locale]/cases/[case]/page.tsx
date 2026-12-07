@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { Reveal } from "@/components/shared/motion";
 import { CaseVisual } from "@/components/cases/case-visual";
-import { getCase, getCases, getCasesPage } from "@/lib/cms/queries";
+import { getCase, getCases, getCasesPage, resolveItem } from "@/lib/cms/queries";
 import { toCase } from "@/lib/cms/to-blocks";
 import type { Case } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
-import { sectionHref } from "@/lib/sections";
+import { itemUrl, sectionHref } from "@/lib/sections";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
-  return (await getCases(params.locale)).map((c) => ({ case: c.slug }));
+  return (await getCases(params.locale)).map((c) => ({ case: itemUrl("cases", c.slug!, params.locale) }));
 }
 
 const path = (l: Locale, slug: string) => sectionHref(`/${l}/cases/${slug}`);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[case]">): Promise<Metadata> {
-  const { locale, case: slug } = await params;
+  const { locale, case: segment } = await params;
+  const slug = (isLocale(locale) && (await resolveItem("cases", segment, locale))?.key) || segment;
   if (!isLocale(locale)) return {};
   const doc = await getCase(slug, locale);
   if (!doc) return {};
@@ -54,8 +55,13 @@ function StorySection({ s, i }: { s: StoryRow; i: number }) {
 
 /** One case as a story: header, sections (client, challenge, what we did, result), next case. */
 export default async function CasePage({ params }: PageProps<"/[locale]/cases/[case]">) {
-  const { locale, case: slug } = await params;
+  const { locale, case: segment } = await params;
   if (!isLocale(locale)) notFound();
+  // The address may be the item's key or its address in another language: send it to this language's.
+  const item = await resolveItem("cases", segment, locale);
+  if (!item) notFound();
+  if (!item.canonical) permanentRedirect(item.href);
+  const slug = item.key;
   const [doc, all, text] = await Promise.all([getCase(slug, locale), getCases(locale), getCasesPage(locale)]);
   if (!doc) notFound();
 

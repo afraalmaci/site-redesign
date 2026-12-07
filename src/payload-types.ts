@@ -449,9 +449,17 @@ export interface Service {
       }[]
     | null;
   /**
-   * Used in the URL, e.g. "pcb-assembly".
+   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
    */
   slug: string;
+  /**
+   * Address of this page in the language selected above. Empty = the English one.
+   */
+  url?: string | null;
+  /**
+   * They redirect to the current URL.
+   */
+  oldUrls?: string[] | null;
   /**
    * Lower comes first.
    */
@@ -467,9 +475,17 @@ export interface Office {
   id: number;
   name?: string | null;
   /**
-   * URL-safe id, e.g. "ghent".
+   * Internal key, set once, e.g. "gent". Links in the CMS use it (e.g. "/locations/gent").
    */
   slug: string;
+  /**
+   * Address of this page in the language selected above. Empty = the English one.
+   */
+  url?: string | null;
+  /**
+   * They redirect to the current URL.
+   */
+  oldUrls?: string[] | null;
   city?: string | null;
   country?: string | null;
   types: ('development' | 'consultancy' | 'lab')[];
@@ -641,9 +657,17 @@ export interface Case {
     label?: string | null;
   };
   /**
-   * Used in the URL, e.g. "pcb-assembly".
+   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
    */
   slug: string;
+  /**
+   * Address of this page in the language selected above. Empty = the English one.
+   */
+  url?: string | null;
+  /**
+   * They redirect to the current URL.
+   */
+  oldUrls?: string[] | null;
   /**
    * Lower comes first. The first case is featured on /cases.
    */
@@ -688,9 +712,17 @@ export interface News {
   } | null;
   date: string;
   /**
-   * Used in the URL, e.g. "dekimo-cambridge".
+   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
    */
   slug: string;
+  /**
+   * Address of this page in the language selected above. Empty = the English one.
+   */
+  url?: string | null;
+  /**
+   * They redirect to the current URL.
+   */
+  oldUrls?: string[] | null;
   /**
    * Shown under "News from …" on these location pages.
    */
@@ -715,9 +747,17 @@ export interface Job {
   id: number;
   title: string;
   /**
-   * Used in the URL, e.g. "hardware-engineer-gent".
+   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
    */
   slug: string;
+  /**
+   * Address of this page in the language selected above. Empty = the English one.
+   */
+  url?: string | null;
+  /**
+   * They redirect to the current URL.
+   */
+  oldUrls?: string[] | null;
   office: number | Office;
   track: 'development' | 'consultancy' | 'test-and-certification' | 'other';
   /**
@@ -1166,6 +1206,8 @@ export interface ServicesSelect<T extends boolean = true> {
         id?: T;
       };
   slug?: T;
+  url?: T;
+  oldUrls?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1208,6 +1250,8 @@ export interface CasesSelect<T extends boolean = true> {
         label?: T;
       };
   slug?: T;
+  url?: T;
+  oldUrls?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1225,6 +1269,8 @@ export interface NewsSelect<T extends boolean = true> {
   body?: T;
   date?: T;
   slug?: T;
+  url?: T;
+  oldUrls?: T;
   offices?: T;
   language?: T;
   source?: T;
@@ -1239,6 +1285,8 @@ export interface NewsSelect<T extends boolean = true> {
 export interface JobsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  url?: T;
+  oldUrls?: T;
   office?: T;
   track?: T;
   language?: T;
@@ -1315,6 +1363,8 @@ export interface ReferencesSelect<T extends boolean = true> {
 export interface OfficesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  url?: T;
+  oldUrls?: T;
   city?: T;
   country?: T;
   types?: T;

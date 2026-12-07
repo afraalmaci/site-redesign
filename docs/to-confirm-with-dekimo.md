@@ -232,4 +232,5 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - FR: /services, /realisations, /actualites, /carrieres, /a-propos, /references, /contact, /confidentialite, /qualite, /sites
   - DE: /leistungen, /projekte, /news, /karriere, /ueber-uns, /referenzen, /kontakt, /datenschutz, /qualitaet, /standorte
   - NL: /diensten, /cases, /nieuws, /werken-bij, /over-ons, /referenties, /contact, /privacy, /kwaliteit, /locaties
-- **To confirm:** are translated addresses wanted at all? dekimo.com used the same English words in every language (/fr/solutions/…). Pages inside a section (a service, a case, an article) keep one address in all languages.
+- **Pages inside a section** also have an address per language, made from their translated title (e.g. /de/leistungen/entwicklung, /fr/sites/aix-la-chapelle, /nl/locaties/aken). Cases keep the customer's name in every language; news articles and vacancies, written in one language, keep one address. Editors change an address in the page's sidebar (URL), per language; the old one redirects.
+- **To confirm:** are translated addresses wanted at all? dekimo.com used the same English words in every language (/fr/solutions/…).

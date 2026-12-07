@@ -16,14 +16,12 @@ export function JobBoard({
   tracks,
   text,
   locale,
-  jobHref,
 }: {
-  jobs: JobSummary[];
+  /** With the address of each vacancy in this language. */
+  jobs: (JobSummary & { href: string })[];
   tracks: { track: string; title: string }[];
   text: CareersText;
   locale: string;
-  /** Address of the careers section in this language, e.g. "/en/careers/". */
-  jobHref: string;
 }) {
   const query = useQueryParams();
   const track = query.get("track");
@@ -88,7 +86,7 @@ export function JobBoard({
           {shown.map((j) => (
             <li key={j.id} className="border-t border-[#0b1620]/15">
               <Link
-                href={`${jobHref}${j.slug}`}
+                href={j.href}
                 className="group -mx-4 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 rounded-2xl px-4 py-6 transition-colors hover:bg-white sm:grid-cols-[1fr_12rem_auto]"
               >
                 <span>

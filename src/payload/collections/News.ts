@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { isLoggedIn, publishedOrLoggedIn } from "../access";
-import { requiredInDefaultLocale, slugField } from "../fields";
+import { itemKeyField, itemUrlField, requiredInDefaultLocale, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** News articles: /news (overview) and /news/[slug]. */
@@ -20,7 +20,7 @@ export const News: CollectionConfig = {
     delete: isLoggedIn,
   },
   versions: { drafts: true, maxPerDoc: 50 },
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
     {
@@ -44,7 +44,9 @@ export const News: CollectionConfig = {
       index: true,
       admin: { position: "sidebar", date: { pickerAppearance: "dayOnly", displayFormat: "d MMM yyyy" } },
     },
-    slugField('Used in the URL, e.g. "dekimo-cambridge".'),
+    itemKeyField(),
+    itemUrlField("news"),
+    itemOldUrlsField(),
     {
       name: "offices",
       label: "Locations",

@@ -1,7 +1,7 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin, isLoggedIn } from "../access";
-import { slugField } from "../fields";
+import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** What Dekimo offers. Each service gets its own page at /services/[slug]. */
@@ -19,7 +19,7 @@ export const Services: CollectionConfig = {
     update: isLoggedIn,
     delete: isAdmin,
   },
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       type: "tabs",
@@ -145,7 +145,9 @@ export const Services: CollectionConfig = {
         },
       ],
     },
-    slugField(),
+    itemKeyField(),
+    itemUrlField("services"),
+    itemOldUrlsField(),
     { name: "order", type: "number", defaultValue: 0, admin: { position: "sidebar", description: "Lower comes first." } },
   ],
 };

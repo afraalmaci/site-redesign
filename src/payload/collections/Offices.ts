@@ -1,10 +1,11 @@
-import { requiredInDefaultLocale } from "../fields";
+import { itemUrlField, requiredInDefaultLocale, itemOldUrlsField, rememberItemUrl } from "../fields";
 import type { CollectionConfig } from "payload";
 import { anyone, isAdmin } from "../access";
 
 /** Dekimo offices. Used for the locations block and to scope editor permissions. */
 export const Offices: CollectionConfig = {
   slug: "offices",
+  hooks: { beforeChange: [rememberItemUrl] },
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "city", "country", "types"],
@@ -25,8 +26,11 @@ export const Offices: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
-      admin: { description: "URL-safe id, e.g. \"ghent\"." },
+      label: "Key",
+      admin: { description: 'Internal key, set once, e.g. "gent". Links in the CMS use it (e.g. "/locations/gent").' },
     },
+    itemUrlField("offices"),
+    itemOldUrlsField(),
     {
       type: "row",
       fields: [
