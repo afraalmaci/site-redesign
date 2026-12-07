@@ -558,12 +558,16 @@ function slugify(text: string) {
     .replace(/^-+|-+$/g, "");
   if (s.length <= 80) return s;
   const cut = s.slice(0, 80);
-  return cut.slice(0, cut.lastIndexOf("-") > 40 ? cut.lastIndexOf("-") : 80);
+  // Cut at a word, and not after a small word ("…-in-darmstadt-und").
+  const words = cut.slice(0, cut.lastIndexOf("-") > 40 ? cut.lastIndexOf("-") : 80).split("-");
+  const small = new Set(["and", "und", "en", "et", "of", "de", "du", "des", "van", "der", "die", "das", "het", "the", "a", "a", "la", "le", "les", "in", "im", "à", "voor", "fuer", "pour", "for", "with", "mit", "met", "avec", "au", "aux", "op", "on", "zu", "zum", "zur"]);
+  while (words.length > 3 && small.has(words[words.length - 1])) words.pop();
+  return words.join("-");
 }
 
 /**
  * Address of every service, case, article, vacancy and location per language:
- * English = its key; other languages from the translated title (empty when
+ * its own language = its key; other languages from the translated title (empty when
  * there is no translation, so the English address is used). Cases keep the
  * customer's name everywhere.
  */
@@ -585,10 +589,12 @@ async function seedItemUrls(payload: Payload) {
       for (const d of docs) {
         const titles = (titleField ? (d as unknown as Record<string, Partial<Record<string, string | null>> | undefined>)[titleField] : null) ?? {};
         const current = ((d as unknown as { url?: Partial<Record<string, string | null>> }).url ?? {})[locale] ?? null;
+        // The language a page is written in keeps its key as address; others get one from their translated title.
+        const original = (d as { language?: string }).language ?? "en";
         let url: string | null = String(d.slug);
-        if (locale !== "en") {
+        if (locale !== original) {
           const t = titleField ? titles[locale] : null;
-          url = t && t !== titles.en ? slugify(t) : null;
+          url = t && t !== titles[original] ? slugify(t) : null;
         }
         if (url) {
           let candidate = url;
@@ -875,7 +881,14 @@ function newsInline(runs: NewsInline[]) {
 }
 
 /** Converted dekimo.com article blocks → Lexical, uploading inline images to Media. */
-async function newsLexical(payload: Payload, slug: string, blocks: NewsBlock[], dir: string, fallbackAlt: string) {
+/** The alt text of an already uploaded image, in one language. */
+async function mediaAlt(payload: Payload, filename: string, alt: string, locale: TranslatedLocale) {
+  const { docs } = await payload.find({ collection: "media", where: { filename: { equals: filename } }, limit: 1, depth: 0 });
+  if (docs[0] && alt) await payload.update({ collection: "media", id: docs[0].id, locale, data: { alt }, context: ctx });
+  return docs[0];
+}
+
+async function newsLexical(payload: Payload, slug: string, blocks: NewsBlock[], dir: string, fallbackAlt: string, locale?: TranslatedLocale) {
   const children: Record<string, unknown>[] = [];
   for (const b of blocks) {
     if (b.t === "ul" || b.t === "ol") {
@@ -888,7 +901,9 @@ async function newsLexical(payload: Payload, slug: string, blocks: NewsBlock[], 
         children: (b.items ?? []).map((item, i) => ({ ...lexBase, type: "listitem", value: i + 1, children: newsInline(item) })),
       });
     } else if (b.t === "img" && b.file) {
-      const media = await upsertMedia(payload, b.file, b.alt || fallbackAlt, dir);
+      const media = locale
+        ? ((await mediaAlt(payload, b.file, b.alt || fallbackAlt, locale)) ?? (await upsertMedia(payload, b.file, b.alt || fallbackAlt, dir)))
+        : await upsertMedia(payload, b.file, b.alt || fallbackAlt, dir);
       children.push({
         type: "upload",
         version: 3,
@@ -909,18 +924,36 @@ async function newsLexical(payload: Payload, slug: string, blocks: NewsBlock[], 
   return { root: { ...lexBase, type: "root", children } } as never;
 }
 
+type NewsText = { title: string; excerpt: string; lead: string; imageAlt?: string; body: NewsBlock[] };
+
+/**
+ * Translations of the articles, one file per language (seed-data/news/translations/<lang>.json,
+ * keyed by slug). Written by Claude, to be reviewed by native speakers.
+ */
+function newsTranslations(dir: string) {
+  const out: Partial<Record<"en" | TranslatedLocale, Record<string, NewsText>>> = {};
+  for (const l of ["en", "fr", "de", "nl"] as const) {
+    const file = path.join(dir, "translations", `${l}.json`);
+    if (fs.existsSync(file)) out[l] = JSON.parse(fs.readFileSync(file, "utf8"));
+  }
+  return out;
+}
+
 async function seedNews(payload: Payload) {
   const dir = path.resolve(process.cwd(), "src/payload/seed-data/news");
+  const translated = newsTranslations(dir);
   const offices = await payload.find({ collection: "offices", depth: 0, pagination: false, select: { slug: true } });
   const officeId = new Map(offices.docs.map((o) => [o.slug, o.id]));
   for (const n of newsData as NewsSeed[]) {
-    const image = n.image ? (await upsertMedia(payload, n.image, n.imageAlt || n.title, dir)).id : null;
+    // English holds the English text: the original, or its translation when written in another language.
+    const en: NewsText = (n.language !== "en" && translated.en?.[n.slug]) || n;
+    const image = n.image ? (await upsertMedia(payload, n.image, en.imageAlt || n.imageAlt || en.title, dir)).id : null;
     const data = {
-      title: n.title,
-      excerpt: n.excerpt,
-      lead: n.lead || null,
+      title: en.title,
+      excerpt: en.excerpt,
+      lead: en.lead || null,
       image,
-      body: await newsLexical(payload, n.slug, n.body, dir, n.title),
+      body: await newsLexical(payload, n.slug, en.body, dir, en.title),
       date: n.date,
       slug: n.slug,
       source: n.source,
@@ -939,13 +972,23 @@ async function seedNews(payload: Payload) {
     ).catch((e: { data?: { errors?: unknown } }) => {
       throw new Error(`News "${n.slug}": ${JSON.stringify(e.data?.errors ?? e)}`);
     });
-    for (const [locale, t] of Object.entries(n.translations ?? {})) {
+    for (const locale of ["fr", "de", "nl"] as const) {
+      // The original in its own language; otherwise the translation, if there is one.
+      const t: NewsText | undefined = locale === n.language ? n : (translated[locale]?.[n.slug] ?? n.translations?.[locale]);
+      if (!t) continue;
+      if (n.image && t.imageAlt) await mediaAlt(payload, n.image, t.imageAlt, locale);
       await payload.update({
         collection: "news",
         id: doc.id,
-        locale: locale as TranslatedLocale,
+        locale,
         context: ctx,
-        data: { title: t.title, excerpt: t.excerpt, lead: t.lead || null, body: await newsLexical(payload, n.slug, t.body, dir, n.title), _status: "published" },
+        data: {
+          title: t.title,
+          excerpt: t.excerpt,
+          lead: t.lead || null,
+          body: await newsLexical(payload, n.slug, t.body, dir, t.title, locale),
+          _status: "published",
+        },
       });
     }
   }

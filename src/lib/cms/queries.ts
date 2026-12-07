@@ -367,11 +367,18 @@ export const getNewsArticle = cache(async (slug: string, locale: Locale) => {
   const where = { slug: { equals: slug }, _status: { equals: "published" } } as const;
   const { docs } = await payload.find({ collection: "news", where, locale, depth: 1, limit: 1 });
   if (!docs[0]) return null;
-  // Written in this language, or (not English) translated into it. The English fields hold the original.
-  if (docs[0].language === locale) return { article: docs[0], translated: true };
-  if (locale === "en") return { article: docs[0], translated: false };
-  const own = await payload.find({ collection: "news", where, locale, fallbackLocale: false, depth: 0, limit: 1, select: { title: true } });
-  return { article: docs[0], translated: !!own.docs[0]?.title };
+  // Written in this language, or translated into it. Without a translation the page shows the
+  // English fields with a note. An article written in another language is stored in that language
+  // too; its English fields then hold the English translation (or, without one, the original).
+  const written = docs[0].language ?? "en";
+  if (written === locale) return { article: docs[0], translated: true };
+  const own = (l: Locale) =>
+    payload.find({ collection: "news", where, locale: l, fallbackLocale: false, depth: 0, limit: 1, select: { title: true } }).then((r) => r.docs[0]?.title ?? null);
+  if (locale === "en") {
+    const original = await own(written as Locale);
+    return { article: docs[0], translated: !!original && original !== docs[0].title };
+  }
+  return { article: docs[0], translated: !!(await own(locale)) };
 });
 
 /** Texts of the location pages, with English defaults. */
