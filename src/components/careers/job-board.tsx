@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { ArrowRight } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
-import { ChipRow } from "@/components/ui/chip-row";
 import type { CareersText } from "@/lib/careers";
 import type { JobSummary } from "@/lib/cms/queries";
 import { fmt } from "@/lib/labels";
@@ -42,27 +41,25 @@ export function JobBoard({
   return (
     <div>
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <ChipRow>
-          <LiquidGlass tone="light" role="group" aria-label={text.filterTrack} className="inline-flex gap-1 p-1.5 sm:flex-wrap">
-            {options.map((o) => {
-              const active = track === o.track;
-              return (
-                <button
-                  key={o.track || "all"}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => set("track", o.track)}
-                  className={cn(
-                    "shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors",
-                    active ? "bg-[var(--ink)] text-white" : "text-[#0b1620]/80 hover:bg-[#0b1620]/5",
-                  )}
-                >
-                  {o.title}
-                </button>
-              );
-            })}
-          </LiquidGlass>
-        </ChipRow>
+        <LiquidGlass tone="light" role="group" aria-label={text.filterTrack} radius={26} className="inline-flex flex-wrap gap-1 p-1.5 self-start">
+          {options.map((o) => {
+            const active = track === o.track;
+            return (
+              <button
+                key={o.track || "all"}
+                type="button"
+                aria-pressed={active}
+                onClick={() => set("track", o.track)}
+                className={cn(
+                  "whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors",
+                  active ? "bg-[var(--ink)] text-white" : "text-[#0b1620]/80 hover:bg-[#0b1620]/5",
+                )}
+              >
+                {o.title}
+              </button>
+            );
+          })}
+        </LiquidGlass>
         <label className="flex items-center gap-3 text-[15px]">
           <span className="text-muted-foreground">{text.filterLocation}</span>
           <select

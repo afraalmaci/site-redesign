@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
-import { ChipRow } from "@/components/ui/chip-row";
 import { CaseVisual } from "@/components/cases/case-visual";
 import type { CasesPageText } from "@/lib/cases-page";
 import type { CaseStudy } from "@/types/blocks";
@@ -43,27 +42,25 @@ export function CaseBoard({
 
   return (
     <div>
-      <ChipRow>
-        <LiquidGlass tone="light" role="group" aria-label={text.filterLabel} className="inline-flex gap-1 p-1.5 sm:flex-wrap">
-          {options.map((o) => {
-            const active = service === o.slug;
-            return (
-              <button
-                key={o.slug || "all"}
-                type="button"
-                aria-pressed={active}
-                onClick={() => set(o.slug)}
-                className={cn(
-                  "shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors",
-                  active ? "bg-[var(--ink)] text-white" : "text-[#0b1620]/80 hover:bg-[#0b1620]/5",
-                )}
-              >
-                {o.title}
-              </button>
-            );
-          })}
-        </LiquidGlass>
-      </ChipRow>
+      <LiquidGlass tone="light" role="group" aria-label={text.filterLabel} radius={26} className="inline-flex flex-wrap gap-1 p-1.5">
+        {options.map((o) => {
+          const active = service === o.slug;
+          return (
+            <button
+              key={o.slug || "all"}
+              type="button"
+              aria-pressed={active}
+              onClick={() => set(o.slug)}
+              className={cn(
+                "whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors",
+                active ? "bg-[var(--ink)] text-white" : "text-[#0b1620]/80 hover:bg-[#0b1620]/5",
+              )}
+            >
+              {o.title}
+            </button>
+          );
+        })}
+      </LiquidGlass>
       <p aria-live="polite" className="mt-6 text-[15px] text-muted-foreground">
         {fmt(text.count, { n: shown.length })}
       </p>
