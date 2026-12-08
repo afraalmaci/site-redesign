@@ -1,10 +1,11 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
 import { anyone, isLoggedIn } from "../access";
+import { uploadDir } from "../storage";
 
 /**
- * Images and files. Stored on local disk (./media) during development;
- * swap to S3-compatible storage (e.g. Cloudflare R2) when deploying.
+ * Images and files. Stored on local disk (./media) during development and in
+ * Vercel Blob when BLOB_READ_WRITE_TOKEN is set (see payload.config.ts).
  */
 export const Media: CollectionConfig = {
   slug: "media",
@@ -16,7 +17,7 @@ export const Media: CollectionConfig = {
     delete: isLoggedIn,
   },
   upload: {
-    staticDir: "media",
+    staticDir: uploadDir("media"),
     mimeTypes: ["image/*", "video/mp4", "video/webm", "application/pdf"],
     focalPoint: true,
     imageSizes: [

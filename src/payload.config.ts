@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
+import { blobEnabled } from "./payload/storage";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import sharp from "sharp";
 import { Users } from "./payload/collections/Users";
@@ -61,9 +62,9 @@ export default buildConfig({
   }),
   plugins: [
     vercelBlobStorage({
-      enabled: !!process.env.BLOB_READ_WRITE_TOKEN,
+      enabled: blobEnabled,
       token: process.env.BLOB_READ_WRITE_TOKEN || "",
-      collections: { media: true },
+      collections: { media: true, references: true },
     }),
   ],
   sharp,

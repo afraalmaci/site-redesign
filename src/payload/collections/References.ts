@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { anyone, isLoggedIn } from "../access";
+import { uploadDir } from "../storage";
 
 /**
  * Client logos for /references (from dekimo.com/references). One row per
@@ -24,7 +25,7 @@ export const References: CollectionConfig = {
     delete: isLoggedIn,
   },
   upload: {
-    staticDir: "media/references",
+    staticDir: uploadDir("media/references"),
     mimeTypes: ["image/*"],
     adminThumbnail: ({ doc }) => (typeof doc.url === "string" ? doc.url : null),
   },

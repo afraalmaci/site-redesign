@@ -866,6 +866,7 @@ export interface Reference {
    * Client name, as shown under search and to screen readers.
    */
   name: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1347,6 +1348,7 @@ export interface CvFilesSelect<T extends boolean = true> {
  */
 export interface ReferencesSelect<T extends boolean = true> {
   name?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
