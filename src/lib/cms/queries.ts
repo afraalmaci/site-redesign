@@ -142,6 +142,14 @@ export const getHeader = cache(async (locale: Locale) => {
 
 export type LogoImage = { url: string; width: number | null; height: number | null } | null;
 
+/** The browser tab icon from Site → Logo & tab icon; null = the built-in one (public/icon.png). */
+export const getSiteIcon = cache(async (): Promise<{ url: string; mimeType: string | null } | null> => {
+  const payload = await getPayloadClient();
+  const doc = await payload.findGlobal({ slug: "logo", depth: 1 });
+  const m = doc.icon;
+  return m && typeof m === "object" && m.url ? { url: m.url, mimeType: m.mimeType ?? null } : null;
+});
+
 /** The uploaded logo (Site → Logo), per background; null = the built-in Dekimo logo. */
 export const getLogo = cache(async (): Promise<{ onLight: LogoImage; onDark: LogoImage }> => {
   const payload = await getPayloadClient();

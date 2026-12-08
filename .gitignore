@@ -50,3 +50,4 @@ next-env.d.ts
 
 # Company film (about 24 MB): downloaded from dekimo.com by the seed, not kept in git
 /src/payload/seed-data/film/*.mp4
+.neon

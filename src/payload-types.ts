@@ -2226,9 +2226,13 @@ export interface Logo {
    */
   onLight?: (number | null) | Media;
   /**
-   * Usually the white version. Shown in the header over dark parts of the page, and in the footer.
+   * Usually the white version. Shown in the header over dark parts of the page, in the footer and on the chip in the home animation.
    */
   onDark?: (number | null) | Media;
+  /**
+   * The small icon in the browser tab, bookmarks and on phone home screens. A square image, at least 512 × 512 (PNG or SVG). Leave empty for the built-in Dekimo icon (the sails from the logo).
+   */
+  icon?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2896,6 +2900,7 @@ export interface SectionsSelect<T extends boolean = true> {
 export interface LogoSelect<T extends boolean = true> {
   onLight?: T;
   onDark?: T;
+  icon?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
