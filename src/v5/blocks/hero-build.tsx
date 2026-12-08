@@ -22,7 +22,11 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { cn } from "@/lib/utils";
 import { defaultLabels, fmt, moreAbout, type UiLabels } from "@/lib/labels";
 
-const BuildCanvas = dynamic(() => import("@/v5/scene/build-canvas"), { ssr: false });
+// The 3D scene (three.js, ~250 KB) starts downloading as soon as this file runs in the
+// browser, alongside hydration, instead of after the WebGL check in an effect.
+const loadScene = () => import("@/v5/scene/build-canvas");
+if (typeof window !== "undefined") void loadScene();
+const BuildCanvas = dynamic(loadScene, { ssr: false });
 
 const STAGE_WINDOWS = [T.design, T.develop, T.assemble, T.test] as const;
 
@@ -213,6 +217,22 @@ export function HeroBuild({
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div style={{ clipPath: still ? undefined : clip }} className="absolute inset-0 bg-[var(--ink)]">
+          {!reduce && (
+            // The first frame of the 3D board as a picture, in the HTML: the board is there
+            // at once, and the live scene fades in over it when ready (~0.5 s later).
+            // Re-capture it after changing the board's opening view (public/images/hero-board-poster.webp:
+            // the canvas alone at 2400 × 1000, scrolled to the top). The chip logo is not visible yet
+            // in this first view, so a new logo in Site → Logo does not need a new picture.
+            // Height-fitted and centred, as the camera keeps a fixed vertical field of view.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/images/hero-board-poster.webp"
+              alt=""
+              aria-hidden
+              fetchPriority="high"
+              className="pointer-events-none absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 select-none"
+            />
+          )}
           {webgl && <BuildCanvas progress={p} reduced={reduce} cities={mapCities} logoUrl={logo?.onDark?.url} active={onScreen} />}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,rgb(8_19_29/0.8),transparent)]" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(8_19_29/0.85),transparent)]" />

@@ -13,7 +13,7 @@
  *   map      die cells re-light as BE / NL / DE / FR / UK with one dot per location
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MotionValue } from "motion/react";
 import { BOARD, MAIN, PARTS, makePassives, makeTraces, pinsOf } from "@/v4/scene/layout";
@@ -741,6 +741,16 @@ function ChipLight({ progress }: { progress: MotionValue<number> }) {
 
 /* ---------------- canvas ---------------- */
 
+/** Calls onReady once the first frames are on screen (shaders compiled, board drawn). */
+function FirstFrame({ onReady }: { onReady: () => void }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 2) onReady();
+  });
+  return null;
+}
+
 /** Only points inside the map window can light up on the die. */
 const onMap = (c: MapCity) =>
   c.lon >= MAP_WINDOW.lonMin && c.lon <= MAP_WINDOW.lonMax && c.lat >= MAP_WINDOW.latMin && c.lat <= MAP_WINDOW.latMax;
@@ -765,7 +775,13 @@ export default function BuildCanvas({
     const visible = cities.filter(onMap);
     return visible.length ? visible : CITIES;
   }, [cities]);
+  // Fade the live board in once it is drawn, over the poster picture in hero-build.
+  const [ready, setReady] = useState(false);
   return (
+    <div
+      className="absolute inset-0"
+      style={{ opacity: ready ? 1 : 0, transition: reduced ? undefined : "opacity 400ms ease-out" }}
+    >
     <Canvas
       frameloop={active ? "always" : "never"}
       dpr={[1, 1.75]}
@@ -796,6 +812,8 @@ export default function BuildCanvas({
       <Pulses progress={progress} reduced={reduced} />
       <DieMap progress={progress} reduced={reduced} cities={mapCities} />
       <Rig progress={progress} reduced={reduced} />
+      {!ready && <FirstFrame onReady={() => setReady(true)} />}
     </Canvas>
+    </div>
   );
 }
