@@ -13,3 +13,6 @@ export const blobEnabled = !!process.env.BLOB_READ_WRITE_TOKEN;
 export function uploadDir(dir: string) {
   return blobEnabled ? `.blob-unused/${dir}` : dir;
 }
+
+/** NEXT_PUBLIC_SERVER_URL without a trailing slash ("https://x.app/" would make "api/…" links). */
+export const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/+$/, "") || undefined;

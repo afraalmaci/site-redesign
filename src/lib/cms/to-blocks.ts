@@ -19,11 +19,11 @@ const t = (v: string | null | undefined) => v ?? "";
 /**
  * Payload returns absolute URLs (serverURL + /api/media/...). Same-origin files are
  * served as relative paths so next/image treats them as local images.
- * (Once media moves to R2/S3, add that host to images.remotePatterns.)
+ * Files in Vercel Blob come back as absolute CDN URLs (allowed in next.config.ts images).
  */
 export function mediaSrc(url: string) {
-  const origin = process.env.NEXT_PUBLIC_SERVER_URL;
-  return origin && url.startsWith(origin) ? url.slice(origin.length) : url;
+  const origin = process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/+$/, "");
+  return origin && url.startsWith(origin + "/") ? url.slice(origin.length) : url;
 }
 
 export function toMedia(doc: Populated<MediaDoc>, fallbackAlt = ""): Media {

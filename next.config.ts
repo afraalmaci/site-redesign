@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // Next's own trailing-slash redirect would run first and make old addresses take two hops.
   // It is off here and done at the end of the list below instead.
   skipTrailingSlashRedirect: true,
+  // Uploaded images are served from the Vercel Blob CDN (see payload.config.ts).
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   async redirects() {
     return [
       // Old dekimo.com addresses without a language prefix → their new page, in one 301

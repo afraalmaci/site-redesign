@@ -163,6 +163,16 @@ export function HeroBuild({
   const reduce = useReducedMotion() === true;
   const [webgl, setWebgl] = useState<boolean | null>(null);
   useEffect(() => setWebgl(hasWebGL()), []);
+  // Draw the 3D scene only while the hero is on screen; below it, the canvas would keep
+  // rendering every frame for nothing.
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const spring = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.5 });
@@ -203,7 +213,7 @@ export function HeroBuild({
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div style={{ clipPath: still ? undefined : clip }} className="absolute inset-0 bg-[var(--ink)]">
-          {webgl && <BuildCanvas progress={p} reduced={reduce} cities={mapCities} logoUrl={logo?.onDark?.url} />}
+          {webgl && <BuildCanvas progress={p} reduced={reduce} cities={mapCities} logoUrl={logo?.onDark?.url} active={onScreen} />}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,rgb(8_19_29/0.8),transparent)]" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(8_19_29/0.85),transparent)]" />
 

@@ -750,8 +750,11 @@ export default function BuildCanvas({
   reduced,
   cities = CITIES,
   logoUrl,
+  active = true,
 }: {
   progress: MotionValue<number>;
+  /** False pauses rendering (e.g. the hero is scrolled out of view). */
+  active?: boolean;
   reduced: boolean;
   /** Logo printed on the chip (Site → Logo, for dark backgrounds); empty = the built-in one. */
   logoUrl?: string;
@@ -764,6 +767,7 @@ export default function BuildCanvas({
   }, [cities]);
   return (
     <Canvas
+      frameloop={active ? "always" : "never"}
       dpr={[1, 1.75]}
       shadows
       gl={{ antialias: true, powerPreference: "high-performance" }}

@@ -3,7 +3,7 @@ import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
-import { blobEnabled } from "./payload/storage";
+import { blobEnabled, serverUrl } from "./payload/storage";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import sharp from "sharp";
 import { Users } from "./payload/collections/Users";
@@ -40,7 +40,7 @@ const dirname = path.dirname(filename);
 
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
+  serverURL: serverUrl,
   secret: process.env.PAYLOAD_SECRET || "",
   admin: {
     user: Users.slug,
@@ -64,7 +64,12 @@ export default buildConfig({
     vercelBlobStorage({
       enabled: blobEnabled,
       token: process.env.BLOB_READ_WRITE_TOKEN || "",
-      collections: { media: true, references: true },
+      // Public files: pages link straight to the Blob CDN instead of going through
+      // /api/…/file (a function call plus a database lookup per image, ~1 s when cold).
+      collections: {
+        media: { disablePayloadAccessControl: true },
+        references: { disablePayloadAccessControl: true },
+      },
     }),
   ],
   sharp,
