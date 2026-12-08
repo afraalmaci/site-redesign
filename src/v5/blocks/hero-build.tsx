@@ -6,7 +6,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
   motionValue,
-  useMotionTemplate,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -189,7 +188,8 @@ export function HeroBuild({
   const hintOpacity = useTransform(p, [0, 0.025], [1, 0]);
   // The logo on the chip: the one for dark backgrounds from Site → Logo.
   const { logo } = useSite();
-  const closingStyle = useWindow(p, [T.map[0] + 0.04, 1.02], 0.03);
+  // Stays fully visible to the end: the hero scrolls away with the panel on it.
+  const closingStyle = useWindow(p, [T.map[0] + 0.04, 1.1], 0.03);
   const progressScale = useTransform(p, [T.design[0], T.test[1]], [0, 1]);
   const progressOpacity = useTransform(p, [T.design[0], T.design[0] + 0.02, T.test[1] - 0.02, T.test[1]], [0, 1, 1, 0]);
 
@@ -202,8 +202,6 @@ export function HeroBuild({
   const [closingActive, setClosingActive] = useState(false);
   useMotionValueEvent(p, "change", (v) => setClosingActive(v > T.map[0] + 0.05));
 
-  const k = useTransform(p, [T.close[0], 1], [0, 1]);
-  const clip = useMotionTemplate`inset(${useTransform(k, (v) => v * 8)}vh ${useTransform(k, (v) => v * 5)}vw round ${useTransform(k, (v) => v * 6)}px)`;
 
   const still = reduce || webgl === false;
 
@@ -212,11 +210,14 @@ export function HeroBuild({
       ref={ref}
       aria-labelledby="hero-title"
       data-tone="dark"
-      className={still ? "relative h-[100svh] min-h-[620px] bg-[var(--ink)]" : "relative bg-[var(--paper)]"}
+      className={still ? "relative h-[100svh] min-h-[620px] bg-[var(--ink)]" : "relative bg-[var(--ink)]"}
       style={still ? undefined : { height: `${HERO_HEIGHT_VH}vh` }}
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <motion.div style={{ clipPath: still ? undefined : clip }} className="absolute inset-0 bg-[var(--ink)]">
+      {/* On phones the browser bar hides while scrolling and the screen grows from 100svh to
+          100lvh: the dark background and the board fill the large height (no white strip
+          below), while text and panels stay within the small one, so they are never under the bar. */}
+      <div className={cn("sticky top-0 overflow-hidden", still ? "h-[100svh]" : "h-[100lvh]")}>
+        <div className="absolute inset-0 bg-[var(--ink)]">
           {!reduce && (
             // The first frame of the 3D board as a picture, in the HTML: the board is there
             // at once, and the live scene fades in over it when ready (~0.5 s later).
@@ -238,7 +239,7 @@ export function HeroBuild({
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(8_19_29/0.85),transparent)]" />
 
           {!still && (
-            <div className="pointer-events-none absolute inset-0">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]">
               {stages.map((s, i) => (
                 <StageCard key={s.title} stage={s} index={i} total={stages.length} p={p} active={stageIdx === i} glass={glass} labels={labels} />
               ))}
@@ -289,10 +290,13 @@ export function HeroBuild({
               </motion.div>
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* Opening copy */}
-        <motion.div style={still ? undefined : { opacity: copyOpacity, y: copyY }} className="pointer-events-none absolute inset-0">
+        <motion.div
+          style={still ? undefined : { opacity: copyOpacity, y: copyY }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]"
+        >
           <div className="mx-auto flex h-full max-w-4xl flex-col items-center px-5 pt-[20vh] text-center text-white sm:px-8">
             <h1 id="hero-title" className="font-display text-[clamp(2.9rem,7vw,6rem)] font-medium leading-[0.95] tracking-[-0.015em]">
               {heading}
@@ -329,7 +333,7 @@ export function HeroBuild({
           <motion.p
             aria-hidden
             style={{ opacity: hintOpacity }}
-            className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-2 text-sm text-white/80"
+            className="absolute left-1/2 top-[calc(100svh-2rem)] flex -translate-x-1/2 -translate-y-full items-center gap-2 text-sm text-white/80"
           >
             {scrollHint}
             <ArrowDown className="size-4 animate-bounce" />

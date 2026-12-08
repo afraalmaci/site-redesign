@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
+import { ChipRow } from "@/components/ui/chip-row";
 import { NewsVisual } from "@/components/news/news-visual";
 import type { NewsPageText } from "@/lib/news-page";
 import { fmt } from "@/lib/labels";
@@ -22,30 +23,32 @@ export function NewsBoard({ items, groups, text }: { items: NewsCard[]; groups: 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <LiquidGlass tone="light" role="group" aria-label={text.eyebrow} className="inline-flex flex-wrap gap-1 p-1.5">
-          {[{ key: "", label: text.filterAll }, ...groups].map((g) => {
-            const on = year === g.key;
-            return (
-              <button
-                key={g.key || "all"}
-                type="button"
-                aria-pressed={on}
-                onClick={() => query.set({ year: g.key })}
-                className={cn("relative rounded-full px-4 py-2 text-[15px] transition-colors duration-300", on ? "text-white" : "text-[#0b1620]/80 hover:text-[#0b1620]")}
-              >
-                {on && (
-                  <motion.span
-                    layoutId="news-year-pill"
-                    aria-hidden
-                    className="absolute inset-0 rounded-full bg-[var(--ink)]"
-                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                  />
-                )}
-                <span className="relative">{g.label}</span>
-              </button>
-            );
-          })}
-        </LiquidGlass>
+        <ChipRow>
+          <LiquidGlass tone="light" role="group" aria-label={text.eyebrow} className="inline-flex gap-1 p-1.5 sm:flex-wrap">
+            {[{ key: "", label: text.filterAll }, ...groups].map((g) => {
+              const on = year === g.key;
+              return (
+                <button
+                  key={g.key || "all"}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => query.set({ year: g.key })}
+                  className={cn("relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors duration-300", on ? "text-white" : "text-[#0b1620]/80 hover:text-[#0b1620]")}
+                >
+                  {on && (
+                    <motion.span
+                      layoutId="news-year-pill"
+                      aria-hidden
+                      className="absolute inset-0 rounded-full bg-[var(--ink)]"
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                    />
+                  )}
+                  <span className="relative">{g.label}</span>
+                </button>
+              );
+            })}
+          </LiquidGlass>
+        </ChipRow>
         <p aria-live="polite" className="text-[15px] text-muted-foreground">
           {fmt(text.count, { count: shown.length })}
         </p>

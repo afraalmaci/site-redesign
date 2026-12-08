@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { N, land, toX, toY } from "@/components/about/map-grid";
 import { LiquidGlass } from "@/components/glass/liquid-glass";
+import { ChipRow } from "@/components/ui/chip-row";
 import type { ContactPageText } from "@/lib/contact-page";
 import { fmt } from "@/lib/labels";
 import { cn } from "@/lib/utils";
@@ -75,30 +76,32 @@ export function LocationFinder({
 
   return (
     <div>
-      <LiquidGlass tone="light" role="group" aria-label={text.locationsHeading} className="inline-flex flex-wrap gap-1 p-1.5">
-        {["", ...countries].map((c) => {
-          const on = country === c;
-          return (
-            <button
-              key={c || "all"}
-              type="button"
-              aria-pressed={on}
-              onClick={() => query.set({ country: c, city: "" })}
-              className={cn("relative rounded-full px-4 py-2 text-[15px] transition-colors duration-300", on ? "text-white" : "text-[#0b1620]/80 hover:text-[#0b1620]")}
-            >
-              {on && (
-                <motion.span
-                  layoutId="country-pill"
-                  aria-hidden
-                  className="absolute inset-0 rounded-full bg-[var(--ink)]"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                />
-              )}
-              <span className="relative">{c || text.filterAll}</span>
-            </button>
-          );
-        })}
-      </LiquidGlass>
+      <ChipRow>
+        <LiquidGlass tone="light" role="group" aria-label={text.locationsHeading} className="inline-flex gap-1 p-1.5 sm:flex-wrap">
+          {["", ...countries].map((c) => {
+            const on = country === c;
+            return (
+              <button
+                key={c || "all"}
+                type="button"
+                aria-pressed={on}
+                onClick={() => query.set({ country: c, city: "" })}
+                className={cn("relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors duration-300", on ? "text-white" : "text-[#0b1620]/80 hover:text-[#0b1620]")}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="country-pill"
+                    aria-hidden
+                    className="absolute inset-0 rounded-full bg-[var(--ink)]"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  />
+                )}
+                <span className="relative">{c || text.filterAll}</span>
+              </button>
+            );
+          })}
+        </LiquidGlass>
+      </ChipRow>
 
       <div className="mt-8 grid overflow-hidden rounded-[32px] bg-[var(--ink)] text-white lg:h-[760px] lg:grid-cols-2">
         {/* Map: a mouse shortcut; the city list is the accessible control. */}
