@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { careersDefaults, defaultTracks } from "../../lib/careers";
 import { jobTracks } from "../collections/Jobs";
 import { revalidateGlobalAfterChange } from "../revalidate";
@@ -16,8 +16,8 @@ const group = (label: string, fields: Field[]): Field => ({ type: "collapsible",
 export const Careers: GlobalConfig = {
   slug: "careers",
   label: "Careers page",
-  admin: { group: "Careers", description: "Texts around the vacancies. Leave a field empty to use the English default." },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "Careers", description: "Texts around the vacancies. Leave a field empty to use the English default." },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

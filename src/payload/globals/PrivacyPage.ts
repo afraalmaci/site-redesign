@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isAdmin } from "../access";
+import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
 import { privacyPageDefaults } from "../../lib/privacy-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,7 +13,7 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const PrivacyPage: GlobalConfig = {
   slug: "privacy-page",
   label: "Privacy statement",
-  admin: {
+  admin: { hidden: hiddenUnlessAdmin,
     group: "Pages",
     description: "The /privacy page, linked in the footer and on the application form. Have changes checked by Dekimo's legal contact.",
   },

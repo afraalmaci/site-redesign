@@ -28,6 +28,20 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - On a server with its own disk (e.g. a VPS) this works as it is.
   - On Vercel: create a separate **private** Blob store and connect the `cv-files` collection to it. The current store is public, and Payload's Blob plugin only supports public files, so this needs a small custom adapter. CVs are personal data, so they must not sit in the public store.
 
+## Who can edit what (admin roles)
+
+Three roles, set per person by an admin under Settings → Users:
+
+| Role | Can do | Cannot |
+|---|---|---|
+| **Admin** | Everything: users, offices, menu, footer, logo, section names, privacy statement | |
+| **Editor** (marketing / communication) | All website content: pages, news, cases, services, references, film, vacancies of every office | See job applications or CVs; change users or site structure |
+| **Recruiter** (HR per office) | Vacancies, applications and CVs of the offices assigned to them; add contact persons | Anything else; the rest of the admin is hidden |
+
+- Editors have no office: they work on the whole site. Offices are only chosen for recruiters.
+- Applications and CVs are only visible to admins and the recruiters of that office, as the privacy statement says.
+- **Ask Dekimo:** who will be admin? Who edits the website (one marketing person, several)? Which people handle recruitment, for which offices? Should office managers also post news about their office (that would need a fourth, office-scoped editor role)?
+
 ## Translations
 
 - The FR, DE and NL texts were written by Claude and have not been reviewed by native speakers.

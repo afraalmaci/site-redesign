@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { servicesPageDefaults } from "../../lib/services-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,11 +13,11 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const ServicesPage: GlobalConfig = {
   slug: "services-page",
   label: "Services page",
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     group: "Services",
     description: "Texts around the service pages. The services themselves are under Services → Services. The section's name and URL are set in Site → Sections.",
   },
-  access: { read: anyone, update: isLoggedIn },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

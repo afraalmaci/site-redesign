@@ -1,6 +1,6 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig, Field } from "payload";
-import { isLoggedIn, publishedOrLoggedIn } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { pageBlocks } from "../blocks";
 import { slugField } from "../fields";
 import { isSectionKey, loadSectionUrls } from "../../lib/sections";
@@ -9,16 +9,16 @@ import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 /** Pages built from blocks. The page with slug "home" is the homepage. */
 export const Pages: CollectionConfig = {
   slug: "pages",
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "_status", "updatedAt"],
     group: "Pages",
   },
   access: {
     read: publishedOrLoggedIn,
-    create: isLoggedIn,
-    update: isLoggedIn,
-    delete: isLoggedIn,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
   versions: { drafts: true, maxPerDoc: 50 },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },

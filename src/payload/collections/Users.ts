@@ -2,10 +2,10 @@ import type { CollectionConfig } from "payload";
 import { isAdmin, isAdminField, isAdminOrSelf } from "../access";
 
 /**
- * CMS users. Two roles:
- * - admin:  full access, manages users and offices.
- * - editor: content editor, scoped to the offices they are assigned to
- *           (vacancies, applications and CVs; see adminOrOwnOffice in access.ts).
+ * CMS users. Three roles (rules in access.ts):
+ * - admin:     everything; manages users, offices and site structure.
+ * - editor:    all website content; no job applications.
+ * - recruiter: vacancies, applications and CVs of the offices assigned to them.
  */
 export const Users: CollectionConfig = {
   slug: "users",
@@ -42,9 +42,14 @@ export const Users: CollectionConfig = {
       required: true,
       defaultValue: "editor",
       options: [
-        { label: "Admin", value: "admin" },
-        { label: "Editor", value: "editor" },
+        { label: "Admin: everything, including users and site structure", value: "admin" },
+        { label: "Editor: all website content, no job applications", value: "editor" },
+        { label: "Recruiter: vacancies and applications of their offices", value: "recruiter" },
       ],
+      admin: {
+        description:
+          "Editor: pages, news, cases, services, references and vacancies. Recruiter: only the vacancies and applications of the offices chosen below; nothing else.",
+      },
       saveToJWT: true,
       access: { create: isAdminField, update: isAdminField },
     },
@@ -55,8 +60,8 @@ export const Users: CollectionConfig = {
       hasMany: true,
       saveToJWT: true,
       admin: {
-        description: "Editors can only edit content that belongs to these offices.",
-        condition: (data) => data?.role === "editor",
+        description: "The offices whose vacancies and applications this recruiter manages.",
+        condition: (data) => data?.role === "recruiter",
       },
       access: { create: isAdminField, update: isAdminField },
     },

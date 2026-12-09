@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { qualityPageDefaults } from "../../lib/quality-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,8 +13,8 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const QualityPage: GlobalConfig = {
   slug: "quality-page",
   label: "Quality page",
-  admin: { group: "Company", description: "The /quality page: certificates (with their scanned pages) and the BELAC accreditation." },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "Company", description: "The /quality page: certificates (with their scanned pages) and the BELAC accreditation." },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     { type: "collapsible", label: "Top", fields: [text("eyebrow"), text("heading"), text("intro", { long: true })] },

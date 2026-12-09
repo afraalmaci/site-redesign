@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { aboutDefaults, type AboutText } from "../../lib/about-page";
 import { hrefField, requiredInDefaultLocale } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
@@ -20,8 +20,8 @@ const list = (name: string, fields: Field[], description?: string): Field => ({
 export const AboutPage: GlobalConfig = {
   slug: "about-page",
   label: "About page",
-  admin: { group: "Company" },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "Company" },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

@@ -1,6 +1,6 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
-import { isLoggedIn, publishedOrLoggedIn } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
@@ -8,7 +8,7 @@ import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 export const Cases: CollectionConfig = {
   slug: "cases",
   labels: { singular: "Case", plural: "Cases" },
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     useAsTitle: "client",
     defaultColumns: ["client", "title", "sector", "order", "_status"],
     group: "Cases",
@@ -16,9 +16,9 @@ export const Cases: CollectionConfig = {
   defaultSort: "order",
   access: {
     read: publishedOrLoggedIn,
-    create: isLoggedIn,
-    update: isLoggedIn,
-    delete: isLoggedIn,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
   versions: { drafts: true, maxPerDoc: 50 },
   hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },

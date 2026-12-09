@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { isLoggedIn, publishedOrLoggedIn } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { itemKeyField, itemUrlField, requiredInDefaultLocale, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
@@ -7,7 +7,7 @@ import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 export const News: CollectionConfig = {
   slug: "news",
   labels: { singular: "News article", plural: "News" },
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     useAsTitle: "title",
     defaultColumns: ["title", "date", "_status"],
     group: "News",
@@ -15,9 +15,9 @@ export const News: CollectionConfig = {
   defaultSort: "-date",
   access: {
     read: publishedOrLoggedIn,
-    create: isLoggedIn,
-    update: isLoggedIn,
-    delete: isLoggedIn,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
   versions: { drafts: true, maxPerDoc: 50 },
   hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },

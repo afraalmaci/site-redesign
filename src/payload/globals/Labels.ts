@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { defaultLabels } from "../../lib/labels";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -34,8 +34,8 @@ const label = (name: keyof typeof defaultLabels): Field => ({
 export const Labels: GlobalConfig = {
   slug: "labels",
   label: "UI labels",
-  admin: { group: "Site", description: "Short texts in buttons and menus. Leave empty to use the English default." },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "Site", description: "Short texts in buttons and menus. Leave empty to use the English default." },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

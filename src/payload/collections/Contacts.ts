@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, isAdminOrEditor, isLoggedIn } from "../access";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /**
@@ -15,7 +15,7 @@ export const Contacts: CollectionConfig = {
     group: "Company",
   },
   defaultSort: "name",
-  access: { read: anyone, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },
+  access: { read: anyone, create: isLoggedIn, update: isLoggedIn, delete: isAdminOrEditor },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {

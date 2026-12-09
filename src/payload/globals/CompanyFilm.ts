@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { companyFilmDefaults } from "../../lib/company-film";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,11 +13,11 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const CompanyFilm: GlobalConfig = {
   slug: "company-film",
   label: "Company film",
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     group: "Company",
     description: "The film shown on the homepage, on the About page and behind the header's Film button. Leave the video empty to hide it everywhere.",
   },
-  access: { read: anyone, update: isLoggedIn },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

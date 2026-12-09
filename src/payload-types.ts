@@ -886,9 +886,12 @@ export interface Reference {
 export interface User {
   id: number;
   name: string;
-  role: 'admin' | 'editor';
   /**
-   * Editors can only edit content that belongs to these offices.
+   * Editor: pages, news, cases, services, references and vacancies. Recruiter: only the vacancies and applications of the offices chosen below; nothing else.
+   */
+  role: 'admin' | 'editor' | 'recruiter';
+  /**
+   * The offices whose vacancies and applications this recruiter manages.
    */
   offices?: (number | Office)[] | null;
   updatedAt: string;

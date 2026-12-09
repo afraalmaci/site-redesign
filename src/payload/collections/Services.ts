@@ -1,6 +1,6 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdmin, isAdminOrEditor } from "../access";
 import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
@@ -9,7 +9,7 @@ export const Services: CollectionConfig = {
   slug: "services",
   // When a case or a home page block links to a service, only what its card shows comes with it.
   defaultPopulate: { slug: true, title: true, summary: true, capabilities: { label: true }, image: true },
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "order"],
     group: "Services",
@@ -18,7 +18,7 @@ export const Services: CollectionConfig = {
   access: {
     read: anyone,
     create: isAdmin,
-    update: isLoggedIn,
+    update: isAdminOrEditor,
     delete: isAdmin,
   },
   hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },

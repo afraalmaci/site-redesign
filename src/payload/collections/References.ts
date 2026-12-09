@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { uploadDir } from "../storage";
 
 /**
@@ -10,7 +10,7 @@ import { uploadDir } from "../storage";
 export const References: CollectionConfig = {
   slug: "references",
   labels: { singular: "Reference", plural: "References" },
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     group: "Company",
     useAsTitle: "name",
     defaultColumns: ["name", "filename", "updatedAt"],
@@ -20,9 +20,9 @@ export const References: CollectionConfig = {
   defaultSort: "name",
   access: {
     read: anyone,
-    create: isLoggedIn,
-    update: isLoggedIn,
-    delete: isLoggedIn,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
   upload: {
     staticDir: uploadDir("media/references"),

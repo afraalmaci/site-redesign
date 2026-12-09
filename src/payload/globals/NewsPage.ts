@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { newsPageDefaults } from "../../lib/news-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,8 +13,8 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const NewsPage: GlobalConfig = {
   slug: "news-page",
   label: "News page",
-  admin: { group: "News", description: "Texts around the news. Articles are edited under News → News." },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "News", description: "Texts around the news. Articles are edited under News → News." },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     { type: "collapsible", label: "Overview", fields: [text("eyebrow"), text("heading"), text("intro", { long: true }), text("latest"), text("filterAll"), text("filterOlder"), text("count", { description: "{count} = number of articles." })] },

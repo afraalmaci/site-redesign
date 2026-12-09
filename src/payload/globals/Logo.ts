@@ -1,5 +1,5 @@
 import type { GlobalConfig, Validate } from "payload";
-import { anyone, isAdmin } from "../access";
+import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 /** Only images: an SVG (sharpest) or a PNG/WebP with a transparent background. */
@@ -14,7 +14,7 @@ const imageOnly: Validate = async (value, { req }) => {
 export const Logo: GlobalConfig = {
   slug: "logo",
   label: "Logo & tab icon",
-  admin: {
+  admin: { hidden: hiddenUnlessAdmin,
     group: "Site",
     description:
       "The logo in the header and footer. Upload an SVG (sharpest) or a PNG/WebP with a transparent background, wide rather than tall. Leave both empty to use the built-in Dekimo logo.",

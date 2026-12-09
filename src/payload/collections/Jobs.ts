@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { adminOrOwnOffice, createInOwnOffice, hasRole, publishedOrLoggedIn, userOfficeIds } from "../access";
+import { contentOrOwnOffice, createInOwnOffice, hasRole, publishedOrLoggedIn, userOfficeIds } from "../access";
 import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl, requiredInDefaultLocale } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
@@ -29,8 +29,8 @@ export const Jobs: CollectionConfig = {
   access: {
     read: publishedOrLoggedIn,
     create: createInOwnOffice,
-    update: adminOrOwnOffice("office"),
-    delete: adminOrOwnOffice("office"),
+    update: contentOrOwnOffice("office"),
+    delete: contentOrOwnOffice("office"),
   },
   versions: { drafts: true, maxPerDoc: 20 },
   hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
@@ -47,8 +47,8 @@ export const Jobs: CollectionConfig = {
           type: "relationship",
           relationTo: "offices",
           required: true,
-          // Editors only see their own offices in the dropdown (scripts without a user: no filter).
-          filterOptions: ({ req }) => (!req.user || hasRole(req, "admin") ? true : { id: { in: userOfficeIds(req) } }),
+          // Recruiters only see their own offices in the dropdown (scripts without a user: no filter).
+          filterOptions: ({ req }) => (!req.user || !hasRole(req, "recruiter") ? true : { id: { in: userOfficeIds(req) } }),
         },
         { name: "track", type: "select", required: true, options: [...jobTracks] },
         {

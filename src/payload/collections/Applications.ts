@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { adminOrOwnOffice } from "../access";
+import { adminOrOwnOffice, hiddenForEditors } from "../access";
 
 /** How long applications and CVs are kept (GDPR storage limitation). Shown on the form. */
 export const RETENTION_MONTHS = 6;
@@ -10,7 +10,7 @@ export const RETENTION_MONTHS = 6;
  */
 export const Applications: CollectionConfig = {
   slug: "applications",
-  admin: {
+  admin: { hidden: hiddenForEditors,
     useAsTitle: "name",
     defaultColumns: ["name", "job", "office", "status", "createdAt"],
     group: "Careers",

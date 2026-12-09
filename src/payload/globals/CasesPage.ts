@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { casesPageDefaults } from "../../lib/cases-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,8 +13,8 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const CasesPage: GlobalConfig = {
   slug: "cases-page",
   label: "Cases page",
-  admin: { group: "Cases", description: "Texts around the cases. The cases themselves are under Cases → Cases." },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "Cases", description: "Texts around the cases. The cases themselves are under Cases → Cases." },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

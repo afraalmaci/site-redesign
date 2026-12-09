@@ -1,6 +1,6 @@
 import { requiredInDefaultLocale } from "../fields";
 import type { CollectionConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, isAdminOrEditor, isLoggedIn } from "../access";
 import { uploadDir } from "../storage";
 
 /**
@@ -13,8 +13,8 @@ export const Media: CollectionConfig = {
   access: {
     read: anyone,
     create: isLoggedIn,
-    update: isLoggedIn,
-    delete: isLoggedIn,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
   upload: {
     staticDir: uploadDir("media"),

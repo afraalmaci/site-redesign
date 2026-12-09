@@ -1,5 +1,5 @@
 import type { Field, GlobalAfterChangeHook, GlobalBeforeChangeHook, GlobalConfig, Validate } from "payload";
-import { anyone, isAdmin } from "../access";
+import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
 import { requiredInDefaultLocale } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 import {
@@ -152,7 +152,7 @@ const applyRename: GlobalAfterChangeHook = async ({ doc, previousDoc, req, conte
 export const Sections: GlobalConfig = {
   slug: "sections",
   label: "Sections (names & URLs)",
-  admin: {
+  admin: { hidden: hiddenUnlessAdmin,
     group: "Site",
     description:
       "To rename a section, e.g. News → Blog or About → About us: change its name and URL, then save. Both are per language (switch the language at the top), e.g. News is at /fr/actualites in French. The menu, the footer, page titles, texts such as \"All news\" and every link follow; old addresses redirect to the new ones. In French, check texts that change with gender (Tous les / Toutes les) on the section's page settings.",

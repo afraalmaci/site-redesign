@@ -1,12 +1,12 @@
 import type { GlobalConfig } from "payload";
-import { anyone, isAdmin } from "../access";
+import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
 import { linkGroup, requiredInDefaultLocale, hrefField } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 /** Footer on every page. Office cities come from the Offices collection. */
 export const Footer: GlobalConfig = {
   slug: "footer",
-  admin: { group: "Site" },
+  admin: { hidden: hiddenUnlessAdmin, group: "Site" },
   access: { read: anyone, update: isAdmin },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [

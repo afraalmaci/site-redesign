@@ -1,6 +1,6 @@
 import { itemUrlField, requiredInDefaultLocale, itemOldUrlsField, rememberItemUrl } from "../fields";
 import type { CollectionConfig } from "payload";
-import { anyone, isAdmin } from "../access";
+import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
 
 /** Dekimo offices. Used for the locations block and to scope editor permissions. */
 export const Offices: CollectionConfig = {
@@ -9,7 +9,7 @@ export const Offices: CollectionConfig = {
   // Not the units: their stories are long and only the location page needs them (it reads them itself).
   defaultPopulate: { slug: true, name: true, city: true, country: true, lat: true, lon: true, types: true },
   hooks: { beforeChange: [rememberItemUrl] },
-  admin: {
+  admin: { hidden: hiddenUnlessAdmin,
     useAsTitle: "name",
     defaultColumns: ["name", "city", "country", "types"],
     group: "Company",

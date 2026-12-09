@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { contactPageDefaults } from "../../lib/contact-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,11 +13,11 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const ContactPage: GlobalConfig = {
   slug: "contact-page",
   label: "Contact page",
-  admin: {
+  admin: { hidden: hiddenForRecruiters,
     group: "Company",
     description: "Contact persons per topic are edited on each service (Contacts tab). Addresses are edited under Offices → Units.",
   },
-  access: { read: anyone, update: isLoggedIn },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

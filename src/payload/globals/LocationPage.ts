@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, isLoggedIn } from "../access";
+import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
 import { locationPageDefaults } from "../../lib/location-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -13,8 +13,8 @@ const text = (name: Key, opts: { long?: boolean; description?: string } = {}): F
 export const LocationPage: GlobalConfig = {
   slug: "location-page",
   label: "Location pages",
-  admin: { group: "Company", description: "Texts shared by all location pages. Each location's units and stories are edited under Offices." },
-  access: { read: anyone, update: isLoggedIn },
+  admin: { hidden: hiddenForRecruiters, group: "Company", description: "Texts shared by all location pages. Each location's units and stories are edited under Offices." },
+  access: { read: anyone, update: isAdminOrEditor },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {
