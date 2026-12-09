@@ -23,6 +23,10 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 - **Application method:**
   - On-site form, same as dekimo.com today.
   - Confirm they don't want an external recruiting system instead.
+- **Where CVs are stored (decide with hosting):**
+  - CVs are saved to the server's disk (`private/cv-files`). The demo on Vercel has a read-only disk, so an application **with a CV fails there**: the form wrongly says the file type is not accepted. Applications without a CV work.
+  - On a server with its own disk (e.g. a VPS) this works as it is.
+  - On Vercel: create a separate **private** Blob store and connect the `cv-files` collection to it. The current store is public, and Payload's Blob plugin only supports public files, so this needs a small custom adapter. CVs are personal data, so they must not sit in the public store.
 
 ## Translations
 

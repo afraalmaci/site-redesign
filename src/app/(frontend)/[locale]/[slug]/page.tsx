@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { locales, type Locale } from "@/i18n";
+import { isLocale, locales } from "@/i18n";
 import { getPageSlugs } from "@/lib/cms/queries";
 import { CmsPage, cmsMetadata } from "../cms-page";
 
@@ -11,12 +11,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/[slug]">) {
   const { locale, slug } = await params;
-  return cmsMetadata(slug, locale as Locale);
+  if (!isLocale(locale)) return {};
+  return cmsMetadata(slug, locale);
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/[slug]">) {
   const { locale, slug } = await params;
   // The homepage lives at /[locale], not /[locale]/home.
-  if (slug === "home") notFound();
-  return <CmsPage slug={slug} locale={locale as Locale} />;
+  if (slug === "home" || !isLocale(locale)) notFound();
+  return <CmsPage slug={slug} locale={locale} />;
 }
