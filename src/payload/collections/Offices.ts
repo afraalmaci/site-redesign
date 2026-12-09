@@ -5,6 +5,9 @@ import { anyone, isAdmin } from "../access";
 /** Dekimo offices. Used for the locations block and to scope editor permissions. */
 export const Offices: CollectionConfig = {
   slug: "offices",
+  // When a news item, job, contact or service links to an office, only these fields come with it.
+  // Not the units: their stories are long and only the location page needs them (it reads them itself).
+  defaultPopulate: { slug: true, name: true, city: true, country: true, lat: true, lon: true, types: true },
   hooks: { beforeChange: [rememberItemUrl] },
   admin: {
     useAsTitle: "name",

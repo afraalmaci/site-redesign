@@ -5,7 +5,7 @@
  * Test a page: https://search.google.com/test/rich-results or https://validator.schema.org.
  */
 import type { Locale } from "@/i18n";
-import { getFooter, getLogo, getOfficeUnits, getPage, getSectionNames } from "@/lib/cms/queries";
+import { getFooter, getLogo, getOffices, getPage, getSectionNames } from "@/lib/cms/queries";
 import type { SectionKey } from "@/lib/sections";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 
@@ -25,7 +25,7 @@ export function JsonLd({ data }: { data: object }) {
 
 /** On every page: the company (with its offices and profiles) and the website. */
 export async function siteGraph(locale: Locale) {
-  const [footer, home, offices, logo] = await Promise.all([getFooter(locale), getPage("home", locale), getOfficeUnits(locale), getLogo()]);
+  const [footer, home, offices, logo] = await Promise.all([getFooter(locale), getPage("home", locale), getOffices(locale), getLogo()]);
   const sameAs = (footer.social ?? []).map((s) => s.url).filter((u) => /^https?:\/\//.test(u));
   return {
     "@context": "https://schema.org",
@@ -39,9 +39,9 @@ export async function siteGraph(locale: Locale) {
         email: footer.email,
         description: home?.meta?.description || undefined,
         sameAs: sameAs.length ? sameAs : undefined,
-        // The cities with a Dekimo unit; each has its own page with the full addresses.
+        // The cities with a Dekimo unit (light list: this is on every page); each has its own page with the addresses.
         location: offices
-          .filter((o) => (o.units ?? []).length && o.city)
+          .filter((o) => (o.types ?? []).length && o.city)
           .map((o) => ({ "@type": "Place", name: `Dekimo ${o.city}`, address: postalAddress(null, o.city, o.country) })),
       },
       { "@type": "WebSite", "@id": WEBSITE_ID, url: siteUrl, name: "Dekimo", inLanguage: locale, publisher: orgRef },

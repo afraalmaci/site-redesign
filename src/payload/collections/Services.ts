@@ -7,6 +7,8 @@ import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 /** What Dekimo offers. Each service gets its own page at /services/[slug]. */
 export const Services: CollectionConfig = {
   slug: "services",
+  // When a case or a home page block links to a service, only what its card shows comes with it.
+  defaultPopulate: { slug: true, title: true, summary: true, capabilities: { label: true }, image: true },
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "order"],
