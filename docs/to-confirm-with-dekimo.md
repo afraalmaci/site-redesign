@@ -216,7 +216,8 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
 
 - **dekimo.com has no privacy statement.** Its only "Privacy policy" text (on /1379-faq/, a Protoweb template page) is placeholder Latin. Our /privacy page was written by us and must be checked by Dekimo's legal or HR contact before launch.
 - **What it says:** only what this website actually does:
-  - no analytics, advertising or tracking tools, and no cookies for visitors (only a login cookie for editors);
+  - no advertising or tracking tools, and no cookies for visitors (only a login cookie for editors);
+  - visits are counted with Vercel Web Analytics (added 2026-12-09): no cookies, no stored IP addresses; it records page, referring site, country, browser and device type, shown only as totals;
   - fonts, images and the company film come from our own server;
   - job applications: which data is stored, who can see it (recruiters of the office + site admins), deletion after `RETENTION_MONTHS` months, consent via the checkbox;
   - the GDPR rights, with info@dekimo.com as the contact.
@@ -224,8 +225,9 @@ Decisions taken as defaults during the redesign. Each needs Dekimo's confirmatio
   - The legal entity that is the data controller (company name, registered address, company/VAT number). dekimo.com does not show these anywhere.
   - Whether Dekimo has a data protection officer (DPO) or a privacy contact other than info@dekimo.com.
   - What happens to an applicant's data when they are hired, or when they agree to stay in a talent pool.
-  - The processors once hosting is chosen (hosting provider, email service) and how long server logs are kept.
-- **If analytics or embedded videos/maps are added later**, the "no cookies" text must change, and a cookie banner will be needed.
+  - The processors once hosting is chosen (hosting provider, email service, visitor statistics) and how long server logs are kept.
+- **If cookie-based analytics or embedded videos/maps are added later**, the "no cookies" text must change, and a cookie banner will be needed.
+- **If the site leaves Vercel**, Vercel Web Analytics stops by itself (it only runs on Vercel). The paragraph about it must then be changed to the new tool, or removed.
 - **Where it is linked:** in the footer next to the copyright line, and under the consent checkbox on every application form, where it opens as a pop-up so the applicant stays on the form.
 - **Translations:** FR, DE and NL were written by Claude. File: `src/lib/privacy-page.ts`. Only admins can edit the page in the CMS (Pages → Privacy statement).
 
@@ -262,6 +264,12 @@ dekimo.com publishes each vacancy in one language (20 Dutch, 13 English, 6 Germa
 - **Job titles** invented in translation: "Opérateur d'insertion" (bestukker), "PCB Assembler", "Vestigingsmanager met ondernemersmentaliteit", "Test- en inbedrijfstellingstechnicus".
 - **Mistakes in the originals, kept in the translations:** `senior-digital-hardware-designer` (intro says "Embedded Software Engineer"), `mangaging-director-cambridge` ("What we offer" repeats the profile; typo in the address), `software-engineer-enschede` (a requirement breaks off mid-sentence), `embedded-software-engineer-4` ("Matlab of Labview").
 - **Image descriptions:** Liège is "Luik" (NL) / "Lüttich" (DE); some news images had the news sentence as description, translated as is.
+
+## Visitor statistics
+
+- **Now (demo):** Vercel Web Analytics counts visits: pages, countries, referring sites, browsers and devices. No cookies and no stored IP addresses, so no cookie banner is needed. The figures are in the Vercel dashboard under Analytics. The privacy statement says so in all four languages.
+- **Planned:** a statistics screen inside the admin, so Dekimo's editors see the figures without a Vercel account. Built once hosting is chosen.
+- **Ask Dekimo:** who should see the statistics? Do they already use a tool (e.g. Google Analytics) they want to keep? Google Analytics uses cookies and would need a cookie banner.
 
 ## Search engines and AI assistants (at launch)
 

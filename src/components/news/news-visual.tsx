@@ -26,7 +26,8 @@ export function NewsVisual({ media, year, sizes, priority }: { media: Media | nu
       alt={media.alt}
       fill
       sizes={sizes}
-      priority={priority}
+      loading={priority ? "eager" : undefined}
+      fetchPriority={priority ? "high" : undefined}
       className={cn(
         "transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none",
         contain ? "bg-white object-contain p-[6%]" : "object-cover",

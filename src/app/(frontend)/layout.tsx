@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { allFontVariables } from "@/lib/fonts";
 import { getSiteIcon } from "@/lib/cms/queries";
+import { Analytics } from "@vercel/analytics/next";
 import { indexable, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -28,7 +29,13 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={allFontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Visitor statistics (pages, countries, referrers, devices), shown in the Vercel dashboard
+            under Analytics. No cookies, no stored IP addresses. Only on Vercel: elsewhere the
+            script would not exist. The admin has its own layout and is not counted. */}
+        {process.env.VERCEL === "1" && <Analytics />}
+      </body>
     </html>
   );
 }

@@ -36,7 +36,7 @@ export function privacyPageWithDefaults(doc: Partial<Record<keyof PrivacyPageTex
 }
 
 /** Date shown as "Last updated" after the first seed. */
-export const privacyUpdated = "2026-12-07";
+export const privacyUpdated = "2026-12-09";
 
 export const privacySections: PrivacySection[] = [
   {
@@ -45,7 +45,7 @@ export const privacySections: PrivacySection[] = [
   },
   {
     heading: "Visiting this website",
-    body: "We use no analytics, advertising or tracking tools on this website, and we set no cookies for visitors. Only staff who log in to manage the website get a login cookie.\n\nFonts, images and the company film come from our own website. The film only loads when you press play.\n\nLike every website, our server receives the technical data your browser sends with each request, such as your IP address and browser type. We use it only to deliver the website and keep it secure.",
+    body: "We use no advertising or tracking tools on this website, and we set no cookies for visitors. Only staff who log in to manage the website get a login cookie.\n\nWe count visits with Vercel Web Analytics, a service of Vercel, which hosts this website. It sets no cookies and does not store your IP address. It records the page you view, the website you came from, and your country, browser and type of device, and shows us only totals. We use these figures to see which pages are read and to improve the website.\n\nFonts, images and the company film come from our own website. The film only loads when you press play.\n\nLike every website, our server receives the technical data your browser sends with each request, such as your IP address and browser type. We use it only to deliver the website and keep it secure.",
   },
   {
     heading: "Links to other websites",
@@ -101,7 +101,7 @@ export const privacyPageTranslations: Record<Translated, { text: PrivacyPageText
       },
       {
         heading: "Visite de ce site",
-        body: "Nous n'utilisons sur ce site aucun outil de statistiques, de publicité ou de suivi, et nous ne plaçons aucun cookie chez les visiteurs. Seuls les collaborateurs qui se connectent pour gérer le site reçoivent un cookie de connexion.\n\nLes polices, les images et le film d'entreprise proviennent de notre propre site. Le film ne se charge que lorsque vous appuyez sur lecture.\n\nComme tout site web, notre serveur reçoit les données techniques que votre navigateur envoie à chaque requête, comme votre adresse IP et le type de navigateur. Nous les utilisons uniquement pour afficher le site et le sécuriser.",
+        body: "Nous n'utilisons sur ce site aucun outil de publicité ou de suivi, et nous ne plaçons aucun cookie chez les visiteurs. Seuls les collaborateurs qui se connectent pour gérer le site reçoivent un cookie de connexion.\n\nNous comptons les visites avec Vercel Web Analytics, un service de Vercel, qui héberge ce site. Il ne place aucun cookie et ne conserve pas votre adresse IP. Il enregistre la page consultée, le site d'où vous venez, ainsi que votre pays, votre navigateur et votre type d'appareil, et ne nous montre que des totaux. Nous utilisons ces chiffres pour voir quelles pages sont lues et améliorer le site.\n\nLes polices, les images et le film d'entreprise proviennent de notre propre site. Le film ne se charge que lorsque vous appuyez sur lecture.\n\nComme tout site web, notre serveur reçoit les données techniques que votre navigateur envoie à chaque requête, comme votre adresse IP et le type de navigateur. Nous les utilisons uniquement pour afficher le site et le sécuriser.",
       },
       {
         heading: "Liens vers d'autres sites",
@@ -146,7 +146,7 @@ export const privacyPageTranslations: Record<Translated, { text: PrivacyPageText
       },
       {
         heading: "Besuch dieser Website",
-        body: "Wir verwenden auf dieser Website keine Analyse-, Werbe- oder Tracking-Tools und setzen bei Besuchern keine Cookies. Nur Mitarbeitende, die sich zur Pflege der Website anmelden, erhalten ein Anmelde-Cookie.\n\nSchriften, Bilder und der Unternehmensfilm kommen von unserer eigenen Website. Der Film wird erst geladen, wenn Sie auf Abspielen drücken.\n\nWie jede Website empfängt unser Server die technischen Daten, die Ihr Browser bei jeder Anfrage sendet, etwa Ihre IP-Adresse und den Browsertyp. Wir nutzen sie nur, um die Website auszuliefern und abzusichern.",
+        body: "Wir verwenden auf dieser Website keine Werbe- oder Tracking-Tools und setzen bei Besuchern keine Cookies. Nur Mitarbeitende, die sich zur Pflege der Website anmelden, erhalten ein Anmelde-Cookie.\n\nBesuche zählen wir mit Vercel Web Analytics, einem Dienst von Vercel, das diese Website hostet. Er setzt keine Cookies und speichert Ihre IP-Adresse nicht. Er erfasst die aufgerufene Seite, die Website, von der Sie kommen, sowie Ihr Land, Ihren Browser und Ihren Gerätetyp, und zeigt uns nur Summen. Wir nutzen diese Zahlen, um zu sehen, welche Seiten gelesen werden, und um die Website zu verbessern.\n\nSchriften, Bilder und der Unternehmensfilm kommen von unserer eigenen Website. Der Film wird erst geladen, wenn Sie auf Abspielen drücken.\n\nWie jede Website empfängt unser Server die technischen Daten, die Ihr Browser bei jeder Anfrage sendet, etwa Ihre IP-Adresse und den Browsertyp. Wir nutzen sie nur, um die Website auszuliefern und abzusichern.",
       },
       {
         heading: "Links zu anderen Websites",
@@ -191,7 +191,7 @@ export const privacyPageTranslations: Record<Translated, { text: PrivacyPageText
       },
       {
         heading: "Deze website bezoeken",
-        body: "We gebruiken op deze website geen analyse-, advertentie- of trackingtools en plaatsen geen cookies bij bezoekers. Alleen medewerkers die inloggen om de website te beheren, krijgen een inlogcookie.\n\nLettertypes, afbeeldingen en de bedrijfsfilm komen van onze eigen website. De film laadt pas wanneer je op afspelen drukt.\n\nZoals elke website ontvangt onze server de technische gegevens die je browser bij elk verzoek meestuurt, zoals je IP-adres en browsertype. We gebruiken die alleen om de website te tonen en te beveiligen.",
+        body: "We gebruiken op deze website geen advertentie- of trackingtools en plaatsen geen cookies bij bezoekers. Alleen medewerkers die inloggen om de website te beheren, krijgen een inlogcookie.\n\nWe tellen bezoeken met Vercel Web Analytics, een dienst van Vercel, dat deze website host. Die plaatst geen cookies en bewaart je IP-adres niet. Ze registreert de pagina die je bekijkt, de website waar je vandaan komt, en je land, browser en type toestel, en toont ons alleen totalen. We gebruiken die cijfers om te zien welke pagina's gelezen worden en om de website te verbeteren.\n\nLettertypes, afbeeldingen en de bedrijfsfilm komen van onze eigen website. De film laadt pas wanneer je op afspelen drukt.\n\nZoals elke website ontvangt onze server de technische gegevens die je browser bij elk verzoek meestuurt, zoals je IP-adres en browsertype. We gebruiken die alleen om de website te tonen en te beveiligen.",
       },
       {
         heading: "Links naar andere websites",

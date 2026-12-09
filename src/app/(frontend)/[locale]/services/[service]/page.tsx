@@ -134,7 +134,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
             {media.src && (
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-white/5">
-                  <Image src={media.src} alt={media.alt} fill priority sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
+                  <Image src={media.src} alt={media.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
                 </div>
               </div>
             )}

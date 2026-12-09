@@ -13,7 +13,9 @@ export function CaseVisual({ c, sizes, priority, className }: { c: CaseStudy; si
         src={c.media.src}
         alt={c.media.alt}
         fill
-        priority={priority}
+        // Above the fold (first card, case header): load at once, ahead of other images.
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
         sizes={sizes}
         className={cn("object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]", className)}
       />
@@ -28,7 +30,8 @@ export function CaseVisual({ c, sizes, priority, className }: { c: CaseStudy; si
           alt={c.client}
           width={300}
           height={300}
-          priority={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="relative h-[62%] w-auto rounded-full drop-shadow-[0_24px_48px_rgb(0_0_0/0.45)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
         />
       ) : (

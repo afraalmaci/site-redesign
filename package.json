@@ -25,6 +25,7 @@
     "@payloadcms/storage-vercel-blob": "^3.94.2",
     "@payloadcms/ui": "^3.94.2",
     "@react-three/fiber": "^9.8.2",
+    "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cross-env": "^10.1.0",

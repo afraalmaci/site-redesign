@@ -239,7 +239,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
         <div className="mt-14 space-y-4">
           <LogoMarquee items={names.slice(0, half)} label={a.referencesHeading} speed={32} itemClassName="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-medium text-[#0b1620]/80" />
-          <LogoMarquee items={names.slice(half)} label={a.referencesHeading} speed={24} itemClassName="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-medium text-[#0b1620]/45" />
+          <LogoMarquee items={names.slice(half)} label={a.referencesHeading} speed={24} itemClassName="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-medium text-[#0b1620]/55" />
         </div>
         <div className="mx-auto max-w-[90rem] px-5 pt-10 sm:px-8">
           <Link
