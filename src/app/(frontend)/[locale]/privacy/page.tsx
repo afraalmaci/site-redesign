@@ -8,6 +8,7 @@ import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
 import { isLocale, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/privacy`);
 
@@ -15,14 +16,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/privacy"
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { text } = await getPrivacyPage(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /privacy: the privacy statement, with a table of contents and a contact box. */

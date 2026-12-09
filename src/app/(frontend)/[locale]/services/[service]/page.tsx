@@ -15,6 +15,8 @@ import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { certificateHref } from "@/lib/certificates";
 import { itemUrl, sectionHref } from "@/lib/sections";
+import { absoluteUrl, shareImages, withSocial } from "@/lib/seo";
+import { absoluteFileUrl, breadcrumbs, JsonLd, orgRef } from "@/lib/structured-data";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
@@ -29,14 +31,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   if (!isLocale(locale)) return {};
   const s = await getService(slug, locale);
   if (!s) return {};
-  return {
+  return withSocial({
     title: `${s.title} — Dekimo`,
     description: s.summary ?? undefined,
+    // Share preview: the page photo, else the site picture.
+    openGraph: { images: shareImages(toMedia(s.pageImage ?? s.image).src) },
     alternates: {
       canonical: path(locale, slug),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l, slug)])), "x-default": path("en", slug) },
     },
-  };
+  }, locale);
 }
 
 /** One service: what it is, what it covers, proof, and who to call. */
@@ -68,8 +72,24 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
   const about = slug === "consultancy" ? await getAbout(locale) : null;
   const visionLead = about?.visionBody.split(/\n\s*\n/)[0];
 
+  // Structured data: the service, offered by Dekimo, and where it sits in the site.
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      serviceType: service.title,
+      description: service.summary ?? undefined,
+      image: "src" in media && media.src ? absoluteFileUrl(media.src) : undefined,
+      url: absoluteUrl(path(locale, slug)),
+      provider: orgRef,
+    },
+    await breadcrumbs(locale, "services", sectionHref(`/${locale}/services`), { name: service.title ?? "", path: path(locale, slug) }),
+  ];
+
   return (
     <main id="main">
+      <JsonLd data={ld} />
       {/* Top */}
       <section data-tone="dark" className="relative overflow-hidden bg-[var(--ink)] text-white">
         <div aria-hidden className="pointer-events-none absolute -right-48 -top-48 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.18),transparent)]" />

@@ -9,6 +9,7 @@ import { getQualityPage } from "@/lib/cms/queries";
 import { toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/quality`);
 
@@ -16,14 +17,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/quality"
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { text } = await getQualityPage(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /quality: the ISO 9001:2015 certificates (scans you can open) and the BELAC accreditation. */

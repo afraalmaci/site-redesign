@@ -262,3 +262,14 @@ dekimo.com publishes each vacancy in one language (20 Dutch, 13 English, 6 Germa
 - **Job titles** invented in translation: "Opérateur d'insertion" (bestukker), "PCB Assembler", "Vestigingsmanager met ondernemersmentaliteit", "Test- en inbedrijfstellingstechnicus".
 - **Mistakes in the originals, kept in the translations:** `senior-digital-hardware-designer` (intro says "Embedded Software Engineer"), `mangaging-director-cambridge` ("What we offer" repeats the profile; typo in the address), `software-engineer-enschede` (a requirement breaks off mid-sentence), `embedded-software-engineer-4` ("Matlab of Labview").
 - **Image descriptions:** Liège is "Luik" (NL) / "Lüttich" (DE); some news images had the news sentence as description, translated as is.
+
+## Search engines and AI assistants (at launch)
+
+The demo is hidden from search engines on purpose: a public copy of dekimo.com's content would compete with dekimo.com. Everything for search is built in and switches on at launch:
+
+- **Set two settings on the live server:** `NEXT_PUBLIC_SERVER_URL` to the real address (e.g. `https://www.dekimo.com`) and `SITE_INDEXABLE=true`. Then rebuild. Without the first, page links in Google and in shared previews point to the demo address.
+- **What turns on:** robots.txt opens to all crawlers (AI assistants included; only /admin and /api stay closed), /sitemap.xml lists every page in all four languages, pages lose their "noindex" tag.
+- **Always on, also on the demo:** each page's title, description and language versions (hreflang); share previews for LinkedIn, Slack, WhatsApp, X (the page's own photo, or the hero picture `public/og-default.jpg`); structured data for Google (company and offices, articles, services, cases, vacancies, breadcrumbs); /llms.txt, a plain-text guide to the site for AI assistants.
+- **To ask Dekimo:** access to their Google Search Console (and Bing Webmaster Tools) to submit the sitemap on launch day and follow up on the 301 redirects from the old addresses.
+- **To ask Dekimo:** keep the old addresses redirecting (the 301 map) for at least a year, so dekimo.com's existing Google ranking moves to the new pages.
+- **To ask Dekimo:** the company's LinkedIn and other profiles must be in Footer → Social; they are given to Google as the company's official profiles.

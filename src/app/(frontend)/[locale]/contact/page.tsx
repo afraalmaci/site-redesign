@@ -12,6 +12,7 @@ import { fmt } from "@/lib/labels";
 import { toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/contact`);
 
@@ -19,14 +20,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const text = await getContactPage(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 const unitOrder = { development: 0, partner: 1, consultancy: 2, lab: 3 } as const;

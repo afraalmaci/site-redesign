@@ -9,6 +9,7 @@ import { CompanyFilmSection } from "@/components/film/company-film-section";
 import { getLabels, getMapCities, getPage } from "@/lib/cms/queries";
 import { toBlocks } from "@/lib/cms/to-blocks";
 import { locales, type Locale } from "@/i18n";
+import { withSocial } from "@/lib/seo";
 
 /** Payload block slug → component. */
 const registry: BlockRegistry = {
@@ -34,7 +35,7 @@ export async function cmsMetadata(slug: string, locale: Locale): Promise<Metadat
   const page = await getPage(slug, locale);
   if (!page) return {};
   const path = (l: Locale) => (slug === "home" ? `/${l}` : `/${l}/${slug}`);
-  return {
+  return withSocial({
     title: page.meta?.title || `${page.title} — Dekimo`,
     description: page.meta?.description || undefined,
     // Tell search engines about the other language versions of this page.
@@ -42,5 +43,5 @@ export async function cmsMetadata(slug: string, locale: Locale): Promise<Metadat
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }

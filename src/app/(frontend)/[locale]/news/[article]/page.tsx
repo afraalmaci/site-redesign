@@ -13,6 +13,8 @@ import { fmt } from "@/lib/labels";
 import type { Media as MediaDoc } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { itemUrl, sectionHref } from "@/lib/sections";
+import { absoluteUrl, withSocial } from "@/lib/seo";
+import { absoluteFileUrl, breadcrumbs, JsonLd, orgRef } from "@/lib/structured-data";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/news/[ar
   if (!res) return {};
   const { article } = res;
   const image = article.image ? toMedia(article.image) : null;
-  return {
+  return withSocial({
     title: `${article.title} — Dekimo`,
     description: article.excerpt ?? undefined,
     alternates: {
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/news/[ar
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l, slug)])), "x-default": path("en", slug) },
     },
     openGraph: { type: "article", publishedTime: article.date, images: image?.src ? [image.src] : undefined },
-  };
+  }, locale);
 }
 
 /** Rich text: inline images as figures, internal links in the current language. */
@@ -98,8 +100,27 @@ export default async function NewsArticlePage({ params }: PageProps<"/[locale]/n
   const lang = translated ? undefined : written;
   const languageName = new Intl.DisplayNames([locale], { type: "language" }).of(written) ?? written;
 
+  // Structured data: the article and where it sits in the site.
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: article.title,
+      description: article.excerpt ?? undefined,
+      datePublished: article.date,
+      image: media && "src" in media && media.src ? [absoluteFileUrl(media.src)] : undefined,
+      inLanguage: lang ?? locale,
+      url: absoluteUrl(path(locale, slug)),
+      mainEntityOfPage: absoluteUrl(path(locale, slug)),
+      author: orgRef,
+      publisher: orgRef,
+    },
+    await breadcrumbs(locale, "news", sectionHref(`/${locale}/news`), { name: article.title ?? "", path: path(locale, slug) }),
+  ];
+
   return (
     <main id="main">
+      <JsonLd data={ld} />
       <article lang={lang}>
         <header data-tone="dark" className="relative overflow-hidden bg-[var(--ink)] text-white">
           <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.18),transparent)]" />

@@ -6,6 +6,7 @@ import { ReferenceGrid } from "@/components/references/reference-grid";
 import { getAbout, getReferences } from "@/lib/cms/queries";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/references`);
 
@@ -13,14 +14,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/referenc
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const a = await getAbout(locale);
-  return {
+  return withSocial({
     title: `${a.referencesPageHeading} — Dekimo`,
     description: a.referencesPageIntro,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /references: every client logo from dekimo.com/references, searchable. */

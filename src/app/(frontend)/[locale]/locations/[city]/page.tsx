@@ -25,6 +25,8 @@ import { anchor } from "@/lib/anchor";
 import type { Contact } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { itemUrl, sectionHref } from "@/lib/sections";
+import { absoluteUrl, withSocial } from "@/lib/seo";
+import { breadcrumbs, JsonLd, orgRef, postalAddress } from "@/lib/structured-data";
 
 const path = (l: Locale, slug: string) => sectionHref(`/${l}/locations/${slug}`);
 const unitOrder = { development: 0, partner: 1, consultancy: 2, lab: 3 } as const;
@@ -43,14 +45,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/location
   const [office, text] = await Promise.all([getOffice(slug, locale), getLocationPage(locale)]);
   if (!office?.units?.length) return {};
   const vars = { city: office.city ?? "", country: office.country ?? "", units: office.units.map((u) => u.name).join(", ") };
-  return {
+  return withSocial({
     title: `${fmt(text.metaTitle, vars)} — Dekimo`,
     description: fmt(text.metaDescription, vars),
     alternates: {
       canonical: path(locale, slug),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l, slug)])), "x-default": path("en", slug) },
     },
-  };
+  }, locale);
 }
 
 /** /locations/[city]: every Dekimo unit in one city, with its story, address and contact; then jobs and news. */
@@ -98,8 +100,30 @@ export default async function LocationPage({ params }: PageProps<"/[locale]/loca
     .slice(0, 3)
     .map((n) => toNewsCard(n, locale));
 
+  // Structured data: each Dekimo unit in this city (address, phone, map position).
+  const ld = [
+    ...units.map((u) => ({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: u.name,
+      // Partners (e.g. Pars Pro Toto) work with Dekimo but are not part of it.
+      parentOrganization: u.type === "partner" ? undefined : orgRef,
+      address: postalAddress(u.address, office.city, office.country),
+      telephone: u.phone || undefined,
+      email: u.email || undefined,
+      geo:
+        typeof office.lat === "number" && typeof office.lon === "number"
+          ? { "@type": "GeoCoordinates", latitude: office.lat, longitude: office.lon }
+          : undefined,
+      url: absoluteUrl(path(locale, slug)),
+    })),
+    // /locations itself redirects to the list on the contact page, so the crumb goes there.
+    await breadcrumbs(locale, "locations", `${sectionHref(`/${locale}/contact`)}#locations`, { name: city, path: path(locale, slug) }),
+  ];
+
   return (
     <main id="main">
+      <JsonLd data={ld} />
       <section data-tone="dark" className="relative overflow-hidden bg-[var(--ink)] text-white">
         <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.18),transparent)]" />
         <div className="relative mx-auto grid max-w-[90rem] gap-12 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-44">

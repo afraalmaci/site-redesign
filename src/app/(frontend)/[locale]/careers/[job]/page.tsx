@@ -13,6 +13,8 @@ import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
 import type { Contact, Office } from "@/payload-types";
 import { itemUrl, sectionHref } from "@/lib/sections";
+import { absoluteUrl, withSocial } from "@/lib/seo";
+import { breadcrumbs, JsonLd, ORG_ID } from "@/lib/structured-data";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
@@ -27,14 +29,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/careers/
   if (!isLocale(locale)) return {};
   const job = await getJob(slug, locale);
   if (!job) return {};
-  return {
+  return withSocial({
     title: `${job.title} — Dekimo`,
     description: job.intro || undefined,
     alternates: {
       canonical: path(locale, slug),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l, slug)])), "x-default": path("en", slug) },
     },
-  };
+  }, locale);
 }
 
 /** Plain text of a Lexical document, for the JobPosting structured data. */
@@ -69,16 +71,17 @@ export default async function JobPage({ params }: PageProps<"/[locale]/careers/[
     title: job.title,
     description: [job.intro, plain(job.description.root as Node)].filter(Boolean).join("\n\n"),
     datePosted: job.publishedAt,
-    hiringOrganization: { "@type": "Organization", name: "Dekimo", sameAs: "https://www.dekimo.com" },
+    hiringOrganization: { "@type": "Organization", "@id": ORG_ID, name: "Dekimo", sameAs: "https://www.dekimo.com", logo: absoluteUrl("/icon.png") },
     jobLocation: {
       "@type": "Place",
       address: { "@type": "PostalAddress", addressLocality: office?.city ?? "", addressCountry: office?.country ?? "" },
     },
   };
+  const ld = [jsonLd, await breadcrumbs(locale, "careers", sectionHref(`/${locale}/careers`), { name: job.title ?? "", path: path(locale, slug) })];
 
   return (
     <main id="main" className="bg-[var(--paper)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={ld} />
       <div className="mx-auto max-w-[90rem] px-5 pb-28 pt-32 sm:px-8 lg:pb-36 lg:pt-40">
         <Link
           href={localizeHref("/careers#jobs", locale)}

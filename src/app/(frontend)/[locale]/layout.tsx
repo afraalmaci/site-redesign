@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { isLocale, locales } from "@/i18n";
+import { JsonLd, siteGraph } from "@/lib/structured-data";
 
 // The four languages are pre-built. Other first segments (/xyz) reach the isLocale check below and get the 404.
 // No `dynamicParams = false` here: it would also apply to every page below, so new news, cases and
@@ -11,5 +12,11 @@ export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <SiteChrome locale={locale}>{children}</SiteChrome>;
+  return (
+    <>
+      {/* The company and the website, for search engines and AI assistants (see structured-data.tsx). */}
+      <JsonLd data={await siteGraph(locale)} />
+      <SiteChrome locale={locale}>{children}</SiteChrome>
+    </>
+  );
 }

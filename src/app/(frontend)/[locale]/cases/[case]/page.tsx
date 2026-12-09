@@ -7,10 +7,12 @@ import { LiquidGlass } from "@/components/glass/liquid-glass";
 import { Reveal } from "@/components/shared/motion";
 import { CaseVisual } from "@/components/cases/case-visual";
 import { getCase, getCases, getCasesPage, resolveItem } from "@/lib/cms/queries";
-import { toCase } from "@/lib/cms/to-blocks";
+import { toCase, toMedia } from "@/lib/cms/to-blocks";
 import type { Case } from "@/payload-types";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { itemUrl, sectionHref } from "@/lib/sections";
+import { absoluteUrl, shareImages, withSocial } from "@/lib/seo";
+import { absoluteFileUrl, breadcrumbs, JsonLd, orgRef } from "@/lib/structured-data";
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
@@ -25,14 +27,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cases/[c
   if (!isLocale(locale)) return {};
   const doc = await getCase(slug, locale);
   if (!doc) return {};
-  return {
+  return withSocial({
     title: `${doc.client}: ${doc.title} — Dekimo`,
     description: doc.summary ?? undefined,
+    // Share preview: the product photo, else the client logo, else the site picture.
+    openGraph: { images: shareImages(toMedia(doc.image ?? doc.logo).src) },
     alternates: {
       canonical: path(locale, slug),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l, slug)])), "x-default": path("en", slug) },
     },
-  };
+  }, locale);
 }
 
 type StoryRow = NonNullable<Case["sections"]>[number];
@@ -75,8 +79,28 @@ export default async function CasePage({ params }: PageProps<"/[locale]/cases/[c
   // The quote sits between the story's first and second half.
   const split = Math.ceil(sections.length / 2);
 
+  // Structured data: the case study (about the client), and where it sits in the site.
+  const photo = toMedia(doc.image ?? doc.logo);
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: `${doc.client}: ${doc.title}`,
+      description: doc.summary ?? undefined,
+      image: "src" in photo && photo.src ? [absoluteFileUrl(photo.src)] : undefined,
+      about: { "@type": "Organization", name: doc.client },
+      inLanguage: locale,
+      url: absoluteUrl(path(locale, slug)),
+      mainEntityOfPage: absoluteUrl(path(locale, slug)),
+      author: orgRef,
+      publisher: orgRef,
+    },
+    await breadcrumbs(locale, "cases", sectionHref(`/${locale}/cases`), { name: `${doc.client}: ${doc.title}`, path: path(locale, slug) }),
+  ];
+
   return (
     <main id="main">
+      <JsonLd data={ld} />
       {/* Header */}
       <section data-tone="dark" className="relative overflow-hidden bg-[var(--ink)] text-white">
         <div aria-hidden className="pointer-events-none absolute -right-48 -top-48 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_204_255/0.18),transparent)]" />

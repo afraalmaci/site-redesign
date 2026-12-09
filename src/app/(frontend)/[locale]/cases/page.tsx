@@ -5,6 +5,7 @@ import { getCases, getCasesPage, getServices } from "@/lib/cms/queries";
 import { toCase } from "@/lib/cms/to-blocks";
 import { isLocale, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/cases`);
 
@@ -12,14 +13,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cases">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const text = await getCasesPage(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /cases: featured case and a grid, filterable by service. */

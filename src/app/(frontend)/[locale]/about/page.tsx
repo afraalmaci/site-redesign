@@ -11,6 +11,7 @@ import { getAbout, getOffices } from "@/lib/cms/queries";
 import { certificateHref } from "@/lib/certificates";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/about`);
 
@@ -18,14 +19,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const a = await getAbout(locale);
-  return {
+  return withSocial({
     title: `${a.metaTitle} — Dekimo`,
     description: a.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 const H2 = "font-display text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-[0.95] tracking-[-0.015em]";

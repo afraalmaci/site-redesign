@@ -9,6 +9,7 @@ import { toMedia } from "@/lib/cms/to-blocks";
 import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
 import { fmt } from "@/lib/labels";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/services`);
 
@@ -16,14 +17,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const text = await getServicesPage(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /services: the six services as large editorial rows. */

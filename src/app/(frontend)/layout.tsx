@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { allFontVariables } from "@/lib/fonts";
 import { getSiteIcon } from "@/lib/cms/queries";
+import { indexable, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 /**
@@ -10,10 +11,12 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const icon = await getSiteIcon().catch(() => null);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"),
-    title: "Dekimo — Redesign",
-    description: "Design directions for the Dekimo website redesign.",
-    robots: { index: false, follow: false },
+    metadataBase: new URL(siteUrl),
+    // Fallbacks; every page sets its own title and description.
+    title: "Dekimo",
+    description: "Dekimo develops, tests, produces and maintains electronics and software for smart systems.",
+    // Hidden from search engines until SITE_INDEXABLE=true (src/lib/seo.ts).
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
     icons: icon
       ? { icon: [{ url: icon.url, type: icon.mimeType ?? undefined }], apple: icon.url }
       : { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.png", type: "image/png" }], apple: "/apple-icon.png" },

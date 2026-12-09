@@ -8,6 +8,7 @@ import { getNewsList, getNewsPage } from "@/lib/cms/queries";
 import { newsGroups, toNewsCard } from "@/lib/news";
 import { isLocale, locales, type Locale } from "@/i18n";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/news`);
 
@@ -15,14 +16,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/news">):
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const text = await getNewsPage(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /news: the latest article large, then all others, filterable by year. */

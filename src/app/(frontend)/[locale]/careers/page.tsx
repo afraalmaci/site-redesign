@@ -11,6 +11,7 @@ import { isLocale, localizeHref, locales, type Locale } from "@/i18n";
 import { fmt } from "@/lib/labels";
 import { RETENTION_MONTHS } from "@/payload/collections/Applications";
 import { sectionHref } from "@/lib/sections";
+import { withSocial } from "@/lib/seo";
 
 const path = (l: Locale) => sectionHref(`/${l}/careers`);
 
@@ -18,14 +19,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/careers"
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { text } = await getCareers(locale);
-  return {
+  return withSocial({
     title: `${text.metaTitle} — Dekimo`,
     description: text.metaDescription,
     alternates: {
       canonical: path(locale),
       languages: { ...Object.fromEntries(locales.map((l) => [l, path(l)])), "x-default": path("en") },
     },
-  };
+  }, locale);
 }
 
 /** /careers: areas, open positions with filters, values, open application. */
