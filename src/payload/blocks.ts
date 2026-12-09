@@ -1,4 +1,4 @@
-import { requiredInDefaultLocale } from "./fields";
+import { requiredInEachLanguage } from "./fields";
 import type { Block } from "payload";
 import { BoldFeature, ParagraphFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 import { glassField, hrefField, linkGroup } from "./fields";
@@ -13,11 +13,11 @@ export const HeroBuildBlock: Block = {
   labels: { singular: "Hero · board builds itself", plural: "Hero · board builds itself" },
   interfaceName: "HeroBuildBlockFields",
   fields: [
-    { name: "heading", type: "text", localized: true, validate: requiredInDefaultLocale },
-    { name: "intro", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+    { name: "heading", type: "text", localized: true, validate: requiredInEachLanguage },
+    { name: "intro", type: "textarea", localized: true, validate: requiredInEachLanguage },
     linkGroup("primaryCta", { required: true, label: "Primary button" }),
     linkGroup("secondaryCta", { label: "Secondary button" }),
-    { name: "scrollHint", type: "text", localized: true, validate: requiredInDefaultLocale, defaultValue: "Scroll to build the board" },
+    { name: "scrollHint", type: "text", localized: true, validate: requiredInEachLanguage, defaultValue: "Scroll to build the board" },
     {
       name: "stages",
       type: "array",
@@ -25,8 +25,8 @@ export const HeroBuildBlock: Block = {
       maxRows: 4,
       admin: { description: "One per lifecycle step of the animation, in order: design, develop, assemble, test." },
       fields: [
-        { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
-        { name: "body", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+        { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
+        { name: "body", type: "textarea", localized: true, validate: requiredInEachLanguage },
         hrefField({ required: true }),
         {
           name: "details",
@@ -35,8 +35,8 @@ export const HeroBuildBlock: Block = {
           maxRows: 2,
           admin: { description: "Optional. Up to two short boxes shown next to the stage card on large screens." },
           fields: [
-            { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
-            { name: "body", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+            { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
+            { name: "body", type: "textarea", localized: true, validate: requiredInEachLanguage },
           ],
         },
       ],
@@ -46,8 +46,8 @@ export const HeroBuildBlock: Block = {
       type: "group",
       admin: { description: "Shown over the location map at the end of the animation." },
       fields: [
-        { name: "heading", type: "textarea", localized: true, validate: requiredInDefaultLocale },
-        { name: "body", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+        { name: "heading", type: "textarea", localized: true, validate: requiredInEachLanguage },
+        { name: "body", type: "textarea", localized: true, validate: requiredInEachLanguage },
         linkGroup("cta", { required: true, label: "Button" }),
       ],
     },
@@ -55,7 +55,7 @@ export const HeroBuildBlock: Block = {
       name: "sceneDescription",
       type: "textarea",
       localized: true,
-      validate: requiredInDefaultLocale,
+      validate: requiredInEachLanguage,
       admin: { description: "What the animation shows, for screen readers." },
     },
     glassField,
@@ -71,7 +71,7 @@ export const StatementBlock: Block = {
       name: "text",
       type: "richText",
       localized: true,
-      validate: requiredInDefaultLocale,
+      validate: requiredInEachLanguage,
       admin: { description: "One paragraph. Bold words are shown in full black, the rest in grey." },
       editor: lexicalEditor({ features: () => [ParagraphFeature(), BoldFeature()] }),
     },
@@ -87,7 +87,7 @@ export const ServicesShowcaseBlock: Block = {
   labels: { singular: "Services showcase", plural: "Services showcases" },
   interfaceName: "ServicesShowcaseBlockFields",
   fields: [
-    { name: "heading", type: "text", localized: true, validate: requiredInDefaultLocale },
+    { name: "heading", type: "text", localized: true, validate: requiredInEachLanguage },
     { name: "intro", type: "textarea", localized: true },
     {
       name: "items",
@@ -112,7 +112,7 @@ export const CaseFeatureBlock: Block = {
   labels: { singular: "Featured cases", plural: "Featured cases" },
   interfaceName: "CaseFeatureBlockFields",
   fields: [
-    { name: "heading", type: "text", localized: true, validate: requiredInDefaultLocale },
+    { name: "heading", type: "text", localized: true, validate: requiredInEachLanguage },
     {
       name: "cases",
       type: "relationship",

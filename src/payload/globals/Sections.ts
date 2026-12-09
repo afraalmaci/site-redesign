@@ -1,6 +1,6 @@
 import type { Field, GlobalAfterChangeHook, GlobalBeforeChangeHook, GlobalConfig, Validate } from "payload";
 import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
-import { requiredInDefaultLocale } from "../fields";
+import { requiredInEachLanguage } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 import {
   RESERVED_SEGMENTS,
@@ -57,7 +57,7 @@ const section = (key: SectionKey): Field => ({
           name: "name",
           type: "text",
           localized: true,
-          validate: requiredInDefaultLocale,
+          validate: requiredInEachLanguage,
           admin: { placeholder: sectionNameDefaults[key].en, width: "50%" },
         },
         {

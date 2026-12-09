@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { servicesPageDefaults } from "../../lib/services-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -17,7 +17,9 @@ export const ServicesPage: GlobalConfig = {
     group: "Services",
     description: "Texts around the service pages. The services themselves are under Services → Services. The section's name and URL are set in Site → Sections.",
   },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

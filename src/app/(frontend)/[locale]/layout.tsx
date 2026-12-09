@@ -1,4 +1,6 @@
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
+import { LivePreviewListener } from "@/components/preview/live-preview-listener";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { isLocale, locales } from "@/i18n";
 import { JsonLd, siteGraph } from "@/lib/structured-data";
@@ -17,6 +19,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       {/* The company and the website, for search engines and AI assistants (see structured-data.tsx). */}
       <JsonLd data={await siteGraph(locale)} />
       <SiteChrome locale={locale}>{children}</SiteChrome>
+      {/* Drafts are being previewed (admin live preview): refresh on each save. */}
+      {(await draftMode()).isEnabled && <LivePreviewListener />}
     </>
   );
 }

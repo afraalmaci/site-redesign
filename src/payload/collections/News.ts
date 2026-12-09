@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
-import { itemKeyField, itemUrlField, requiredInDefaultLocale, itemOldUrlsField, rememberItemUrl } from "../fields";
+import { adminOnlyField, autoKey, autoUrl, itemKeyField, itemUrlField, requiredInEachLanguage, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** News articles: /news (overview) and /news/[slug]. */
@@ -19,10 +19,10 @@ export const News: CollectionConfig = {
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
   },
-  versions: { drafts: true, maxPerDoc: 50 },
-  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
+  hooks: { beforeValidate: [autoKey("news", "title", true), autoUrl("news", "title", true)], beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
-    { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
+    { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
     {
       name: "excerpt",
       type: "textarea",
@@ -42,6 +42,7 @@ export const News: CollectionConfig = {
       type: "date",
       required: true,
       index: true,
+      defaultValue: () => new Date().toISOString(),
       admin: { position: "sidebar", date: { pickerAppearance: "dayOnly", displayFormat: "d MMM yyyy" } },
     },
     itemKeyField(),
@@ -74,7 +75,7 @@ export const News: CollectionConfig = {
     {
       name: "source",
       type: "text",
-      admin: { position: "sidebar", description: "Original address on dekimo.com (for redirects)." },
+      admin: { position: "sidebar", condition: adminOnlyField, description: "Original address on dekimo.com (for redirects)." },
     },
   ],
 };

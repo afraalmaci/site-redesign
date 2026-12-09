@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { casesPageDefaults } from "../../lib/cases-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -14,7 +14,9 @@ export const CasesPage: GlobalConfig = {
   slug: "cases-page",
   label: "Cases page",
   admin: { hidden: hiddenForRecruiters, group: "Cases", description: "Texts around the cases. The cases themselves are under Cases → Cases." },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

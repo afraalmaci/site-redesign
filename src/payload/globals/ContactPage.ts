@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { contactPageDefaults } from "../../lib/contact-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -17,7 +17,9 @@ export const ContactPage: GlobalConfig = {
     group: "Company",
     description: "Contact persons per topic are edited on each service (Contacts tab). Addresses are edited under Offices → Units.",
   },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

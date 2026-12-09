@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { newsPageDefaults } from "../../lib/news-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -14,7 +14,9 @@ export const NewsPage: GlobalConfig = {
   slug: "news-page",
   label: "News page",
   admin: { hidden: hiddenForRecruiters, group: "News", description: "Texts around the news. Articles are edited under News → News." },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     { type: "collapsible", label: "Overview", fields: [text("eyebrow"), text("heading"), text("intro", { long: true }), text("latest"), text("filterAll"), text("filterOlder"), text("count", { description: "{count} = number of articles." })] },

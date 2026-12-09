@@ -1,7 +1,7 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import type { CollectionConfig } from "payload";
-import { adminOrOwnOffice } from "../access";
+import { adminOrOwnOffice, hiddenUnlessAdmin } from "../access";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,7 +19,7 @@ export const CV_MAX_BYTES = 10 * 1024 * 1024;
 export const CvFiles: CollectionConfig = {
   slug: "cv-files",
   labels: { singular: "CV", plural: "CVs" },
-  admin: { group: "Careers", hidden: ({ user }) => user?.role !== "admin", useAsTitle: "filename" },
+  admin: { group: "Careers", hidden: hiddenUnlessAdmin, useAsTitle: "filename" },
   access: {
     create: () => false,
     read: adminOrOwnOffice("office"),

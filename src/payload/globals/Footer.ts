@@ -1,20 +1,22 @@
 import type { GlobalConfig } from "payload";
-import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
-import { linkGroup, requiredInDefaultLocale, hrefField } from "../fields";
+import { hiddenUnlessAdmin, isAdmin, publishedOrLoggedIn } from "../access";
+import { linkGroup, requiredInEachLanguage, hrefField } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 /** Footer on every page. Office cities come from the Offices collection. */
 export const Footer: GlobalConfig = {
   slug: "footer",
   admin: { hidden: hiddenUnlessAdmin, group: "Site" },
-  access: { read: anyone, update: isAdmin },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdmin },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {
       name: "tagline",
       type: "text",
       localized: true,
-      validate: requiredInDefaultLocale,
+      validate: requiredInEachLanguage,
       admin: { description: "Large closing line at the top of the footer." },
     },
     linkGroup("cta", { required: true, label: "Button" }),
@@ -27,7 +29,7 @@ export const Footer: GlobalConfig = {
         {
           type: "row",
           fields: [
-            { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
             hrefField({ required: true }),
           ],
         },
@@ -50,7 +52,7 @@ export const Footer: GlobalConfig = {
       name: "officesLabel",
       type: "text",
       localized: true,
-      validate: requiredInDefaultLocale,
+      validate: requiredInEachLanguage,
       defaultValue: "Offices",
     },
     {
@@ -76,7 +78,7 @@ export const Footer: GlobalConfig = {
         {
           type: "row",
           fields: [
-            { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
             hrefField({ required: true }),
           ],
         },
@@ -86,7 +88,7 @@ export const Footer: GlobalConfig = {
       name: "copyright",
       type: "text",
       localized: true,
-      validate: requiredInDefaultLocale,
+      validate: requiredInEachLanguage,
       admin: { description: "{year} is replaced with the current year." },
     },
   ],

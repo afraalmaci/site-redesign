@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
-import { contentOrOwnOffice, createInOwnOffice, hasRole, publishedOrLoggedIn, userOfficeIds } from "../access";
-import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl, requiredInDefaultLocale } from "../fields";
+import { contentOrOwnOffice, createInOwnOffice, keepInOwnOffice, officeBound, ownOfficeByDefault, publishedOrLoggedIn, userOfficeIds } from "../access";
+import { adminOnlyField, autoKey, autoUrl, itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl, requiredInEachLanguage } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 export const jobTracks = [
@@ -32,10 +32,10 @@ export const Jobs: CollectionConfig = {
     update: contentOrOwnOffice("office"),
     delete: contentOrOwnOffice("office"),
   },
-  versions: { drafts: true, maxPerDoc: 20 },
-  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 20 },
+  hooks: { beforeValidate: [autoKey("jobs", "title", true), autoUrl("jobs", "title", true)], beforeChange: [keepInOwnOffice, rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
-    { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
+    { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
     itemKeyField(),
     itemUrlField("jobs"),
     itemOldUrlsField(),
@@ -47,8 +47,10 @@ export const Jobs: CollectionConfig = {
           type: "relationship",
           relationTo: "offices",
           required: true,
-          // Recruiters only see their own offices in the dropdown (scripts without a user: no filter).
-          filterOptions: ({ req }) => (!req.user || !hasRole(req, "recruiter") ? true : { id: { in: userOfficeIds(req) } }),
+          // Recruiters pick one of their own offices (and start in it); admins and editors any office.
+          // The keepInOwnOffice hook enforces it on every save.
+          filterOptions: ({ req }) => (officeBound(req) ? { id: { in: userOfficeIds(req) } } : true),
+          defaultValue: ownOfficeByDefault,
         },
         { name: "track", type: "select", required: true, options: [...jobTracks] },
         {
@@ -86,7 +88,7 @@ export const Jobs: CollectionConfig = {
       localized: true,
       admin: { description: "One or two sentences shown at the top of the vacancy and in search results." },
     },
-    { name: "description", type: "richText", localized: true, validate: requiredInDefaultLocale },
+    { name: "description", type: "richText", localized: true, validate: requiredInEachLanguage },
     {
       name: "publishedAt",
       label: "Posted on",
@@ -98,7 +100,7 @@ export const Jobs: CollectionConfig = {
     {
       name: "source",
       type: "text",
-      admin: { position: "sidebar", readOnly: true, description: "Original vacancy on the current dekimo.com." },
+      admin: { position: "sidebar", readOnly: true, condition: adminOnlyField, description: "Original vacancy on the current dekimo.com." },
     },
   ],
 };

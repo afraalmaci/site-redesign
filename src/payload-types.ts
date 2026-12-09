@@ -451,12 +451,9 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
-   */
   slug: string;
   /**
-   * Address of this page in the language selected above. Empty = the English one.
+   * Made from the title when you publish. You don't need to fill this in. If you change it, the old address keeps working.
    */
   url?: string | null;
   /**
@@ -469,6 +466,7 @@ export interface Service {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -477,12 +475,9 @@ export interface Service {
 export interface Office {
   id: number;
   name?: string | null;
-  /**
-   * Internal key, set once, e.g. "gent". Links in the CMS use it (e.g. "/locations/gent").
-   */
   slug: string;
   /**
-   * Address of this page in the language selected above. Empty = the English one.
+   * Made from the title when you publish. You don't need to fill this in. If you change it, the old address keeps working.
    */
   url?: string | null;
   /**
@@ -659,12 +654,9 @@ export interface Case {
     url?: string | null;
     label?: string | null;
   };
-  /**
-   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
-   */
   slug: string;
   /**
-   * Address of this page in the language selected above. Empty = the English one.
+   * Made from the title when you publish. You don't need to fill this in. If you change it, the old address keeps working.
    */
   url?: string | null;
   /**
@@ -714,12 +706,9 @@ export interface News {
     [k: string]: unknown;
   } | null;
   date: string;
-  /**
-   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
-   */
   slug: string;
   /**
-   * Address of this page in the language selected above. Empty = the English one.
+   * Made from the title when you publish. You don't need to fill this in. If you change it, the old address keeps working.
    */
   url?: string | null;
   /**
@@ -749,12 +738,9 @@ export interface News {
 export interface Job {
   id: number;
   title?: string | null;
-  /**
-   * Internal key, set once. Links in the CMS use it (e.g. "/services/consultancy"); the visitor sees the URL below.
-   */
   slug: string;
   /**
-   * Address of this page in the language selected above. Empty = the English one.
+   * Made from the title when you publish. You don't need to fill this in. If you change it, the old address keeps working.
    */
   url?: string | null;
   /**
@@ -887,9 +873,9 @@ export interface User {
   id: number;
   name: string;
   /**
-   * Editor: pages, news, cases, services, references and vacancies. Recruiter: only the vacancies and applications of the offices chosen below; nothing else.
+   * Admin: everything, including users and site structure. Editor: all website content (pages, news, cases, services, vacancies). Recruiter: the vacancies and applications of the offices chosen below. Roles can be combined, e.g. Editor + Recruiter.
    */
-  role: 'admin' | 'editor' | 'recruiter';
+  roles: ('admin' | 'editor' | 'recruiter')[];
   /**
    * The offices whose vacancies and applications this recruiter manages.
    */
@@ -1218,6 +1204,7 @@ export interface ServicesSelect<T extends boolean = true> {
   order?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1469,7 +1456,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
-  role?: T;
+  roles?: T;
   offices?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1564,6 +1551,7 @@ export interface PrivacyPage {
   close?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1616,6 +1604,7 @@ export interface ServicesPage {
    */
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1649,6 +1638,7 @@ export interface CasesPage {
   ctaLabel?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1686,6 +1676,7 @@ export interface NewsPage {
   onlyIn?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1786,6 +1777,7 @@ export interface Career {
   errorCvSize?: string | null;
   errorConsent?: string | null;
   errorGeneric?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1926,6 +1918,7 @@ export interface AboutPage {
     | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1981,6 +1974,7 @@ export interface LocationPage {
    * {city}, {units}
    */
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2043,6 +2037,7 @@ export interface QualityPage {
   belacLink?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2075,6 +2070,7 @@ export interface CompanyFilm {
    * Name of the video for screen readers.
    */
   title?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2126,6 +2122,7 @@ export interface ContactPage {
   email?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2266,6 +2263,7 @@ export interface Header {
      */
     href: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2333,6 +2331,7 @@ export interface Footer {
    * {year} is replaced with the current year.
    */
   copyright?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2413,6 +2412,7 @@ export interface Label {
    * Main button on the 404 and error pages.
    */
   backHome?: string | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2439,6 +2439,7 @@ export interface PrivacyPageSelect<T extends boolean = true> {
   close?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2465,6 +2466,7 @@ export interface ServicesPageSelect<T extends boolean = true> {
   visionLink?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2490,6 +2492,7 @@ export interface CasesPageSelect<T extends boolean = true> {
   ctaLabel?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2519,6 +2522,7 @@ export interface NewsPageSelect<T extends boolean = true> {
   onlyIn?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2596,6 +2600,7 @@ export interface CareersSelect<T extends boolean = true> {
   errorCvSize?: T;
   errorConsent?: T;
   errorGeneric?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2688,6 +2693,7 @@ export interface AboutPageSelect<T extends boolean = true> {
       };
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2714,6 +2720,7 @@ export interface LocationPageSelect<T extends boolean = true> {
   next?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2759,6 +2766,7 @@ export interface QualityPageSelect<T extends boolean = true> {
   belacLink?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2777,6 +2785,7 @@ export interface CompanyFilmSelect<T extends boolean = true> {
   headerLabel?: T;
   close?: T;
   title?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2817,6 +2826,7 @@ export interface ContactPageSelect<T extends boolean = true> {
   email?: T;
   metaTitle?: T;
   metaDescription?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2930,6 +2940,7 @@ export interface HeaderSelect<T extends boolean = true> {
         label?: T;
         href?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2978,6 +2989,7 @@ export interface FooterSelect<T extends boolean = true> {
         id?: T;
       };
   copyright?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -3008,6 +3020,7 @@ export interface LabelsSelect<T extends boolean = true> {
   errorBody?: T;
   tryAgain?: T;
   backHome?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

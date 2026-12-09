@@ -1,14 +1,14 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { aboutDefaults, type AboutText } from "../../lib/about-page";
-import { hrefField, requiredInDefaultLocale } from "../fields";
+import { hrefField, requiredInEachLanguage } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 const text = (name: keyof AboutText, opts: { long?: boolean; description?: string } = {}): Field => {
   const admin = { placeholder: aboutDefaults[name], description: opts.description };
   return opts.long ? { name, type: "textarea", localized: true, admin } : { name, type: "text", localized: true, admin };
 };
-const t = (name: string): Field => ({ name, type: "text", localized: true, validate: requiredInDefaultLocale });
+const t = (name: string): Field => ({ name, type: "text", localized: true, validate: requiredInEachLanguage });
 const list = (name: string, fields: Field[], description?: string): Field => ({
   name,
   type: "array",
@@ -21,7 +21,9 @@ export const AboutPage: GlobalConfig = {
   slug: "about-page",
   label: "About page",
   admin: { hidden: hiddenForRecruiters, group: "Company" },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

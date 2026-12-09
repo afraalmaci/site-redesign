@@ -1,0 +1,26 @@
+/*
+ * Admin tweaks for non-technical editors.
+ * The live preview toggle is an eye icon in Payload; call it "Preview" so editors find it. It shows
+ * the page with the unpublished changes beside the form (src/payload/live-preview.ts).
+ */
+#live-preview-toggler {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 12px;
+  white-space: nowrap;
+  color: var(--theme-text);
+  text-decoration: none;
+
+  .icon {
+    position: static;
+    transform: none;
+    flex: none;
+  }
+}
+#live-preview-toggler::after {
+  content: "Preview";
+  font-size: 13px;
+  font-weight: 500;
+}

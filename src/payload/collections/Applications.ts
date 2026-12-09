@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { adminOrOwnOffice, hiddenForEditors } from "../access";
+import { adminOrOwnOffice, hiddenForEditors, isAdminField } from "../access";
 
 /** How long applications and CVs are kept (GDPR storage limitation). Shown on the form. */
 export const RETENTION_MONTHS = 6;
@@ -51,6 +51,8 @@ export const Applications: CollectionConfig = {
       type: "relationship",
       relationTo: "offices",
       admin: { readOnly: true, description: "Office of the vacancy, or chosen in an open application." },
+      // Only admins can move an application to another office (recruiters see only their own).
+      access: { update: isAdminField },
     },
     { name: "track", type: "text", admin: { readOnly: true } },
     {

@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
+import { hiddenUnlessAdmin, isAdmin, publishedOrLoggedIn } from "../access";
 import { privacyPageDefaults } from "../../lib/privacy-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -17,7 +17,9 @@ export const PrivacyPage: GlobalConfig = {
     group: "Pages",
     description: "The /privacy page, linked in the footer and on the application form. Have changes checked by Dekimo's legal contact.",
   },
-  access: { read: anyone, update: isAdmin },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdmin },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     { type: "collapsible", label: "Top", fields: [text("eyebrow"), text("heading"), text("intro", { long: true })] },

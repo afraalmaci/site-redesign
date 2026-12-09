@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { locationPageDefaults } from "../../lib/location-page";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -14,7 +14,9 @@ export const LocationPage: GlobalConfig = {
   slug: "location-page",
   label: "Location pages",
   admin: { hidden: hiddenForRecruiters, group: "Company", description: "Texts shared by all location pages. Each location's units and stories are edited under Offices." },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

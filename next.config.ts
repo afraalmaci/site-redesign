@@ -6,6 +6,8 @@ import oldDekimoUrls from "./src/redirects.json";
 const nextConfig: NextConfig = {
   // Silence the "inferred workspace root" warning (there is a lockfile higher up the tree).
   turbopack: { root: path.resolve(".") },
+  // The dev badge sits bottom-left by default, on top of the admin's own logout button.
+  devIndicators: { position: "bottom-right" },
   // Next's own trailing-slash redirect would run first and make old addresses take two hops.
   // It is off here and done at the end of the list below instead.
   skipTrailingSlashRedirect: true,

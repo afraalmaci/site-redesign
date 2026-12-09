@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { defaultLabels } from "../../lib/labels";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -35,7 +35,9 @@ export const Labels: GlobalConfig = {
   slug: "labels",
   label: "UI labels",
   admin: { hidden: hiddenForRecruiters, group: "Site", description: "Short texts in buttons and menus. Leave empty to use the English default." },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

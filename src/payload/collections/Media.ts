@@ -1,4 +1,4 @@
-import { requiredInDefaultLocale } from "../fields";
+import { requiredInEachLanguage } from "../fields";
 import type { CollectionConfig } from "payload";
 import { anyone, isAdminOrEditor, isLoggedIn } from "../access";
 import { uploadDir } from "../storage";
@@ -32,7 +32,7 @@ export const Media: CollectionConfig = {
       name: "alt",
       type: "text",
       localized: true,
-      validate: requiredInDefaultLocale,
+      validate: requiredInEachLanguage,
       admin: { description: "Describe the image for screen readers and SEO." },
     },
     { name: "caption", type: "text", localized: true },

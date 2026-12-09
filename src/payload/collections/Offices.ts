@@ -1,4 +1,4 @@
-import { itemUrlField, requiredInDefaultLocale, itemOldUrlsField, rememberItemUrl } from "../fields";
+import { adminOnlyField, autoKey, autoUrl, itemKeyField, itemUrlField, requiredInEachLanguage, itemOldUrlsField, rememberItemUrl } from "../fields";
 import type { CollectionConfig } from "payload";
 import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
 
@@ -8,7 +8,7 @@ export const Offices: CollectionConfig = {
   // When a news item, job, contact or service links to an office, only these fields come with it.
   // Not the units: their stories are long and only the location page needs them (it reads them itself).
   defaultPopulate: { slug: true, name: true, city: true, country: true, lat: true, lon: true, types: true },
-  hooks: { beforeChange: [rememberItemUrl] },
+  hooks: { beforeValidate: [autoKey("offices", "name", false), autoUrl("offices", "city", false)], beforeChange: [rememberItemUrl] },
   admin: { hidden: hiddenUnlessAdmin,
     useAsTitle: "name",
     defaultColumns: ["name", "city", "country", "types"],
@@ -22,23 +22,15 @@ export const Offices: CollectionConfig = {
     delete: isAdmin,
   },
   fields: [
-    { name: "name", type: "text", localized: true, validate: requiredInDefaultLocale },
-    {
-      name: "slug",
-      type: "text",
-      required: true,
-      unique: true,
-      index: true,
-      label: "Key",
-      admin: { description: 'Internal key, set once, e.g. "gent". Links in the CMS use it (e.g. "/locations/gent").' },
-    },
+    { name: "name", type: "text", localized: true, validate: requiredInEachLanguage },
+    itemKeyField(),
     itemUrlField("offices"),
     itemOldUrlsField(),
     {
       type: "row",
       fields: [
-        { name: "city", type: "text", localized: true, validate: requiredInDefaultLocale },
-        { name: "country", type: "text", localized: true, validate: requiredInDefaultLocale },
+        { name: "city", type: "text", localized: true, validate: requiredInEachLanguage },
+        { name: "country", type: "text", localized: true, validate: requiredInEachLanguage },
       ],
     },
     {
@@ -102,7 +94,7 @@ export const Offices: CollectionConfig = {
           localized: true,
           admin: { description: "About this unit, shown on the location page (/locations/[city])." },
         },
-        { name: "source", type: "text", admin: { description: "Page on dekimo.com this came from." } },
+        { name: "source", type: "text", admin: { condition: adminOnlyField, description: "Page on dekimo.com this came from." } },
       ],
     },
   ],

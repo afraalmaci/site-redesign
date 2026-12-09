@@ -1,5 +1,6 @@
 import { cache } from "react";
-import { getPayload } from "payload";
+import { draftMode } from "next/headers";
+import { getPayload, type Where } from "payload";
 import config from "@payload-config";
 import { localizeHref, type Locale } from "@/i18n";
 import { fmt, withDefaults } from "@/lib/labels";
@@ -58,6 +59,22 @@ const loadItems = cache(async (payload: Awaited<ReturnType<typeof getPayload>>) 
   setItemUrls(next, old);
 });
 
+/**
+ * Live preview: in draft mode (switched on by /preview for a logged-in admin user) a page shows the
+ * latest saved version of itself and of the page texts; everyone else sees the published version.
+ * Lists (news overview, vacancies, cases, services, home blocks) always show published items only:
+ * an unfinished draft (no date, no office yet…) must never reach a list, not even in the preview.
+ */
+async function inPreview(): Promise<boolean> {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    return false; // no request, e.g. while listing pages at build time
+  }
+}
+/** Where-clause part: published documents only, unless previewing. */
+const publishedUnless = (draft: boolean): Where => (draft ? {} : { _status: { equals: "published" } });
+
 /** Server-side data access through Payload's Local API (no HTTP round trip). */
 export const getPayloadClient = async () => {
   const payload = await getPayload({ config });
@@ -111,13 +128,14 @@ async function withSectionNames<T extends object>(text: T, locale: Locale, own?:
 /** Published page by slug, in the given language (missing translations fall back to English). */
 export const getPage = cache(async (slug: string, locale: Locale) => {
   const payload = await getPayloadClient();
+  const draft = await inPreview();
   const { docs } = await payload.find({
     collection: "pages",
-    where: { slug: { equals: slug }, _status: { equals: "published" } },
+    where: { slug: { equals: slug }, ...publishedUnless(draft) },
     locale,
     depth: 2,
     limit: 1,
-    draft: false,
+    draft,
   });
   return docs[0] ?? null;
 });
@@ -137,7 +155,7 @@ export const getPageSlugs = cache(async () => {
 
 export const getHeader = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return payload.findGlobal({ slug: "header", locale, depth: 0 });
+  return payload.findGlobal({ slug: "header", draft: await inPreview(), locale, depth: 0 });
 });
 
 export type LogoImage = { url: string; width: number | null; height: number | null } | null;
@@ -166,7 +184,7 @@ export const getLogo = cache(async (): Promise<{ onLight: LogoImage; onDark: Log
 
 export const getFooter = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return payload.findGlobal({ slug: "footer", locale, depth: 0 });
+  return payload.findGlobal({ slug: "footer", draft: await inPreview(), locale, depth: 0 });
 });
 
 /** Unique office cities, alphabetical, in the given language. */
@@ -186,7 +204,7 @@ export const getOfficeCities = cache(async (locale: Locale) => {
 /** Interface texts for a language, with English defaults for anything empty. */
 export const getLabels = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withDefaults(await payload.findGlobal({ slug: "labels", locale, depth: 0 }));
+  return withDefaults(await payload.findGlobal({ slug: "labels", draft: await inPreview(), locale, depth: 0 }));
 });
 
 /** Offices with coordinates, for the map in the homepage animation. */
@@ -204,7 +222,7 @@ export const getMapCities = cache(async (locale: Locale) => {
 /** Careers texts for a language, with English defaults. */
 export const getCareers = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return careersWithDefaults(await payload.findGlobal({ slug: "careers", locale, depth: 0 }));
+  return careersWithDefaults(await payload.findGlobal({ slug: "careers", draft: await inPreview(), locale, depth: 0 }));
 });
 
 export type JobSummary = {
@@ -253,6 +271,7 @@ export const getJobs = cache(async (locale: Locale): Promise<JobSummary[]> => {
 export const getJobTextLanguage = cache(async (slug: string, locale: Locale, written: Locale): Promise<Locale> => {
   if (written === locale) return locale;
   const payload = await getPayloadClient();
+  const draft = await inPreview();
   // The text in one language (title, intro and body), or null when there is none.
   const own = (l: Locale) =>
     payload
@@ -260,6 +279,7 @@ export const getJobTextLanguage = cache(async (slug: string, locale: Locale, wri
         collection: "jobs",
         where: { slug: { equals: slug } },
         locale: l,
+        draft,
         fallbackLocale: false,
         depth: 0,
         limit: 1,
@@ -275,14 +295,21 @@ export const getJobTextLanguage = cache(async (slug: string, locale: Locale, wri
 
 export const getJob = cache(async (slug: string, locale: Locale) => {
   const payload = await getPayloadClient();
+  const draft = await inPreview();
   const { docs } = await payload.find({
     collection: "jobs",
-    where: { slug: { equals: slug }, _status: { equals: "published" } },
+    where: { slug: { equals: slug }, ...publishedUnless(draft) },
     locale,
+    draft,
     depth: 2, // office, contact and the contact's photo
     limit: 1,
   });
-  return docs[0] ?? null;
+  const job = docs[0] ?? null;
+  // A draft seen in the preview may have no text yet: show the page with an empty body.
+  if (draft && job && !job.description) {
+    return { ...job, description: { root: { type: "root", children: [], direction: null, format: "", indent: 0, version: 1 } } } as typeof job;
+  }
+  return job;
 });
 
 /** Offices for the "preferred location" field of an open application. */
@@ -297,20 +324,28 @@ export const getOfficeOptions = cache(async (locale: Locale) => {
 /** Texts around the service pages, with English defaults. */
 export const getServicesPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withSectionNames(servicesPageWithDefaults(await payload.findGlobal({ slug: "services-page", locale, depth: 0 })), locale, "services");
+  return withSectionNames(servicesPageWithDefaults(await payload.findGlobal({ slug: "services-page", draft: await inPreview(), locale, depth: 0 })), locale, "services");
 });
 
-/** All services in display order (card fields + image). */
+/** Published services in display order (card fields + image). */
 export const getServices = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  const { docs } = await payload.find({ collection: "services", locale, depth: 1, sort: "order", pagination: false });
+  const { docs } = await payload.find({
+    collection: "services",
+    where: { _status: { equals: "published" } },
+    locale,
+    depth: 1,
+    sort: "order",
+    pagination: false,
+  });
   return docs;
 });
 
 /** One service with its contacts (office, person and portrait populated). */
 export const getService = cache(async (slug: string, locale: Locale) => {
   const payload = await getPayloadClient();
-  const { docs } = await payload.find({ collection: "services", where: { slug: { equals: slug } }, locale, depth: 2, limit: 1 });
+  const draft = await inPreview();
+  const { docs } = await payload.find({ collection: "services", where: { slug: { equals: slug }, ...publishedUnless(draft) }, locale, draft, depth: 2, limit: 1 });
   return docs[0] ?? null;
 });
 
@@ -331,7 +366,7 @@ export const getCasesForService = cache(async (serviceId: number, locale: Locale
 /** Texts around the case pages, with English defaults. */
 export const getCasesPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withSectionNames(casesPageWithDefaults(await payload.findGlobal({ slug: "cases-page", locale, depth: 0 })), locale, "cases");
+  return withSectionNames(casesPageWithDefaults(await payload.findGlobal({ slug: "cases-page", draft: await inPreview(), locale, depth: 0 })), locale, "cases");
 });
 
 /** Published cases in display order, with services, photo and logo. */
@@ -351,10 +386,12 @@ export const getCases = cache(async (locale: Locale) => {
 /** One published case. */
 export const getCase = cache(async (slug: string, locale: Locale) => {
   const payload = await getPayloadClient();
+  const draft = await inPreview();
   const { docs } = await payload.find({
     collection: "cases",
-    where: { slug: { equals: slug }, _status: { equals: "published" } },
+    where: { slug: { equals: slug }, ...publishedUnless(draft) },
     locale,
+    draft,
     depth: 1,
     limit: 1,
   });
@@ -364,7 +401,7 @@ export const getCase = cache(async (slug: string, locale: Locale) => {
 /** /about content, with English defaults. */
 export const getAbout = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withSectionNames(aboutWithDefaults((await payload.findGlobal({ slug: "about-page", locale, depth: 0 })) as unknown as Record<string, unknown>), locale, "about");
+  return withSectionNames(aboutWithDefaults((await payload.findGlobal({ slug: "about-page", draft: await inPreview(), locale, depth: 0 })) as unknown as Record<string, unknown>), locale, "about");
 });
 
 /** Offices for the locations section: city, country, units and coordinates. */
@@ -382,7 +419,7 @@ export const getOffices = cache(async (locale: Locale) => {
 /** Texts of /contact, with English defaults. */
 export const getContactPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withSectionNames(contactPageWithDefaults(await payload.findGlobal({ slug: "contact-page", locale, depth: 0 })), locale, "contact");
+  return withSectionNames(contactPageWithDefaults(await payload.findGlobal({ slug: "contact-page", draft: await inPreview(), locale, depth: 0 })), locale, "contact");
 });
 
 /** Offices with their units and unit contact persons (for /contact). */
@@ -395,7 +432,7 @@ export const getOfficeUnits = cache(async (locale: Locale) => {
 /** Texts of /news and the article pages, with English defaults. */
 export const getNewsPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withSectionNames(newsPageWithDefaults(await payload.findGlobal({ slug: "news-page", locale, depth: 0 })), locale, "news");
+  return withSectionNames(newsPageWithDefaults(await payload.findGlobal({ slug: "news-page", draft: await inPreview(), locale, depth: 0 })), locale, "news");
 });
 
 /** Published articles, newest first, without their bodies (for lists). */
@@ -416,16 +453,19 @@ export const getNewsList = cache(async (locale: Locale) => {
 /** One published article, plus whether it is shown in this language (written in it or translated, no fallback). */
 export const getNewsArticle = cache(async (slug: string, locale: Locale) => {
   const payload = await getPayloadClient();
-  const where = { slug: { equals: slug }, _status: { equals: "published" } } as const;
-  const { docs } = await payload.find({ collection: "news", where, locale, depth: 1, limit: 1 });
+  const draft = await inPreview();
+  const where = { slug: { equals: slug }, ...publishedUnless(draft) };
+  const { docs } = await payload.find({ collection: "news", where, locale, draft, depth: 1, limit: 1 });
   if (!docs[0]) return null;
+  // A draft seen in the preview may not have its date yet (published articles always do).
+  if (!docs[0].date) docs[0] = { ...docs[0], date: new Date().toISOString() };
   // Written in this language, or translated into it. Without a translation the page shows the
   // English fields with a note. An article written in another language is stored in that language
   // too; its English fields then hold the English translation (or, without one, the original).
   const written = docs[0].language ?? "en";
   if (written === locale) return { article: docs[0], translated: true };
   const own = (l: Locale) =>
-    payload.find({ collection: "news", where, locale: l, fallbackLocale: false, depth: 0, limit: 1, select: { title: true } }).then((r) => r.docs[0]?.title ?? null);
+    payload.find({ collection: "news", where, locale: l, draft, fallbackLocale: false, depth: 0, limit: 1, select: { title: true } }).then((r) => r.docs[0]?.title ?? null);
   if (locale === "en") {
     const original = await own(written as Locale);
     return { article: docs[0], translated: !!original && original !== docs[0].title };
@@ -436,7 +476,7 @@ export const getNewsArticle = cache(async (slug: string, locale: Locale) => {
 /** Texts of the location pages, with English defaults. */
 export const getLocationPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  return withSectionNames(locationPageWithDefaults(await payload.findGlobal({ slug: "location-page", locale, depth: 0 })), locale, "locations");
+  return withSectionNames(locationPageWithDefaults(await payload.findGlobal({ slug: "location-page", draft: await inPreview(), locale, depth: 0 })), locale, "locations");
 });
 
 /** One office with its units, unit contacts and their portraits (for /locations/[city]). */
@@ -464,14 +504,14 @@ export const getOfficeStoryLocales = cache(async (slug: string, locale: Locale) 
 /** /quality: texts (with English defaults) and the certificates with their page scans. */
 export const getQualityPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  const doc = await payload.findGlobal({ slug: "quality-page", locale, depth: 1 });
+  const doc = await payload.findGlobal({ slug: "quality-page", draft: await inPreview(), locale, depth: 1 });
   return { text: await withSectionNames(qualityPageWithDefaults(doc), locale, "quality"), certificates: doc.certificates ?? [] };
 });
 
 /** /privacy: texts (with English defaults), the sections and the "last updated" date. */
 export const getPrivacyPage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  const doc = await payload.findGlobal({ slug: "privacy-page", locale, depth: 0 });
+  const doc = await payload.findGlobal({ slug: "privacy-page", draft: await inPreview(), locale, depth: 0 });
   return {
     text: await withSectionNames(privacyPageWithDefaults(doc), locale, "privacy"),
     sections: (doc.sections ?? []).map((s) => ({ id: s.id ?? s.heading, heading: s.heading, body: s.body })),
@@ -494,7 +534,7 @@ export const getPrivacyDialog = cache(async (locale: Locale, months: number) => 
 /** The company film with its texts; `film` is null when no video is set. */
 export const getCompanyFilm = cache(async (locale: Locale) => {
   const payload = await getPayloadClient();
-  const doc = await payload.findGlobal({ slug: "company-film", locale, depth: 1 });
+  const doc = await payload.findGlobal({ slug: "company-film", draft: await inPreview(), locale, depth: 1 });
   const text = companyFilmWithDefaults(doc);
   const video = typeof doc.video === "object" ? doc.video : null;
   const poster = typeof doc.poster === "object" ? doc.poster : null;

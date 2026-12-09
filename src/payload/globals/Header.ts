@@ -1,13 +1,15 @@
 import type { GlobalConfig } from "payload";
-import { anyone, hiddenUnlessAdmin, isAdmin } from "../access";
-import { hrefField, linkGroup, requiredInDefaultLocale } from "../fields";
+import { hiddenUnlessAdmin, isAdmin, publishedOrLoggedIn } from "../access";
+import { hrefField, linkGroup, requiredInEachLanguage } from "../fields";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
 /** Main navigation, shown in the floating glass header on every page. */
 export const Header: GlobalConfig = {
   slug: "header",
   admin: { hidden: hiddenUnlessAdmin, group: "Site" },
-  access: { read: anyone, update: isAdmin },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdmin },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {
@@ -22,7 +24,7 @@ export const Header: GlobalConfig = {
         {
           type: "row",
           fields: [
-            { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
             hrefField({ required: true }),
           ],
         },

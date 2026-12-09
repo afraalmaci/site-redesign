@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { careersDefaults, defaultTracks } from "../../lib/careers";
 import { jobTracks } from "../collections/Jobs";
 import { revalidateGlobalAfterChange } from "../revalidate";
@@ -17,7 +17,9 @@ export const Careers: GlobalConfig = {
   slug: "careers",
   label: "Careers page",
   admin: { hidden: hiddenForRecruiters, group: "Careers", description: "Texts around the vacancies. Leave a field empty to use the English default." },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

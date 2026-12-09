@@ -1,4 +1,4 @@
-import { requiredInDefaultLocale } from "../fields";
+import { requiredInEachLanguage } from "../fields";
 import type { CollectionConfig, Field } from "payload";
 import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { pageBlocks } from "../blocks";
@@ -20,10 +20,10 @@ export const Pages: CollectionConfig = {
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
   },
-  versions: { drafts: true, maxPerDoc: 50 },
+  versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
-    { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
+    { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
     {
       ...slugField('Used in the URL. "home" is the homepage.'),
       // A page cannot take the address of a section (Site → Sections).

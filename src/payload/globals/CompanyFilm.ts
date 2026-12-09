@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdminOrEditor } from "../access";
+import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
 import { companyFilmDefaults } from "../../lib/company-film";
 import { revalidateGlobalAfterChange } from "../revalidate";
 
@@ -17,7 +17,9 @@ export const CompanyFilm: GlobalConfig = {
     group: "Company",
     description: "The film shown on the homepage, on the About page and behind the header's Film button. Leave the video empty to hide it everywhere.",
   },
-  access: { read: anyone, update: isAdminOrEditor },
+  // Drafts: changes are saved as a draft (live preview) and go online with "Publish".
+  access: { read: publishedOrLoggedIn, update: isAdminOrEditor },
+  versions: { drafts: { autosave: { interval: 2000 } }, max: 20 },
   hooks: { afterChange: [revalidateGlobalAfterChange] },
   fields: [
     {

@@ -1,7 +1,7 @@
-import { requiredInDefaultLocale } from "../fields";
+import { requiredInEachLanguage } from "../fields";
 import type { CollectionConfig } from "payload";
-import { anyone, hiddenForRecruiters, isAdmin, isAdminOrEditor } from "../access";
-import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
+import { hiddenForRecruiters, isAdmin, isAdminOrEditor, publishedOrLoggedIn } from "../access";
+import { autoKey, autoUrl, itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** What Dekimo offers. Each service gets its own page at /services/[slug]. */
@@ -16,12 +16,13 @@ export const Services: CollectionConfig = {
   },
   defaultSort: "order",
   access: {
-    read: anyone,
+    read: publishedOrLoggedIn,
     create: isAdmin,
     update: isAdminOrEditor,
     delete: isAdmin,
   },
-  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
+  hooks: { beforeValidate: [autoKey("services", "title", true), autoUrl("services", "title", true)], beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       type: "tabs",
@@ -30,8 +31,8 @@ export const Services: CollectionConfig = {
           label: "Card",
           description: "How the service appears on the homepage and the services overview.",
           fields: [
-            { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
-            { name: "summary", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+            { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
+            { name: "summary", type: "textarea", localized: true, validate: requiredInEachLanguage },
             { name: "image", type: "upload", relationTo: "media" },
           ],
         },
@@ -62,8 +63,8 @@ export const Services: CollectionConfig = {
                 {
                   type: "row",
                   fields: [
-                    { name: "value", type: "text", localized: true, validate: requiredInDefaultLocale },
-                    { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+                    { name: "value", type: "text", localized: true, validate: requiredInEachLanguage },
+                    { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
                   ],
                 },
               ],
@@ -73,7 +74,7 @@ export const Services: CollectionConfig = {
               type: "array",
               labels: { singular: "Capability", plural: "Capabilities" },
               fields: [
-                { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+                { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
                 { name: "description", type: "textarea", localized: true },
                 {
                   name: "details",
@@ -97,7 +98,7 @@ export const Services: CollectionConfig = {
                   name: "points",
                   type: "array",
                   labels: { singular: "Point", plural: "Points" },
-                  fields: [{ name: "label", type: "text", localized: true, validate: requiredInDefaultLocale }],
+                  fields: [{ name: "label", type: "text", localized: true, validate: requiredInEachLanguage }],
                 },
               ],
             },
@@ -110,7 +111,7 @@ export const Services: CollectionConfig = {
                 {
                   type: "row",
                   fields: [
-                    { name: "label", type: "text", localized: true, validate: requiredInDefaultLocale },
+                    { name: "label", type: "text", localized: true, validate: requiredInEachLanguage },
                     { name: "href", type: "text", required: true },
                   ],
                 },

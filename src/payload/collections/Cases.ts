@@ -1,7 +1,7 @@
-import { requiredInDefaultLocale } from "../fields";
+import { requiredInEachLanguage } from "../fields";
 import type { CollectionConfig } from "payload";
 import { hiddenForRecruiters, isAdminOrEditor, publishedOrLoggedIn } from "../access";
-import { itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
+import { autoKey, autoUrl, itemKeyField, itemUrlField, itemOldUrlsField, rememberItemUrl } from "../fields";
 import { revalidateAfterChange, revalidateAfterDelete } from "../revalidate";
 
 /** Customer case studies: a card (homepage, lists) and a story page at /cases/[slug]. */
@@ -20,8 +20,8 @@ export const Cases: CollectionConfig = {
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
   },
-  versions: { drafts: true, maxPerDoc: 50 },
-  hooks: { beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
+  hooks: { beforeValidate: [autoKey("cases", "title", true), autoUrl("cases", "title", true)], beforeChange: [rememberItemUrl], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       type: "tabs",
@@ -31,15 +31,15 @@ export const Cases: CollectionConfig = {
           description: "How the case appears in lists and on the homepage.",
           fields: [
             { name: "client", type: "text", required: true },
-            { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
-            { name: "sector", type: "text", localized: true, validate: requiredInDefaultLocale },
+            { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
+            { name: "sector", type: "text", localized: true, validate: requiredInEachLanguage },
             { name: "services", type: "relationship", relationTo: "services", hasMany: true },
-            { name: "summary", type: "textarea", localized: true, validate: requiredInDefaultLocale },
+            { name: "summary", type: "textarea", localized: true, validate: requiredInEachLanguage },
             {
               name: "highlights",
               type: "array",
               maxRows: 4,
-              fields: [{ name: "label", type: "text", localized: true, validate: requiredInDefaultLocale }],
+              fields: [{ name: "label", type: "text", localized: true, validate: requiredInEachLanguage }],
             },
             {
               type: "row",
@@ -59,7 +59,7 @@ export const Cases: CollectionConfig = {
               type: "array",
               labels: { singular: "Section", plural: "Sections" },
               fields: [
-                { name: "title", type: "text", localized: true, validate: requiredInDefaultLocale },
+                { name: "title", type: "text", localized: true, validate: requiredInEachLanguage },
                 { name: "body", type: "richText", localized: true },
               ],
             },
