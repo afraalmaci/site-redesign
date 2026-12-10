@@ -281,7 +281,7 @@ export function HeroBuild({
                 <Link
                   href={closing.cta.href}
                   tabIndex={closingActive ? 0 : -1}
-                  className="group pointer-events-auto mt-6 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]"
+                  className="group pointer-events-auto mt-6 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-white/85"
                 >
                   {closing.cta.label}
                   <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
@@ -305,7 +305,7 @@ export function HeroBuild({
             <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
               <Link
                 href={primaryCta.href}
-                className="group inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]"
+                className="group inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-white/85"
               >
                 {primaryCta.label}
                 <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />

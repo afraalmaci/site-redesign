@@ -100,7 +100,7 @@ export function CertificatePages({
                 <button
                   type="button"
                   onClick={() => setOpen(null)}
-                  className="flex size-10 items-center justify-center rounded-full bg-white text-[var(--ink)] hover:bg-[#dff6ff]"
+                  className="flex size-10 items-center justify-center rounded-full bg-white text-[var(--ink)] hover:bg-white/85"
                 >
                   <X aria-hidden className="size-5" />
                   <span className="sr-only">{text.close}</span>

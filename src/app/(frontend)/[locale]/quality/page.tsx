@@ -142,7 +142,7 @@ export default async function QualityPage({ params }: PageProps<"/[locale]/quali
             <p className="text-[clamp(1.125rem,1.6vw,1.375rem)] leading-relaxed text-white/80">{text.belacBody}</p>
             <Link
               href={localizeHref("/services/test-certification", locale)}
-              className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]"
+              className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-white/85"
             >
               {text.belacLink}
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />

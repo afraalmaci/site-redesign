@@ -59,7 +59,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
             <button
               type="button"
               onClick={() => retry()}
-              className="mt-10 inline-flex h-12 items-center rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]"
+              className="mt-10 inline-flex h-12 items-center rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-white/85"
             >
               {t.retry}
             </button>

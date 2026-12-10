@@ -96,7 +96,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         <div className="max-w-[48ch]">
           <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-tight">{text.jobsHeading}</h3>
           <p className="mt-4 text-[17px] leading-relaxed text-white/70">{text.jobsBody}</p>
-          <Link href={localizeHref("/careers", locale)} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]">
+          <Link href={localizeHref("/careers", locale)} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] hover:bg-white/85">
             {text.jobsCta}
             <ArrowRight aria-hidden className="size-4" />
           </Link>

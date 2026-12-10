@@ -3,6 +3,7 @@ import { allFontVariables } from "@/lib/fonts";
 import { getSiteIcon } from "@/lib/cms/queries";
 import { Analytics } from "@vercel/analytics/next";
 import { indexable, siteUrl } from "@/lib/seo";
+import { PressRipple } from "@/components/shared/press-ripple";
 import "./globals.css";
 
 /**
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={allFontVariables}>
       <body>
         {children}
+        <PressRipple />
         {/* Visitor statistics (pages, countries, referrers, devices), shown in the Vercel dashboard
             under Analytics. No cookies, no stored IP addresses. Only on Vercel: elsewhere the
             script would not exist. The admin has its own layout and is not counted. */}

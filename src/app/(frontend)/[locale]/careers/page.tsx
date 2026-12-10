@@ -57,7 +57,7 @@ export default async function CareersPage({ params }: PageProps<"/[locale]/caree
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#jobs"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-white/85"
             >
               {text.ctaLabel}
               <ArrowDown aria-hidden className="size-4" />

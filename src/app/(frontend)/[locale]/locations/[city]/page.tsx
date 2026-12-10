@@ -265,7 +265,7 @@ export default async function LocationPage({ params }: PageProps<"/[locale]/loca
               </ul>
               <Link
                 href={`${localizeHref("/careers", locale)}?city=${encodeURIComponent(city)}`}
-                className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]"
+                className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] hover:bg-white/85"
               >
                 {cityJobs.length === 1 ? fmt(text.jobsCityOne, { city }) : fmt(text.jobsCity, { count: cityJobs.length, city })}
                 <ArrowRight aria-hidden className="size-4" />
@@ -274,7 +274,7 @@ export default async function LocationPage({ params }: PageProps<"/[locale]/loca
           ) : (
             <>
               <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-white/70">{fmt(text.jobsEmpty, { city })}</p>
-              <Link href={localizeHref("/careers", locale)} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]">
+              <Link href={localizeHref("/careers", locale)} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] hover:bg-white/85">
                 {text.jobsAll}
                 <ArrowRight aria-hidden className="size-4" />
               </Link>

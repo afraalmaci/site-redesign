@@ -30,7 +30,7 @@ export function FilmPlayer({ film, className }: { film: Film; className?: string
           className="absolute inset-0 size-full bg-black object-contain"
         />
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 size-full text-white">
+        <button type="button" onClick={() => setPlaying(true)} className="no-press group absolute inset-0 size-full text-white">
           {film.poster && (
             <Image src={film.poster.src} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
           )}
@@ -98,7 +98,7 @@ export function FilmButton({ film, tone, className, onOpen }: { film: Film; tone
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="flex size-11 items-center justify-center rounded-full bg-white text-[var(--ink)] hover:bg-[#dff6ff]"
+                className="flex size-11 items-center justify-center rounded-full bg-white text-[var(--ink)] hover:bg-white/85"
               >
                 <X aria-hidden className="size-5" />
                 <span className="sr-only">{film.close}</span>

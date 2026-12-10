@@ -67,7 +67,7 @@ export function StatusScreen({
 
 /** White pill, the main action on a status screen. */
 export const primaryAction =
-  "inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]";
+  "inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-white/85";
 /** Outlined pill, the second action. */
 export const secondaryAction =
   "inline-flex h-12 items-center gap-2.5 rounded-full px-6 text-[17px] font-medium ring-1 ring-white/30 transition-colors hover:bg-white/10";

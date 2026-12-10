@@ -93,7 +93,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
               </div>
               <a
                 href={`mailto:${email}`}
-                className="inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-[#dff6ff]"
+                className="inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] hover:bg-white/85"
               >
                 <Mail aria-hidden className="size-4" />
                 {email}

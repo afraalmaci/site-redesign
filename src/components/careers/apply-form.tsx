@@ -222,7 +222,7 @@ export function ApplyForm({
         disabled={pending}
         className={cn(
           "inline-flex h-12 items-center rounded-full px-7 text-[17px] font-medium transition-colors disabled:opacity-60",
-          dark ? "bg-white text-[var(--ink)] hover:bg-[#dff6ff]" : "bg-[var(--ink)] text-white hover:bg-[#1c3346]",
+          dark ? "bg-white text-[var(--ink)] hover:bg-white/85" : "bg-[var(--ink)] text-white hover:bg-[#1c3346]",
         )}
       >
         {pending ? text.formSending : text.formSubmit}

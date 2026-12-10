@@ -48,7 +48,7 @@ export function SiteFooter({
           {cta && (
             <Link
               href={cta.href}
-              className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]"
+              className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[17px] font-medium text-[var(--ink)] transition-colors hover:bg-white/85"
             >
               {cta.label}
             </Link>

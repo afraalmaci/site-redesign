@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
                         href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]"
+                        className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] transition-colors hover:bg-white/85"
                       >
                         {l.label}
                         <ArrowUpRight aria-hidden className="size-4" />

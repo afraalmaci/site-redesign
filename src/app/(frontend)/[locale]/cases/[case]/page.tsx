@@ -214,7 +214,7 @@ export default async function CasePage({ params }: PageProps<"/[locale]/cases/[c
             <p className="mt-5 max-w-[40ch] text-[17px] leading-relaxed text-white/75">{text.ctaBody}</p>
             <Link
               href={localizeHref("/contact", locale)}
-              className="mt-8 inline-flex h-12 items-center gap-2 self-start rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] transition-colors hover:bg-[#dff6ff]"
+              className="mt-8 inline-flex h-12 items-center gap-2 self-start rounded-full bg-white px-6 text-[16px] font-medium text-[var(--ink)] transition-colors hover:bg-white/85"
             >
               {text.ctaLabel}
               <ArrowRight aria-hidden className="size-4" />

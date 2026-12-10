@@ -24,3 +24,35 @@
   font-size: 13px;
   font-weight: 500;
 }
+
+/*
+ * Make the Preview toggle's on/off state obvious: Payload's own "active" look is a barely
+ * visible grey. When the preview is open the button is filled and reads "Hide preview".
+ */
+#live-preview-toggler {
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
+}
+#live-preview-toggler.live-preview-toggler--active {
+  background-color: var(--theme-text);
+  border-color: var(--theme-text);
+  color: var(--theme-bg);
+
+  .icon .stroke {
+    stroke: var(--theme-bg);
+  }
+  .icon .fill {
+    fill: var(--theme-bg);
+  }
+}
+#live-preview-toggler.live-preview-toggler--active:hover {
+  background-color: var(--theme-elevation-800);
+}
+#live-preview-toggler.live-preview-toggler--active::after {
+  content: "Hide preview";
+}
+
+/* A small press-down effect on admin buttons, so a click is felt even before anything loads. */
+#live-preview-toggler:active,
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
